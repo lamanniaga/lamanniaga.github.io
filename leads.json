@@ -1,0 +1,53 @@
+[
+  {
+    "name": "Bengkel Kereta Ah Seng",
+    "slug": "bengkel-kereta-ah-seng",
+    "status": "demo",
+    "tagline": "Servis kereta anda, tempah slot dengan mudah",
+    "whatsapp": "60123456701",
+    "location": "Taman Segar, Cheras, Kuala Lumpur",
+    "services": [
+      "Servis Berkala & Tukar Minyak Enjin",
+      "Alignment & Balancing Tayar",
+      "Tukar Bateri Kereta",
+      "Servis & Tukar Pad Brek",
+      "Diagnostik Enjin"
+    ],
+    "brand": false,
+    "updated": "2026-11-26T00:00:00.000Z"
+  },
+  {
+    "name": "Sejuk Aircond Services",
+    "slug": "sejuk-aircond-services",
+    "status": "demo",
+    "tagline": "Aircond sejuk semula, rumah selesa semula",
+    "whatsapp": "60123456702",
+    "location": "Seksyen 7, Shah Alam, Selangor",
+    "services": [
+      "Cuci Aircond (Servis Biasa)",
+      "Cuci Besar Aircond",
+      "Tambah Gas Aircond",
+      "Pasang Aircond Baru",
+      "Baiki Aircond Bocor / Tak Sejuk"
+    ],
+    "brand": false,
+    "updated": "2026-11-26T00:00:00.000Z"
+  },
+  {
+    "name": "Salon Kak Nina",
+    "slug": "salon-kak-nina",
+    "status": "demo",
+    "tagline": "Potong, warna dan rawat rambut dengan teliti",
+    "whatsapp": "60123456703",
+    "location": "Taman Molek, Johor Bahru, Johor",
+    "services": [
+      "Gunting Rambut",
+      "Syampu & Blow",
+      "Pewarna Rambut",
+      "Rawatan Rambut (Hair Treatment)",
+      "Solekan Majlis"
+    ],
+    "brand": false,
+    "updated": "2026-11-26T00:00:00.000Z"
+  }
+]
