@@ -147,7 +147,7 @@
           <label class="lbl" style="margin-top:0" for="smart-text">AI Smart Text Paste</label>
           <textarea id="smart-text" class="field" rows="5" placeholder="Paste anything copied from a Google Maps listing or Facebook page: name, address, phone, services, prices…"></textarea>
           <button id="smart-go" type="button" class="btn btn-pri w-full mt-3">Fill the form with AI</button>
-          <p id="smart-status" class="hint" role="status">Uses your Gemini key (gemini-2.5-flash). Fills name, owner, WhatsApp, location, tagline and services. Check the result before saving.</p>
+          <p id="smart-status" class="hint" role="status">Uses your Gemini key (gemini-3.8-flash). Fills name, owner, WhatsApp, location, tagline and services. Check the result before saving.</p>
         </div>
 
         <p id="prospect-note" class="note mt-3 hidden"></p>
@@ -391,7 +391,7 @@ bot3_tiktok.py
   const LS_CFG_OLD = 'agency_cfg_v1';
   const LS_TODO = 'agency_todo_';
   const API = 'https://api.github.com';
-  const GEMINI_MODEL = 'gemini-2.5-flash';
+  const GEMINI_MODEL = 'gemini-3.8-flash';
   const PAY = { unpaid: 'Unpaid Demo', full: 'Paid Full', monthly: 'Monthly Plan' };
   const POLL_FIRST_MS = 4000, POLL_MS = 6000, POLL_MAX = 60;
 
@@ -756,7 +756,7 @@ bot3_tiktok.py
     editingSlug = null; slugTouched = false; fromProspect = null;
     $('#lead-form').reset();
     $('#smart-text').value = '';
-    $('#smart-status').textContent = 'Uses your Gemini key (gemini-2.5-flash). Fills name, owner, WhatsApp, location, tagline and services. Check the result before saving.';
+    $('#smart-status').textContent = 'Uses your Gemini key (gemini-3.8-flash). Fills name, owner, WhatsApp, location, tagline and services. Check the result before saving.';
     $('#f-slug').readOnly = false;
     $('#f-slug-hint').textContent = '';
     $('#form-title').textContent = 'Add a client';
