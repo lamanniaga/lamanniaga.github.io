@@ -5,7 +5,7 @@ Bot 2 - SME Website Builder
 ===========================
 Reads leads.json and, for every client that is new or changed:
 
-  1. Asks Google Gemini (gemini-2.5-flash, multimodal when brand_refs/{slug}.jpg
+  1. Asks Google Gemini (gemini-3.8-flash, multimodal when brand_refs/{slug}.jpg
      exists) for a *design spec*: exact brand hex colours, style, fonts and
      Bahasa Melayu copy.
   2. Renders a responsive single-file website  -> docs/{slug}.html
@@ -64,7 +64,7 @@ OUT_DIR = ROOT / "build_out"          # scratch space, never committed
 NOTIFY_FILE = OUT_DIR / "notify.json"
 
 RESERVED_SLUGS = {"index", "admin"}
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 PITCH_PRICE = os.getenv("PITCH_PRICE", "RM180")
 MYT = timezone(timedelta(hours=8))
 
