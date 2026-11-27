@@ -4,7 +4,7 @@
 Bot 3 - Malaysian TikTok Shop Affiliate Script Bot (3 accounts)
 ================================================================
 Runs daily at 08:00 MYT (cron 0 0 * * * UTC).  For each account it asks
-Google Gemini (gemini-2.5-flash) for ONE ready-to-film 15-second BM/Manglish
+Google Gemini (gemini-3.8-flash) for ONE ready-to-film 15-second BM/Manglish
 script and posts it to that account's own Discord channel:
 
     Account 1 - Home & Kitchen                  -> WEBHOOK_ACC1  (#acc1-home)
@@ -34,7 +34,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parent
 HISTORY_FILE = ROOT / "data" / "bot3_history.json"
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 MYT = timezone(timedelta(hours=8))
 HISTORY_DAYS = 14
 
