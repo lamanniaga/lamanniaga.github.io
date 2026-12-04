@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homestay Anjung Melaka - Bandar Hilir, Melaka</title>
+<meta name="description" content="Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Sesuai untuk percutian anda sekeluarga.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a365d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1a365d;--secondary:#2b6cb0;--accent:#d69e2e;--bg:#f7fafc;--surface:#ffffff;--text:#2d3748;--muted:#7a818c;--border:#dbdfe3;--on-primary:#ffffff;--on-hero:#ffffff;--cta:#d69e2e;--on-cta:#111827;--link:#1a365d;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--link)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.18;letter-spacing:-.015em}
+body.vibe-bold h1,body.vibe-bold h2{text-transform:uppercase;letter-spacing:0}
+body.vibe-elegant h1,body.vibe-elegant h2{font-weight:500;letter-spacing:.005em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+#demo-banner{background:#111827;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:9px 14px}
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:var(--on-primary);border:2px solid var(--primary);border-radius:var(--rb);padding:13px 24px;font:600 15px var(--font-body);cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:focus-visible,.slot:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn-cta{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
+.btn-line{background:transparent;color:var(--on-hero);border-color:var(--on-hero)}
+.btn-wa{background:#15803d;border-color:#15803d;color:#fff;width:100%}
+.hero{background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--on-hero);padding:60px 0 68px}
+.hero h1{font-size:clamp(32px,8.5vw,56px);margin-bottom:16px;max-width:760px}
+.hero p.sub{font-size:clamp(16px,4.2vw,20px);opacity:.93;max-width:600px}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .loc{margin-top:22px;font-size:15px;opacity:.9}
+.hero.center{text-align:center}
+.hero.center h1,.hero.center p.sub{margin-left:auto;margin-right:auto}
+.hero.center .cta-row{justify-content:center}
+section{padding:58px 0}
+section.alt{background:var(--surface)}
+.sec-title{font-size:clamp(25px,6vw,36px);margin-bottom:8px}
+.sec-sub{color:var(--muted);margin-bottom:28px;max-width:560px}
+.grid{display:grid;gap:16px}
+@media(min-width:640px){.grid.g2,.grid.g3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+section.alt .card{background:var(--bg)}
+.svc{display:flex;flex-direction:column;align-items:flex-start}
+.ico{font-size:28px;margin-bottom:10px;line-height:1}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.card p:last-child{margin-bottom:0}
+.svc .btn{margin-top:auto}
+.about p.lead{max-width:640px;margin-bottom:28px;font-size:17px}
+.book-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;max-width:620px}
+label,.lbl{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);font:16px var(--font-body);background:var(--bg);color:var(--text)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{padding:11px 0;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:calc(var(--r) * .6);font:600 14px var(--font-body);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.hint{grid-column:1/-1;color:var(--muted);font-size:14px}
+.msg{color:#e11d48;font-size:14px;min-height:22px;margin:12px 0 4px}
+.contact-grid{display:grid;gap:24px}
+@media(min-width:760px){.contact-grid{grid-template-columns:1fr 1fr}}
+.contact-grid p{margin-bottom:10px}
+footer{padding:28px 0 96px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:55;background:#15803d;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.menu-list{display:grid;gap:12px}
+.menu-tools{display:grid;gap:10px;margin-bottom:16px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pill{flex:none;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 14px;font:600 14px var(--font-body);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.pr-left{display:flex;align-items:center;gap:12px;min-width:0}
+.m-img{width:72px;height:72px;border-radius:var(--r);object-fit:cover;flex:none;background:var(--surface)}
+.menu-sec{font-family:var(--font-head);font-size:20px;margin:16px 0 0}
+.menu-sec:first-child{margin-top:0}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:38px;height:38px;border-radius:999px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font:700 20px var(--font-body);line-height:1;cursor:pointer}
+.qty .q-plus{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.q-n{min-width:22px;text-align:center;font-weight:700}
+.od-items{margin-bottom:6px}
+.od-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border);font-size:15px}
+.od-total{font-weight:700;margin:10px 0 6px}
+textarea{resize:vertical;line-height:1.45}
+#cartbar{position:fixed;left:0;right:0;bottom:0;z-index:56;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--primary);color:var(--on-primary);font-weight:700}
+body.has-cart .wa-float{bottom:84px}
+body.has-cart footer{padding-bottom:110px}
+.price-list{display:grid;gap:12px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.price-row .pr-main{min-width:0}
+.price-row h3{margin-bottom:2px}
+.price-row p{margin:0;font-size:14px}
+.price-row .pr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.price{font-family:var(--font-head);font-weight:700;font-size:18px;white-space:nowrap}
+.price.ask{font-size:14px;color:var(--muted);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Homestay Anjung Melaka", "telephone": "+60123456704", "address": "Bandar Hilir, Melaka", "description": "Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Sesuai untuk percutian anda sekeluarga."}</script>
+</head>
+<body class="vibe-friendly">
+<div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Homestay Anjung Melaka (belum diaktifkan)</div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Homestay Anjung Melaka</a>
+  <a class="btn btn-sm" href="#book" data-go="book">Tempah</a>
+</div></header>
+<main id="top">
+<section class="hero center"><div class="wrap">
+  <h1>Homestay Anjung Melaka</h1>
+  <p class="sub">Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Sesuai untuk percutian anda sekeluarga.</p>
+  <div class="cta-row">
+    <a class="btn btn-cta" href="#book" data-go="book">Tempah Sekarang</a>
+    <a class="btn btn-line" href="https://wa.me/60123456704" target="_blank" rel="noopener">WhatsApp kami</a>
+  </div>
+  <p class="loc">📍 Bandar Hilir, Melaka</p>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 class="sec-title">Unit & bilik kami</h2>
+  <p class="sec-sub">Pilih unit, kemudian pilih tarikh dan masa daftar masuk.</p>
+  <div class="grid g3"><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Unit A (2 bilik) - RM250 semalam</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Unit A (2 bilik) - RM250 semalam">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Unit B (3 bilik) - RM350 semalam</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Unit B (3 bilik) - RM350 semalam">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Unit C (4 bilik) - RM450 semalam</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Unit C (4 bilik) - RM450 semalam">Tempah servis ini</button></article></div>
+</div></section>
+
+<section id="why" class="alt about"><div class="wrap">
+  <h2 class="sec-title">Tentang Kami</h2>
+  <p class="lead">Kami menyediakan penginapan homestay yang selesa, bersih, dan strategik di tengah-tengah Bandar Hilir, Melaka. Nikmati kemudahan terbaik untuk percutian keluarga yang mesra dan menyenangkan.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Strategik</h3><p>Terletak di Bandar Hilir, memudahkan anda melawat tempat menarik di Melaka.</p></div><div class="card"><div class="ico" aria-hidden="true">🛋️</div><h3>Selesa &amp; Luas</h3><p>Ruang penginapan yang selesa, kemas, dan direka khas untuk keluarga.</p></div><div class="card"><div class="ico" aria-hidden="true">💰</div><h3>Harga Berpatutan</h3><p>Pilihan unit penginapan dengan kadar sewa yang berbaloi untuk semua.</p></div></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <h2 class="sec-title">Tempah penginapan</h2>
+  <p class="sec-sub">Isi butiran di bawah. Mesej tempahan akan dibuka di WhatsApp untuk anda hantar kepada kami.</p>
+  <form id="booking" class="book-card" novalidate>
+    <label for="bk-service">Unit / bilik</label>
+    <select id="bk-service"><option value="">Pilih</option></select>
+    <label for="bk-date">Tarikh daftar masuk</label>
+    <input id="bk-date" type="date">
+    <span class="lbl">Masa daftar masuk</span>
+    <div id="bk-slots" class="slots" role="group" aria-label="Pilih masa"><p class="hint">Pilih tarikh dahulu untuk lihat slot masa.</p></div>
+    <label for="bk-name">Nama anda</label>
+    <input id="bk-name" type="text" autocomplete="name" placeholder="Contoh: Ahmad Faizal">
+    <label for="bk-notes">Bilangan tetamu (pax)</label>
+    <input id="bk-notes" type="text" placeholder="Contoh: 4 dewasa, 2 kanak-kanak">
+    <p id="bk-msg" class="msg" role="alert"></p>
+    <button id="bk-send" class="btn btn-wa" type="submit">Hantar tempahan melalui WhatsApp</button>
+  </form>
+</div></section>
+
+<section id="contact" class="alt"><div class="wrap contact-grid">
+  <div>
+    <h2 class="sec-title">Hubungi kami</h2>
+    <p class="sec-sub">Hubungi kami hari ini untuk membuat booking penginapan keluarga anda!</p>
+  </div>
+  <div>
+    <p>📍 Bandar Hilir, Melaka<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Homestay%20Anjung%20Melaka%20Bandar%20Hilir%2C%20Melaka" target="_blank" rel="noopener">Buka di Google Maps</a></p>
+    <p>🕘 Waktu tempahan: 09:00 &ndash; 22:00</p>
+    <p>📱 <a href="https://wa.me/60123456704" target="_blank" rel="noopener">+60 12-345 6704</a> (WhatsApp)</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">&copy; 2026 Homestay Anjung Melaka</div></footer>
+<a class="wa-float" href="https://wa.me/60123456704" target="_blank" rel="noopener" aria-label="WhatsApp">💬 WhatsApp</a>
+
+<script>
+(function () {
+  var B = {"name": "Homestay Anjung Melaka", "whatsapp": "60123456704", "status": "demo", "services": ["Unit A (2 bilik) - RM250 semalam", "Unit B (3 bilik) - RM350 semalam", "Unit C (4 bilik) - RM450 semalam"], "open": "09:00", "close": "22:00", "slot": 60, "slug": "homestay-anjung-melaka", "category": "property_homestay", "script": "", "labels": {"svc": "Unit / bilik", "notes": "Bilangan tetamu (pax)"}};
+  function $(s) { return document.querySelector(s); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function toMin(t) { var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function fmt(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function newId(prefix) {
+    return '#' + prefix + '-' + (Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).toUpperCase().slice(-6);
+  }
+  function logToSheet(payload) {                       /* silent, fire-and-forget; never blocks the WhatsApp message */
+    if (!B.script) return;
+    payload.created_at = new Date().toISOString();
+    try {
+      fetch(B.script, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload), keepalive: true });
+    } catch (e) { /* ignore */ }
+  }
+
+  /* demo / active banner */
+  var banner = $('#demo-banner');
+  if (banner) banner.hidden = (B.status === 'active');
+
+  /* smooth in-page links */
+  function go(id) {
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('data-go')); });
+  });
+
+  /* appointment / slot booking calendar */
+  var svcSel = $('#bk-service'), dateEl = $('#bk-date'), slotsEl = $('#bk-slots');
+  var nameEl = $('#bk-name'), notesEl = $('#bk-notes'), msgEl = $('#bk-msg'), chosen = '';
+  var LB = B.labels || { svc: 'Servis', notes: 'Catatan' };
+  B.services.forEach(function (s) {
+    var o = document.createElement('option');
+    o.value = s; o.textContent = s; svcSel.appendChild(o);
+  });
+  var today = new Date(), last = new Date();
+  last.setDate(last.getDate() + 90);
+  dateEl.min = iso(today); dateEl.max = iso(last);   /* past dates are disabled */
+
+  function renderSlots() {
+    slotsEl.innerHTML = ''; chosen = '';
+    if (!dateEl.value) {
+      slotsEl.innerHTML = '<p class="hint">Pilih tarikh dahulu untuk lihat slot masa.</p>';
+      return;
+    }
+    var now = new Date(), isToday = dateEl.value === iso(now);
+    var earliest = now.getHours() * 60 + now.getMinutes() + 30, count = 0;
+    for (var m = toMin(B.open); m < toMin(B.close); m += B.slot) {
+      if (isToday && m < earliest) continue;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'slot'; b.textContent = fmt(m);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function (ev) {
+        Array.prototype.forEach.call(slotsEl.querySelectorAll('.slot'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+        ev.currentTarget.setAttribute('aria-pressed', 'true');
+        chosen = ev.currentTarget.textContent; msgEl.textContent = '';
+      });
+      slotsEl.appendChild(b); count++;
+    }
+    if (!count) slotsEl.innerHTML = '<p class="hint">Tiada slot lagi untuk hari ini. Sila pilih tarikh lain.</p>';
+  }
+  dateEl.addEventListener('change', renderSlots);
+  dateEl.addEventListener('input', renderSlots);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-service]'), function (btn) {
+    btn.addEventListener('click', function () {
+      svcSel.value = btn.getAttribute('data-service'); go('book');
+    });
+  });
+
+  $('#booking').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = nameEl.value.trim(), svc = svcSel.value, d = dateEl.value, notes = notesEl.value.trim();
+    if (!svc) { msgEl.textContent = 'Sila pilih ' + LB.svc.toLowerCase() + '.'; return; }
+    if (!d) { msgEl.textContent = 'Sila pilih tarikh.'; return; }
+    if (d < iso(new Date())) { msgEl.textContent = 'Tarikh tidak boleh pada masa lalu.'; return; }
+    if (!chosen) { msgEl.textContent = 'Sila pilih masa.'; return; }
+    if (!name) { msgEl.textContent = 'Sila masukkan nama anda.'; return; }
+    msgEl.textContent = '';
+    var p = d.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]), label;
+    try {
+      label = dt.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (err) { label = d; }
+    var id = newId('BKG');
+    logToSheet({ action: 'new', type: 'booking', id: id, slug: B.slug, business: B.name, customer: name,
+                 service: svc, date: d, time: chosen, notes: notes, total: 0, status: 'PENDING_PAYMENT' });
+    var text = 'Salam ' + B.name + ', saya ingin membuat tempahan ' + id + '.\n\n' +
+      'Nama: ' + name + '\n' +
+      LB.svc + ': ' + svc + '\n' +
+      'Tarikh: ' + label + '\n' +
+      'Masa: ' + chosen + '\n' +
+      (notes ? LB.notes + ': ' + notes + '\n' : '') +
+      '\nMohon sahkan. Terima kasih.';
+    var url = 'https://wa.me/' + B.whatsapp + '?text=' + encodeURIComponent(text);
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) window.location.href = url;
+  });
+
+})();
+</script>
+</body>
+</html>
