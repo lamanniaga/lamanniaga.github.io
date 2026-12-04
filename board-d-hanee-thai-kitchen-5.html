@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0f17">
+<title>Papan Operasi - D&#x27;HANEE THAI KITCHEN 5</title>
+<style>
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#f7a81b;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;color:inherit}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:var(--accent);color:var(--on-accent);min-height:46px}
+.btn.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.btn.sm{min-height:40px;padding:8px 12px;font-size:14px}
+.btn:focus-visible,.key:focus-visible,.tab:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* lock screen */
+#lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px}
+#lock h1{font-size:22px;text-align:center}
+#lock p{color:var(--muted);text-align:center;max-width:340px}
+.dots{display:flex;gap:14px;height:20px}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted)}
+.dot.on{background:var(--accent);border-color:var(--accent)}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px}
+.key{height:64px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:24px;font-weight:600}
+.key.fn{font-size:15px;color:var(--muted)}
+#lock-err{color:var(--bad);min-height:22px;font-weight:600}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+/* app */
+header{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.95);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header h1{font-size:18px}
+.badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.owner{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.badge.live{color:var(--ready);border-color:var(--ready)}
+.badge.demo{color:var(--pend);border-color:var(--pend)}
+.hrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+main{padding:16px;max-width:1240px;margin:0 auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi small{color:var(--muted);font-weight:600;display:block}
+.kpi b{font-size:26px;letter-spacing:-.02em}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:700;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.cols{display:grid;gap:14px}
+@media(min-width:760px){.cols{grid-template-columns:repeat(3,1fr)}}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:140px}
+.col h2{font-size:15px;display:flex;justify-content:space-between;margin-bottom:10px}
+.col.pend h2{color:var(--pend)}.col.prog h2{color:var(--prog)}.col.ready h2{color:var(--ready)}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.card .top{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.card .meta{color:var(--muted);font-size:13px}
+.card ul{margin:8px 0 8px 18px}
+.card .note{font-size:13px;color:var(--muted);margin-bottom:8px;word-break:break-word}
+.card .tot{font-weight:800}
+.empty{color:var(--muted);font-size:14px;padding:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:17px;margin-bottom:8px}
+input[type=text],input[type=url]{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:12px;font-size:16px}
+.hist{display:grid;gap:8px}
+.msg{color:var(--muted);font-size:14px;margin-top:8px;word-break:break-word}
+</style>
+</head>
+<body>
+
+<div id="lock" role="dialog" aria-modal="true" aria-label="Masukkan PIN">
+  <h1>🔒 D&#x27;HANEE THAI KITCHEN 5</h1>
+  <p>Masukkan PIN 4 digit. PIN Staf melihat tugasan sahaja; PIN Pemilik melihat semua termasuk jualan.</p>
+  <div class="dots" id="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <div id="lock-err" role="alert"></div>
+  <div class="pad" id="pad"></div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div class="hrow"><h1>D&#x27;HANEE THAI KITCHEN 5</h1><span id="b-role" class="badge"></span><span id="b-mode" class="badge"></span></div>
+    <div class="hrow">
+      <button id="b-sound" class="btn ghost sm" type="button" aria-pressed="true">🔔 Bunyi</button>
+      <button id="b-sim" class="btn sm" type="button" hidden></button>
+      <button id="b-lock" class="btn ghost sm" type="button">🔒 Lock / Switch Role</button>
+    </div>
+  </header>
+  <main>
+    <div class="kpis" id="kpis"></div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="board" aria-selected="true">Papan</button>
+      <button class="tab" role="tab" data-tab="history" aria-selected="false" data-owner="1" hidden>Sejarah selesai</button>
+      <button class="tab" role="tab" data-tab="settings" aria-selected="false" data-owner="1" hidden>Tetapan Google Sheets</button>
+    </div>
+    <section id="pane-board" class="cols"></section>
+    <section id="pane-history" hidden></section>
+    <section id="pane-settings" hidden></section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var CFG = {"slug": "d-hanee-thai-kitchen-5", "name": "D'HANEE THAI KITCHEN 5", "category": "restaurant", "script": "", "ownerHash": "8f17a7a75f24b091309fe45fb014f66e1ef243c7930dd4005c13460d746f633e", "staffHash": "0735ec164a6165c330cf4d8ca806dea0aaf99286490614924b46be974668cf00"};
+
+  /* ---------- SHA-256 (PIN hashes are stored, never the PINs themselves) ---------- */
+  function sha256(s) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var m = Math.pow, mw = m(2, 32), i, j, r = '', w = [], al = s.length * 8, hash = [], k = [], pc = 0, ic = {};
+    for (var c = 2; pc < 64; c++) {
+      if (!ic[c]) { for (i = 0; i < 313; i += c) ic[i] = c; hash[pc] = (m(c, 0.5) * mw) | 0; k[pc++] = (m(c, 1 / 3) * mw) | 0; }
+    }
+    s += '\x80'; while (s.length % 64 - 56) s += '\x00';
+    for (i = 0; i < s.length; i++) { j = s.charCodeAt(i); if (j >> 8) return ''; w[i >> 2] |= j << ((3 - i) % 4) * 8; }
+    w[w.length] = ((al / mw) | 0); w[w.length] = al;
+    for (j = 0; j < w.length;) {
+      var wk = w.slice(j, j += 16), old = hash; hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = wk[i - 15], w2 = wk[i - 2], a = hash[0], e = hash[4];
+        var t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+          (wk[i] = (i < 16) ? wk[i] : (wk[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + wk[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(t1 + t2) | 0].concat(hash); hash[4] = (hash[4] + t1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { var b = (hash[i] >> (j * 8)) & 255; r += (b < 16 ? '0' : '') + b.toString(16); }
+    return r;
+  }
+
+  var $ = function (s) { return document.querySelector(s); };
+  var isFood = CFG.category === 'restaurant';
+  var T = isFood
+    ? { one: 'Pesanan', pend: 'Menunggu', prog: 'Sedang dimasak', ready: 'Sedia', done: 'Selesai', start: '▶ Mula masak', sim: '+ Simulate Order' }
+    : { one: 'Tempahan', pend: 'Menunggu', prog: 'Dalam proses', ready: 'Sedia', done: 'Selesai', start: '▶ Mula', sim: '+ Simulate Booking' };
+  var NEXT = { PENDING_PAYMENT: 'IN_PROGRESS', IN_PROGRESS: 'READY', READY: 'COMPLETED' };
+  var ACTION = { PENDING_PAYMENT: T.start, IN_PROGRESS: '✔ Sedia', READY: '📦 Selesai' };
+  var KEY_SESSION = 'bs_' + CFG.slug, KEY_DEMO = 'bd_' + CFG.slug, KEY_URL = 'bu_' + CFG.slug, KEY_SOUND = 'bn_' + CFG.slug;
+
+  var role = null, pin = '', orders = [], tab = 'board', soundOn = true, audioCtx = null;
+  var knownIds = null, timer = null, liveMsg = '';
+
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function scriptUrl() { return (load(KEY_URL) || CFG.script || '').trim(); }
+  function isLive() { return !!scriptUrl(); }
+  function verify(p) {
+    var h = sha256(CFG.slug + ':' + p);
+    if (h && h === CFG.ownerHash) return 'owner';
+    if (h && h === CFG.staffHash) return 'staff';
+    return null;
+  }
+  function money(n) { return 'RM' + Number(n || 0).toFixed(2); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function sameDay(iso) { var d = new Date(iso), n = new Date(); return d.toDateString() === n.toDateString(); }
+  function ago(iso) {
+    var m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    return m < 1 ? 'baru sahaja' : m < 60 ? m + ' min lalu' : Math.floor(m / 60) + ' j lalu';
+  }
+
+  /* ---------- lock screen ---------- */
+  var entry = '';
+  function buildPad() {
+    var pad = $('#pad'); pad.innerHTML = '';
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'].forEach(function (k) {
+      var b = el('button', 'key' + (k === 'C' || k === '⌫' ? ' fn' : ''), k); b.type = 'button';
+      b.addEventListener('click', function () { press(k); });
+      pad.appendChild(b);
+    });
+  }
+  function drawDots() { Array.prototype.forEach.call(document.querySelectorAll('.dot'), function (d, i) { d.className = 'dot' + (i < entry.length ? ' on' : ''); }); }
+  function press(k) {
+    $('#lock-err').textContent = '';
+    if (k === 'C') entry = ''; else if (k === '⌫') entry = entry.slice(0, -1); else if (entry.length < 4) entry += k;
+    drawDots();
+    if (entry.length === 4) {
+      var r = verify(entry);
+      if (r) { unlock(r, entry); }
+      else { $('#lock-err').textContent = 'PIN salah'; var d = $('#dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); entry = ''; setTimeout(drawDots, 250); }
+    }
+  }
+  document.addEventListener('keydown', function (e) {
+    if ($('#lock').hidden) return;
+    if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫');
+  });
+
+  function unlock(r, p) {
+    role = r; pin = p; entry = ''; drawDots();
+    try { sessionStorage.setItem(KEY_SESSION, JSON.stringify({ pin: p })); } catch (e) { /* ignore */ }
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
+    $('#lock').hidden = true; $('#app').hidden = false;
+    knownIds = null; tab = 'board';
+    start();
+  }
+  function lock() {
+    role = null; pin = ''; entry = ''; drawDots();
+    try { sessionStorage.removeItem(KEY_SESSION); } catch (e) { /* ignore */ }
+    clearInterval(timer); timer = null;
+    $('#app').hidden = true; $('#lock').hidden = false;
+  }
+
+  /* ---------- data ---------- */
+  var SAMPLE_FOOD = [['Nasi Lemak Ayam Goreng', 12], ['Mee Goreng Mamak', 9], ['Teh Tarik', 3.5], ['Roti Canai', 2.2], ['Ayam Penyet', 13.5], ['Sirap Bandung', 4]];
+  var SAMPLE_SVC = {
+    workshop: ['Servis berkala', 'Tukar minyak enjin', 'Alignment & balancing'],
+    salon_clinic: ['Gunting rambut', 'Rawatan muka', 'Pemeriksaan & cuci gigi'],
+    property_homestay: ['Unit A (2 bilik)', 'Unit B (3 bilik)']
+  };
+  var NAMES = ['Ahmad', 'Siti', 'Lim', 'Kumar', 'Aina', 'Faizal', 'Mei Ling', 'Raju'];
+  function rid() { return (Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).toUpperCase().slice(-6); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function makeSample(minsAgo, status) {
+    var base = { customer: pick(NAMES), status: status || 'PENDING_PAYMENT', created_at: new Date(Date.now() - (minsAgo || 0) * 60000).toISOString() };
+    if (isFood) {
+      var n = 1 + Math.floor(Math.random() * 3), items = [], total = 0;
+      for (var i = 0; i < n; i++) { var it = pick(SAMPLE_FOOD), q = 1 + Math.floor(Math.random() * 2); items.push({ name: it[0], qty: q, price: it[1] }); total += q * it[1]; }
+      base.id = '#ORD-' + rid(); base.type = 'order'; base.items = items; base.total = total;
+      base.how = pick(['dinein', 'pickup', 'delivery']); base.table = base.how === 'dinein' ? String(1 + Math.floor(Math.random() * 12)) : '';
+    } else {
+      var svc = pick(SAMPLE_SVC[CFG.category] || SAMPLE_SVC.workshop);
+      base.id = '#BKG-' + rid(); base.type = 'booking'; base.service = svc; base.total = 50 + Math.floor(Math.random() * 150);
+      base.date = new Date().toISOString().slice(0, 10); base.time = pick(['09:00', '11:00', '14:00', '16:00']);
+      base.notes = CFG.category === 'property_homestay' ? pick(['2 dewasa', '4 dewasa, 2 kanak-kanak']) : pick(['WXY 1234', 'BNM 8821', 'Kali pertama']);
+    }
+    return base;
+  }
+  function loadDemo() {
+    var raw = load(KEY_DEMO), arr = null;
+    try { arr = raw ? JSON.parse(raw) : null; } catch (e) { arr = null; }
+    if (!Array.isArray(arr)) { arr = [makeSample(14, 'PENDING_PAYMENT'), makeSample(9, 'IN_PROGRESS'), makeSample(4, 'READY'), makeSample(70, 'COMPLETED')]; store(KEY_DEMO, JSON.stringify(arr)); }
+    return arr;
+  }
+  function saveDemo() { store(KEY_DEMO, JSON.stringify(orders)); }
+
+  function fetchLive(done) {
+    var u = scriptUrl();
+    fetch(u + (u.indexOf('?') > -1 ? '&' : '?') + 'action=list&pin=' + encodeURIComponent(pin) + '&t=' + Date.now())
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || d.ok === false) { liveMsg = 'Sheet menolak PIN / ralat: ' + ((d && d.error) || 'tidak diketahui'); }
+        else {
+          if (d.role && d.role !== role && (d.role === 'staff' || d.role === 'owner')) { role = d.role; buildChrome(); }   /* the sheet is the authority */
+          orders = Array.isArray(d.orders) ? d.orders : []; liveMsg = '';
+        }
+        done();
+      })
+      .catch(function () { liveMsg = 'Tiada sambungan ke Google Sheet. Cuba lagi...'; done(); });
+  }
+  function refresh() {
+    if (isLive()) fetchLive(render); else { orders = loadDemo(); render(); }
+  }
+  function setStatus(id, status) {
+    orders.forEach(function (o) { if (o.id === id) o.status = status; });
+    if (isLive()) {
+      try { fetch(scriptUrl(), { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'status', id: id, status: status, pin: pin }), keepalive: true }); } catch (e) { /* ignore */ }
+    } else { saveDemo(); }
+    render();
+  }
+
+  /* ---------- sound ---------- */
+  function chime() {
+    if (!soundOn || !audioCtx) return;
+    try {
+      var t = audioCtx.currentTime;
+      [880, 1175].forEach(function (f, i) {
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'sine'; o.frequency.value = f; o.connect(g); g.connect(audioCtx.destination);
+        g.gain.setValueAtTime(0.0001, t + i * 0.22); g.gain.exponentialRampToValueAtTime(0.25, t + i * 0.22 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.22 + 0.4);
+        o.start(t + i * 0.22); o.stop(t + i * 0.22 + 0.45);
+      });
+    } catch (e) { /* ignore */ }
+  }
+
+  /* ---------- rendering ---------- */
+  function buildChrome() {
+    var owner = role === 'owner';
+    var br = $('#b-role'); br.textContent = owner ? 'PEMILIK' : 'STAF'; br.className = 'badge' + (owner ? ' owner' : '');
+    var bm = $('#b-mode'); bm.textContent = isLive() ? 'LIVE' : 'DEMO'; bm.className = 'badge ' + (isLive() ? 'live' : 'demo');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-owner]'), function (b) { b.hidden = !owner; });
+    var sim = $('#b-sim'); sim.textContent = T.sim; sim.hidden = isLive();
+    $('#b-sound').setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    if (!owner && tab !== 'board') tab = 'board';
+  }
+
+  function summaryNode(o) {
+    var box = el('div');
+    if (o.type === 'order') {
+      var ul = el('ul');
+      (o.items || []).forEach(function (it) { ul.appendChild(el('li', '', it.qty + 'x ' + it.name)); });
+      box.appendChild(ul);
+      var how = { dinein: 'Makan di sini' + (o.table ? ' (meja ' + o.table + ')' : ''), pickup: 'Ambil sendiri', delivery: 'Hantar' + (o.address ? ': ' + o.address : '') }[o.how] || '';
+      if (how) box.appendChild(el('div', 'note', how));
+    } else {
+      box.appendChild(el('div', '', o.service || ''));
+      box.appendChild(el('div', 'note', [o.date, o.time].filter(Boolean).join(' · ') + (o.notes ? ' · ' + o.notes : '')));
+    }
+    if (o.type === 'order' && o.notes) box.appendChild(el('div', 'note', '📝 ' + o.notes));
+    return box;
+  }
+  function card(o, withAction) {
+    var c = el('div', 'card');
+    var top = el('div', 'top'); top.appendChild(el('span', '', o.id)); top.appendChild(el('span', 'tot', role === 'owner' ? money(o.total) : 'RM ••••')); c.appendChild(top);
+    c.appendChild(el('div', 'meta', (o.customer || '-') + ' · ' + ago(o.created_at)));
+    c.appendChild(summaryNode(o));
+    if (withAction && NEXT[o.status]) {
+      var b = el('button', 'btn sm', ACTION[o.status]); b.type = 'button'; b.style.width = '100%';
+      b.addEventListener('click', function () { setStatus(o.id, NEXT[o.status]); });
+      c.appendChild(b);
+    }
+    return c;
+  }
+  function kpi(label, value) { var k = el('div', 'kpi'); k.appendChild(el('small', '', label)); k.appendChild(el('b', '', String(value))); return k; }
+
+  function render() {
+    if (!role) return;
+    var owner = role === 'owner';
+    var today = orders.filter(function (o) { return sameDay(o.created_at); });
+    var by = function (s) { return orders.filter(function (o) { return o.status === s; }).sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); }); };
+    var P = by('PENDING_PAYMENT'), G = by('IN_PROGRESS'), R = by('READY'), D = by('COMPLETED');
+    // new pending order -> chime
+    var ids = {}; orders.forEach(function (o) { ids[o.id] = 1; });
+    if (knownIds) { var fresh = P.some(function (o) { return !knownIds[o.id]; }); if (fresh) chime(); }
+    knownIds = ids;
+
+    var k = $('#kpis'); k.innerHTML = '';
+    k.appendChild(kpi(T.one + ' hari ini', today.length));
+    k.appendChild(kpi(T.pend, P.length)); k.appendChild(kpi(T.prog, G.length)); k.appendChild(kpi(T.ready, R.length));
+    if (owner) {                                           // revenue / sales are never built for staff
+      k.appendChild(kpi(T.done + ' hari ini', D.filter(function (o) { return sameDay(o.created_at); }).length));
+      k.appendChild(kpi('Jualan hari ini', money(D.filter(function (o) { return sameDay(o.created_at); }).reduce(function (s, o) { return s + Number(o.total || 0); }, 0))));
+    }
+    var pane = $('#pane-board'); pane.innerHTML = '';
+    [['pend', T.pend, P], ['prog', T.prog, G], ['ready', T.ready, R]].forEach(function (c) {
+      var col = el('div', 'col ' + c[0]); var h = el('h2'); h.appendChild(el('span', '', c[1])); h.appendChild(el('span', '', String(c[2].length))); col.appendChild(h);
+      if (!c[2].length) col.appendChild(el('div', 'empty', 'Tiada'));
+      c[2].forEach(function (o) { col.appendChild(card(o, true)); });
+      pane.appendChild(col);
+    });
+    if (liveMsg) { var m = el('div', 'msg', liveMsg); pane.appendChild(m); }
+
+    var hp = $('#pane-history'); hp.innerHTML = '';
+    if (owner) {
+      hp.appendChild(el('h2', '', 'Sejarah selesai (' + D.length + ')'));
+      var wrap = el('div', 'hist'); D.slice().reverse().forEach(function (o) { wrap.appendChild(card(o, false)); });
+      if (!D.length) wrap.appendChild(el('div', 'empty', 'Belum ada rekod selesai.'));
+      hp.appendChild(wrap);
+    }
+    showTab();
+  }
+
+  function renderSettings() {
+    var sp = $('#pane-settings'); sp.innerHTML = '';
+    if (role !== 'owner') return;
+    var p = el('div', 'panel'); p.appendChild(el('h2', '', 'Google Sheets (Apps Script)'));
+    p.appendChild(el('div', 'msg', isLive() ? 'Mod LIVE: papan ini membaca & menulis ke Google Sheet anda.' : 'Mod DEMO: data contoh sahaja, disimpan dalam pelayar ini.'));
+    var inp = el('input'); inp.type = 'url'; inp.placeholder = 'https://script.google.com/macros/s/.../exec'; inp.value = load(KEY_URL) || CFG.script || ''; inp.style.marginTop = '10px'; p.appendChild(inp);
+    var row = el('div', 'hrow'); row.style.marginTop = '10px';
+    var save = el('button', 'btn sm', 'Simpan URL'); save.type = 'button';
+    save.addEventListener('click', function () { store(KEY_URL, inp.value.trim() || null); buildChrome(); liveMsg = ''; refresh(); renderSettings(); });
+    var test = el('button', 'btn ghost sm', 'Uji sambungan'); test.type = 'button';
+    var out = el('div', 'msg', '');
+    test.addEventListener('click', function () {
+      var u = inp.value.trim(); if (!u) { out.textContent = 'Masukkan URL dahulu.'; return; }
+      out.textContent = 'Menguji...';
+      fetch(u + (u.indexOf('?') > -1 ? '&' : '?') + 'action=list&pin=' + encodeURIComponent(pin) + '&t=' + Date.now()).then(function (r) { return r.json(); })
+        .then(function (d) { out.textContent = d && d.ok ? 'Berjaya. Peranan: ' + d.role + ', ' + (d.orders || []).length + ' rekod.' : 'Sheet membalas ralat: ' + ((d && d.error) || '?'); })
+        .catch(function () { out.textContent = 'Gagal sambung. Semak URL dan tetapan "Anyone" pada deployment.'; });
+    });
+    row.appendChild(save); row.appendChild(test); p.appendChild(row); p.appendChild(out); sp.appendChild(p);
+    var q = el('div', 'panel'); q.appendChild(el('h2', '', 'Data demo'));
+    q.appendChild(el('div', 'msg', 'Padam semua data contoh dan mulakan semula.'));
+    var rb = el('button', 'btn ghost sm', 'Reset data demo'); rb.type = 'button'; rb.style.marginTop = '10px';
+    rb.addEventListener('click', function () { store(KEY_DEMO, null); knownIds = null; refresh(); });
+    q.appendChild(rb); sp.appendChild(q);
+    var n = el('div', 'panel'); n.appendChild(el('h2', '', 'Keselamatan PIN'));
+    n.appendChild(el('div', 'msg', 'Dalam mod DEMO, PIN hanya mengunci paparan ini (PIN disimpan sebagai cincang, bukan teks). Dalam mod LIVE, Google Sheet mengesahkan PIN di pelayan dan tidak menghantar jumlah RM kepada Staf.'));
+    sp.appendChild(n);
+  }
+
+  function showTab() {
+    ['board', 'history', 'settings'].forEach(function (t) { $('#pane-' + t).hidden = t !== tab; });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false'); });
+    if (tab === 'settings') renderSettings();
+  }
+
+  function start() {
+    buildChrome(); refresh();
+    clearInterval(timer);
+    timer = setInterval(function () { if (isLive()) refresh(); else render(); }, isLive() ? 8000 : 30000);
+  }
+
+  /* ---------- wiring ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+    b.addEventListener('click', function () { if (b.hasAttribute('data-owner') && role !== 'owner') return; tab = b.getAttribute('data-tab'); showTab(); });
+  });
+  $('#b-lock').addEventListener('click', lock);
+  $('#b-sound').addEventListener('click', function () { soundOn = !soundOn; store(KEY_SOUND, soundOn ? '1' : '0'); $('#b-sound').setAttribute('aria-pressed', soundOn ? 'true' : 'false'); if (soundOn) chime(); });
+  $('#b-sim').addEventListener('click', function () { orders = loadDemo(); orders.push(makeSample(0, 'PENDING_PAYMENT')); saveDemo(); render(); });
+  soundOn = load(KEY_SOUND) !== '0';
+  buildPad(); drawDots();
+  try {
+    var saved = JSON.parse(sessionStorage.getItem(KEY_SESSION) || 'null');
+    if (saved && saved.pin) { var r0 = verify(saved.pin); if (r0) unlock(r0, saved.pin); }
+  } catch (e) { /* ignore */ }
+})();
+</script>
+</body>
+</html>
