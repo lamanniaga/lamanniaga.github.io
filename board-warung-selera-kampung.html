@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0f17">
 <title>Papan Operasi - Warung Selera Kampung</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#a55b4c;--on-accent:#ffffff;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#5b7e57;--on-accent:#ffffff;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
@@ -539,7 +539,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     if (dine) tl.appendChild(el('span', 'tbadge', '(' + t('dine') + ' ' + (o.table || '-') + ')'));
     else if (take) tl.appendChild(el('span', 'tbadge tk', '(' + t('take') + ')'));
     top.appendChild(tl);
-    top.appendChild(role === 'owner' ? el('span', 'tot', money(o.total)) : el('span', 'tot mask', 'RM ••••'));
+    top.appendChild(role !== 'kitchen' ? el('span', 'tot', money(o.total)) : el('span', 'tot mask', 'RM ••••'));
     c.appendChild(top);
     c.appendChild(el('div', 'meta', (o.customer || '-') + ' · ' + ago(o.created_at) + ' - ' + hhmm(o.created_at) + (o.staff_id ? ' · ' + o.staff_id : '')));
     c.appendChild(summaryNode(o));
@@ -566,10 +566,12 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     var k = $('#kpis'); k.innerHTML = ''; k.hidden = tab !== 'board';
     k.appendChild(kpi(tf('kpi_today', { one: t('one') }), today.length));
     k.appendChild(kpi(t('pend'), P.length)); k.appendChild(kpi(t('prog'), G.length)); k.appendChild(kpi(t('ready'), R.length));
-    if (role !== 'kitchen') {                              /* RM figures hidden ONLY for Kitchen; Staff & Owner see RM */
+    if (role !== 'kitchen') {
       var dt = D.filter(function (o) { return sameDay(o.created_at); });
       k.appendChild(kpi(t('kpi_done'), dt.length));
-      k.appendChild(kpi(t('kpi_sales'), money(dt.reduce(function (s, o) { return s + Number(o.total || 0); }, 0))));
+      if (owner) {
+        k.appendChild(kpi(t('kpi_sales'), money(dt.reduce(function (s, o) { return s + Number(o.total || 0); }, 0))));
+      }
     }
     var pane = $('#pane-board'); pane.innerHTML = '';
     var cols = el('div', 'cols');
