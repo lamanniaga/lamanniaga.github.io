@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0f17">
 <title>Papan Operasi - Salon Kak Nina</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#a7727f;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#a65b6f;--on-accent:#ffffff;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
@@ -188,7 +188,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '{one} hari ini', kpi_done: 'Selesai hari ini', kpi_sales: 'Jualan hari ini', none: 'Tiada', hist: 'Sejarah selesai', hist_empty: 'Belum ada rekod selesai.',
       dine: 'MEJA', take: 'AMBIL SENDIRI', ago_now: 'baru sahaja', ago_min: '{n} min lalu', ago_hr: '{n} j lalu', note_lbl: 'Nota',
       pos_title: 'Ambil Order', pos_dine: 'Makan Sini (Meja #)', pos_take: 'Ambil Sendiri', pos_table: 'No. meja', pos_name: 'Nama pelanggan (pilihan)', pos_notes: 'Catatan order',
-      pos_empty: 'Belum ada item', pos_total: 'Jumlah', pos_send: '✅ Hantar Order ke Dapur', pos_sent: 'Order {id} dihantar ke dapur.', pos_e_items: 'Pilih sekurang-kurangnya satu item.', pos_e_table: 'Masukkan nombor meja.', pos_nomenu: 'Tiada menu.',
+      pos_empty: 'Belum ada item', pos_total: 'Jumlah', pos_send: '✅ Hantar Order ke Dapur', pos_sent: 'Order {id} dihantar ke dapur.', pos_e_items: 'Pilih sekurang-kurangnya satu item.', pos_e_table: 'Masukkan nombor meja.', pos_nomenu: 'Tiada menu.', pos_search: '🔍 Cari menu...', pos_all: 'Semua', pos_cart: 'Pesanan semasa', pos_more: 'Menunjukkan {n} item pertama. Guna carian atau pilih kategori.',
       item_note: '+ Nota item (pilihan)', item_note_ph: 'Nota untuk dapur...', p1: 'Kurang pedas', p2: 'Tanpa sayur', p3: 'Kurang manis',
       menu_title: 'Urus Menu', menu_cat: 'Kategori', menu_name: 'Nama item', menu_price: 'Harga (RM)', menu_img: 'URL gambar (pilihan)', menu_save: 'Simpan item', menu_update: 'Kemas kini item',
       menu_cancel: 'Batal', menu_edit: 'Ubah', menu_del: 'Padam', menu_list: 'Item tambahan pemilik', menu_static: 'Item asal laman web: {n} (diubah melalui admin).', menu_empty: 'Belum ada item tambahan.', menu_err: 'Isi nama item.', confirm_del: 'Padam item ini?',
@@ -206,7 +206,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '{one} today', kpi_done: 'Completed today', kpi_sales: 'Sales today', none: 'None', hist: 'Completed history', hist_empty: 'No completed records yet.',
       dine: 'TABLE', take: 'TAKEAWAY', ago_now: 'just now', ago_min: '{n} min ago', ago_hr: '{n} h ago', note_lbl: 'Note',
       pos_title: 'Take Order', pos_dine: 'Dine-in (Table #)', pos_take: 'Takeaway', pos_table: 'Table no.', pos_name: 'Customer name (optional)', pos_notes: 'Order notes',
-      pos_empty: 'No items yet', pos_total: 'Total', pos_send: '✅ Send Order to Kitchen', pos_sent: 'Order {id} sent to the kitchen.', pos_e_items: 'Choose at least one item.', pos_e_table: 'Enter the table number.', pos_nomenu: 'No menu.',
+      pos_empty: 'No items yet', pos_total: 'Total', pos_send: '✅ Send Order to Kitchen', pos_sent: 'Order {id} sent to the kitchen.', pos_e_items: 'Choose at least one item.', pos_e_table: 'Enter the table number.', pos_nomenu: 'No menu.', pos_search: '🔍 Search menu...', pos_all: 'All', pos_cart: 'Current order', pos_more: 'Showing the first {n} items. Use search or pick a category.',
       item_note: '+ Item note (optional)', item_note_ph: 'Note for the kitchen...', p1: 'Less spicy', p2: 'No vegetables', p3: 'Less sweet',
       menu_title: 'Manage Menu', menu_cat: 'Category', menu_name: 'Item name', menu_price: 'Price (RM)', menu_img: 'Image URL (optional)', menu_save: 'Save item', menu_update: 'Update item',
       menu_cancel: 'Cancel', menu_edit: 'Edit', menu_del: 'Delete', menu_list: 'Owner-added items', menu_static: 'Original website items: {n} (changed via admin).', menu_empty: 'No added items yet.', menu_err: 'Enter the item name.', confirm_del: 'Delete this item?',
@@ -214,7 +214,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       pins_title: 'Configured PINs', pin_owner: 'Owner', pin_kitchen: 'Kitchen', pin_staff: 'Staff',
       sheet_title: 'Google Sheets (Apps Script)', live_msg: 'LIVE mode: this board reads and writes your Google Sheet.', demo_msg: 'DEMO mode: sample data only, stored in this browser.',
       save_url: 'Save URL', test_url: 'Test connection', demo_title: 'Demo data', demo_txt: 'Delete all sample data and start over.', demo_reset: 'Reset demo data',
-      sec_title: 'PIN security', sec_txt: 'In DEMO mode the PINs only lock this screen (stored hashed). In LIVE mode the Google Sheet verifies the PIN on the server: Kitchen can only move Waiting/Cooking/Ready, Staff can only press Complete, and RM figures are not sent to them.',
+      sec_title: 'PIN security', sec_txt: 'In DEMO mode the PINs only lock this screen (stored hashed). In LIVE mode the Google Sheet verifies the PIN on the server: Kitchen can only move Waiting/Cooking/Ready, Staff can only press Complete, and RM figures are never sent to Kitchen (Owner and Staff see RM).',
       saved: 'Saved.', sent_unknown: 'Sent (reply could not be confirmed).', no_conn: 'No connection to the Google Sheet. Retrying...', rejected: 'Sheet rejected the PIN / error: ' },
     th: { lock_desc: 'ใส่ PIN 4 หลัก เจ้าของ ครัว และพนักงานมี PIN แยกกัน', sid_label: 'Staff ID (ไม่บังคับ สำหรับ PIN พนักงาน)', sid_ph: 'เลือก / พิมพ์ Staff ID', pin_wrong: 'PIN ไม่ถูกต้อง',
       role_owner: 'เจ้าของ', role_kitchen: 'ครัว', role_staff: 'พนักงาน', role_ops: 'ปฏิบัติการ', sound: '🔔 เสียง', lock: '🔒 ล็อก / เปลี่ยนบทบาท',
@@ -224,7 +224,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '{one}วันนี้', kpi_done: 'เสร็จสิ้นวันนี้', kpi_sales: 'ยอดขายวันนี้', none: 'ไม่มี', hist: 'ประวัติที่เสร็จสิ้น', hist_empty: 'ยังไม่มีรายการที่เสร็จสิ้น',
       dine: 'โต๊ะ', take: 'รับกลับบ้าน', ago_now: 'เมื่อสักครู่', ago_min: '{n} นาทีที่แล้ว', ago_hr: '{n} ชม.ที่แล้ว', note_lbl: 'หมายเหตุ',
       pos_title: 'รับออเดอร์', pos_dine: 'ทานที่ร้าน (โต๊ะ #)', pos_take: 'รับกลับบ้าน', pos_table: 'หมายเลขโต๊ะ', pos_name: 'ชื่อลูกค้า (ไม่บังคับ)', pos_notes: 'หมายเหตุออเดอร์',
-      pos_empty: 'ยังไม่มีรายการ', pos_total: 'รวม', pos_send: '✅ ส่งออเดอร์เข้าครัว', pos_sent: 'ส่งออเดอร์ {id} เข้าครัวแล้ว', pos_e_items: 'เลือกอย่างน้อยหนึ่งรายการ', pos_e_table: 'ใส่หมายเลขโต๊ะ', pos_nomenu: 'ไม่มีเมนู',
+      pos_empty: 'ยังไม่มีรายการ', pos_total: 'รวม', pos_send: '✅ ส่งออเดอร์เข้าครัว', pos_sent: 'ส่งออเดอร์ {id} เข้าครัวแล้ว', pos_e_items: 'เลือกอย่างน้อยหนึ่งรายการ', pos_e_table: 'ใส่หมายเลขโต๊ะ', pos_nomenu: 'ไม่มีเมนู', pos_search: '🔍 ค้นหาเมนู...', pos_all: 'ทั้งหมด', pos_cart: 'ออเดอร์ปัจจุบัน', pos_more: 'แสดง {n} รายการแรก ใช้ค้นหาหรือเลือกหมวดหมู่',
       item_note: '+ หมายเหตุรายการ (ไม่บังคับ)', item_note_ph: 'หมายเหตุถึงครัว...', p1: 'เผ็ดน้อย', p2: 'ไม่ใส่ผัก', p3: 'หวานน้อย',
       menu_title: 'จัดการเมนู', menu_cat: 'หมวดหมู่', menu_name: 'ชื่อรายการ', menu_price: 'ราคา (RM)', menu_img: 'URL รูปภาพ (ไม่บังคับ)', menu_save: 'บันทึกรายการ', menu_update: 'อัปเดตรายการ',
       menu_cancel: 'ยกเลิก', menu_edit: 'แก้ไข', menu_del: 'ลบ', menu_list: 'รายการที่เจ้าของเพิ่ม', menu_static: 'รายการเดิมของเว็บไซต์: {n} (แก้ไขผ่านแอดมิน)', menu_empty: 'ยังไม่มีรายการเพิ่ม', menu_err: 'ใส่ชื่อรายการ', confirm_del: 'ลบรายการนี้?',
@@ -238,7 +238,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '今日{one}', kpi_done: '今日已完成', kpi_sales: '今日销售额', none: '无', hist: '已完成记录', hist_empty: '暂无已完成记录。',
       dine: '桌', take: '自取', ago_now: '刚刚', ago_min: '{n} 分钟前', ago_hr: '{n} 小时前', note_lbl: '备注',
       pos_title: '下单', pos_dine: '堂食（桌号 #）', pos_take: '自取', pos_table: '桌号', pos_name: '顾客姓名（选填）', pos_notes: '订单备注',
-      pos_empty: '尚无项目', pos_total: '合计', pos_send: '✅ 送单到厨房', pos_sent: '订单 {id} 已送到厨房。', pos_e_items: '请至少选择一个项目。', pos_e_table: '请输入桌号。', pos_nomenu: '没有菜单。',
+      pos_empty: '尚无项目', pos_total: '合计', pos_send: '✅ 送单到厨房', pos_sent: '订单 {id} 已送到厨房。', pos_e_items: '请至少选择一个项目。', pos_e_table: '请输入桌号。', pos_nomenu: '没有菜单。', pos_search: '🔍 搜索菜单...', pos_all: '全部', pos_cart: '当前订单', pos_more: '显示前 {n} 项。请使用搜索或选择分类。',
       item_note: '+ 单品备注（选填）', item_note_ph: '给厨房的备注...', p1: '少辣', p2: '不要蔬菜', p3: '少甜',
       menu_title: '管理菜单', menu_cat: '分类', menu_name: '项目名称', menu_price: '价格 (RM)', menu_img: '图片网址（选填）', menu_save: '保存项目', menu_update: '更新项目',
       menu_cancel: '取消', menu_edit: '编辑', menu_del: '删除', menu_list: '老板新增的项目', menu_static: '网站原有项目：{n}（请通过后台修改）', menu_empty: '尚无新增项目。', menu_err: '请输入项目名称。', confirm_del: '删除此项目？',
@@ -252,7 +252,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '{one} hari ini', kpi_done: 'Selesai hari ini', kpi_sales: 'Penjualan hari ini', none: 'Kosong', hist: 'Riwayat selesai', hist_empty: 'Belum ada catatan selesai.',
       dine: 'MEJA', take: 'BAWA PULANG', ago_now: 'baru saja', ago_min: '{n} mnt lalu', ago_hr: '{n} jam lalu', note_lbl: 'Catatan',
       pos_title: 'Ambil Pesanan', pos_dine: 'Makan di Sini (Meja #)', pos_take: 'Bawa Pulang', pos_table: 'No. meja', pos_name: 'Nama pelanggan (opsional)', pos_notes: 'Catatan pesanan',
-      pos_empty: 'Belum ada item', pos_total: 'Total', pos_send: '✅ Kirim Pesanan ke Dapur', pos_sent: 'Pesanan {id} dikirim ke dapur.', pos_e_items: 'Pilih setidaknya satu item.', pos_e_table: 'Masukkan nomor meja.', pos_nomenu: 'Tidak ada menu.',
+      pos_empty: 'Belum ada item', pos_total: 'Total', pos_send: '✅ Kirim Pesanan ke Dapur', pos_sent: 'Pesanan {id} dikirim ke dapur.', pos_e_items: 'Pilih setidaknya satu item.', pos_e_table: 'Masukkan nomor meja.', pos_nomenu: 'Tidak ada menu.', pos_search: '🔍 Cari menu...', pos_all: 'Semua', pos_cart: 'Pesanan saat ini', pos_more: 'Menampilkan {n} item pertama. Gunakan pencarian atau pilih kategori.',
       item_note: '+ Catatan item (opsional)', item_note_ph: 'Catatan untuk dapur...', p1: 'Kurang pedas', p2: 'Tanpa sayur', p3: 'Kurang manis',
       menu_title: 'Kelola Menu', menu_cat: 'Kategori', menu_name: 'Nama item', menu_price: 'Harga (RM)', menu_img: 'URL gambar (opsional)', menu_save: 'Simpan item', menu_update: 'Perbarui item',
       menu_cancel: 'Batal', menu_edit: 'Ubah', menu_del: 'Hapus', menu_list: 'Item tambahan pemilik', menu_static: 'Item asli situs: {n} (ubah lewat admin).', menu_empty: 'Belum ada item tambahan.', menu_err: 'Isi nama item.', confirm_del: 'Hapus item ini?',
@@ -616,7 +616,6 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   function renderPos() {
     var p = $('#pane-pos'); p.innerHTML = '';
     if (!isFood || (role !== 'owner' && role !== 'staff')) return;
-    var y = window.scrollY;
     var box = el('div', 'panel'); box.appendChild(el('h2', '', t('pos_title')));
     var seg = el('div', 'seg');
     [['dinein', 'pos_dine'], ['pickup', 'pos_take']].forEach(function (x) {
@@ -631,59 +630,80 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     var ni = el('input'); ni.type = 'text'; ni.maxLength = 60; ni.value = pos.name; ni.addEventListener('input', function () { pos.name = ni.value; }); box.appendChild(ni);
     p.appendChild(box);
 
-    var menu = allMenu(), mp = el('div', 'panel'), secs = [], total = 0, n = 0;
-    menu.forEach(function (it) {
-      var q = pos.cart[it.id] || 0; if (q) { n += q; total += q * (it.price || 0); }
-      if (secs.indexOf(it.section) < 0) secs.push(it.section);
-    });
-    if (!menu.length) mp.appendChild(el('div', 'empty', t('pos_nomenu')));
-    if (menu.length) {
-      var srch = el('input'); srch.type = 'search'; srch.placeholder = '🔍 Cari menu...'; srch.value = pos.q || '';
-      srch.style.marginBottom = '10px';
-      srch.addEventListener('input', function () { pos.q = srch.value; renderPos(); var elS = $('#pane-pos input[type=search]'); if (elS) { elS.focus(); elS.setSelectionRange(elS.value.length, elS.value.length); } });
-      mp.appendChild(srch);
+    var menu = allMenu(), secs = [], POS_CAP = 100;
+    menu.forEach(function (it) { if (secs.indexOf(it.section) < 0) secs.push(it.section); });
+    if (pos.sec !== 'ALL' && secs.indexOf(pos.sec) < 0) pos.sec = secs[0] || 'ALL';   /* first category by default */
 
-      if (!pos.sec && secs.length) pos.sec = secs[0];
-      if (pos.sec !== 'ALL' && secs.indexOf(pos.sec) < 0 && secs.length) pos.sec = secs[0];
+    var mp = el('div', 'panel'), list = el('div'), pills = [];
+    var fp = el('div', 'panel'), cartBox = el('div'), totalEl = el('div', 'msg');
 
-      var pillBar = el('div', 'pos-pills');
-      [['ALL', 'Semua (' + menu.length + ')']].concat(secs.map(function (s) { return [s, s]; })).forEach(function (pair) {
-        var pb = btn('pos-pill', pair[1], function () { pos.sec = pair[0]; pos.q = ''; renderPos(); });
-        pb.setAttribute('aria-pressed', (!pos.q && pos.sec === pair[0]) ? 'true' : 'false');
-        pillBar.appendChild(pb);
-      });
-      mp.appendChild(pillBar);
-
-      var qLower = (pos.q || '').trim().toLowerCase();
-      var visible = menu.filter(function (it) {
-        if (qLower) return it.name.toLowerCase().indexOf(qLower) > -1 || it.section.toLowerCase().indexOf(qLower) > -1;
+    function setQty(id, v) {
+      if (v > 0) pos.cart[id] = Math.min(99, v); else { delete pos.cart[id]; delete pos.inotes[id]; delete pos.open[id]; }
+      drawList(); drawCart();
+    }
+    function drawList() {                       /* only the list is redrawn: the search box and pill bar keep focus and scroll */
+      var qL = (pos.q || '').trim().toLowerCase();
+      pills.forEach(function (pb) { pb.b.setAttribute('aria-pressed', (!qL && pos.sec === pb.key) ? 'true' : 'false'); });
+      var vis = menu.filter(function (it) {
+        if (qL) return it.name.toLowerCase().indexOf(qL) > -1 || it.section.toLowerCase().indexOf(qL) > -1;
         return pos.sec === 'ALL' || it.section === pos.sec;
       });
-      visible.forEach(function (it) {
-        var q = pos.cart[it.id] || 0;
-        var row = el('div', 'prow'), nm = el('div', 'pn', it.name);
-        nm.appendChild(el('small', '', it.price == null ? '' : money(it.price)));
+      list.innerHTML = '';
+      vis.slice(0, POS_CAP).forEach(function (it) {
+        var q = pos.cart[it.id] || 0, row = el('div', 'prow'), nm = el('div', 'pn', it.name);
+        nm.appendChild(el('small', '', (it.price == null ? '' : money(it.price)) + (qL ? (it.price == null ? '' : ' · ') + it.section : '')));
         row.appendChild(nm);
         var qt = el('div', 'qty');
-        qt.appendChild(btn('', '−', function () { var v = Math.max(0, (pos.cart[it.id] || 0) - 1); if (v) pos.cart[it.id] = v; else { delete pos.cart[it.id]; delete pos.inotes[it.id]; delete pos.open[it.id]; } renderPos(); }));
+        qt.appendChild(btn('', '−', function () { setQty(it.id, (pos.cart[it.id] || 0) - 1); }));
         qt.appendChild(el('b', '', String(q)));
-        qt.appendChild(btn('plus', '+', function () { pos.cart[it.id] = Math.min(99, (pos.cart[it.id] || 0) + 1); renderPos(); }));
-        row.appendChild(qt); mp.appendChild(row);
-        if (q) {
-          mp.appendChild(btn('ntg', pos.inotes[it.id] ? '📝 ' + pos.inotes[it.id] : t('item_note'), function () { pos.open[it.id] = !pos.open[it.id]; renderPos(); }));
-          if (pos.open[it.id]) mp.appendChild(noteBox(pos.inotes, it.id));
-        }
+        qt.appendChild(btn('plus', '+', function () { setQty(it.id, (pos.cart[it.id] || 0) + 1); }));
+        row.appendChild(qt); list.appendChild(row);
       });
+      if (!vis.length) list.appendChild(el('div', 'empty', t('none')));
+      if (vis.length > POS_CAP) list.appendChild(el('div', 'msg', tf('pos_more', { n: POS_CAP })));
+    }
+    function drawCart() {                       /* the current order: shows every chosen item whatever category is open */
+      cartBox.innerHTML = ''; var n = 0, total = 0;
+      menu.forEach(function (it) {
+        var q = pos.cart[it.id] || 0; if (!q) return;
+        n += q; total += q * (it.price || 0);
+        var row = el('div', 'prow'), nm = el('div', 'pn', it.name);
+        nm.appendChild(el('small', '', it.price == null ? '' : money(it.price) + ' × ' + q + ' = ' + money(it.price * q)));
+        row.appendChild(nm);
+        var qt = el('div', 'qty');
+        qt.appendChild(btn('', '−', function () { setQty(it.id, (pos.cart[it.id] || 0) - 1); }));
+        qt.appendChild(el('b', '', String(q)));
+        qt.appendChild(btn('plus', '+', function () { setQty(it.id, (pos.cart[it.id] || 0) + 1); }));
+        row.appendChild(qt); cartBox.appendChild(row);
+        cartBox.appendChild(btn('ntg', pos.inotes[it.id] ? '📝 ' + pos.inotes[it.id] : t('item_note'), function () { pos.open[it.id] = !pos.open[it.id]; drawCart(); }));
+        if (pos.open[it.id]) cartBox.appendChild(noteBox(pos.inotes, it.id));
+      });
+      if (!n) cartBox.appendChild(el('div', 'empty', t('pos_empty')));
+      totalEl.textContent = n ? t('pos_total') + ': ' + money(total) : '';
+    }
+
+    if (!menu.length) mp.appendChild(el('div', 'empty', t('pos_nomenu')));
+    else {
+      var srch = el('input'); srch.type = 'search'; srch.autocomplete = 'off'; srch.placeholder = t('pos_search'); srch.value = pos.q || ''; srch.style.marginBottom = '10px';
+      srch.addEventListener('input', function () { pos.q = srch.value; drawList(); });
+      mp.appendChild(srch);
+      var bar = el('div', 'pos-pills');
+      [['ALL', t('pos_all') + ' (' + menu.length + ')']].concat(secs.map(function (s) { return [s, s]; })).forEach(function (pair) {
+        var pb = btn('pos-pill', pair[1], function () { pos.sec = pair[0]; pos.q = ''; srch.value = ''; drawList(); });
+        pills.push({ key: pair[0], b: pb }); bar.appendChild(pb);
+      });
+      mp.appendChild(bar); mp.appendChild(list);
     }
     p.appendChild(mp);
-    var fp = el('div', 'panel');
+
+    fp.appendChild(el('h2', '', t('pos_cart'))); fp.appendChild(cartBox);
     fp.appendChild(el('label', 'lbl', t('pos_notes')));
     var no = el('textarea'); no.rows = 2; no.maxLength = 280; no.value = pos.notes; no.addEventListener('input', function () { pos.notes = no.value; }); fp.appendChild(no);
-    fp.appendChild(el('div', 'msg', n ? t('pos_total') + ': ' + money(total) : t('pos_empty')));
+    totalEl.style.fontWeight = '800'; fp.appendChild(totalEl);
     var send = btn('btn', t('pos_send'), submitPos); send.style.width = '100%'; send.style.marginTop = '10px'; fp.appendChild(send);
     fp.appendChild(el('div', 'msg ' + (pos.ok ? 'ok' : 'err'), pos.msg));
     p.appendChild(fp);
-    window.scrollTo(0, y);
+    drawList(); drawCart();
   }
   function submitPos() {
     var items = [], total = 0;
