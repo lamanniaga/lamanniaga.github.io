@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homestay Anjung Melaka - Bandar Hilir, Melaka</title>
-<meta name="description" content="Nikmati percutian yang selesa dan mesra keluarga di lokasi strategik Bandar Hilir, Melaka.">
+<meta name="description" content="Nikmati percutian santai di Bandar Hilir dengan pilihan unit homestay luas, bersih dan tenang untuk seisi keluarga.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1b4931">
+<meta name="theme-color" content="#8b3a3a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--primary:#1b4931;--secondary:#e9c46a;--accent:#f4a261;--bg:#f9f6f0;--surface:#ffffff;--text:#2c3e50;--muted:#7a848d;--border:#dcdcda;--on-primary:#ffffff;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#1b4931;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+:root{--primary:#8b3a3a;--secondary:#d4a373;--accent:#e07a5f;--bg:#fdfbf7;--surface:#ffffff;--text:#2b2d42;--muted:#7b7b87;--border:#e0dede;--on-primary:#ffffff;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#8b3a3a;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -97,22 +97,47 @@ body.has-cart footer{padding-bottom:110px}
 .price-row .pr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .price{font-family:var(--font-head);font-weight:700;font-size:18px;white-space:nowrap}
 .price.ask{font-size:14px;color:var(--muted);font-weight:600}
+.navr{display:flex;align-items:center;gap:8px}
+.lang-sel{width:auto;padding:7px 8px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body)}
+.tbl-badge{display:inline-block;background:var(--cta);color:var(--on-cta);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tabbar{position:sticky;top:58px;z-index:49;background:var(--bg);border-bottom:1px solid var(--border)}
+.tabbar .wrap{display:grid;grid-template-columns:1fr 1fr}
+.tabbar button{padding:13px 8px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:700 15px var(--font-body);cursor:pointer}
+.tabbar button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--primary)}
+body.tabbed[data-tab="info"] .tp-menu,body.tabbed[data-tab="menu"] .tp-info{display:none!important}
+body.tabbed .brand{max-width:38%}
+body.tabbed section{scroll-margin-top:112px}
+.od-item{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:4px}
+.od-item .od-line{border-bottom:0}
+.note-toggle{background:none;border:0;color:var(--link);font:600 13px var(--font-body);cursor:pointer;padding:2px 0 6px;text-align:left}
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r) * .6);padding:10px;margin-bottom:6px}
+.note-box input{padding:10px 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 12px;font:600 13px var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-block{width:100%}
+.receipt{text-align:center;font-size:15px}
+.rc-id{font:700 28px var(--font-head);margin:6px 0;letter-spacing:.02em}
+.rc-list{text-align:left;margin:14px 0}
+.rc-item{padding:6px 0;border-bottom:1px solid var(--border)}
+.rc-note{color:var(--muted);font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Homestay Anjung Melaka", "telephone": "+60123456704", "address": "Bandar Hilir, Melaka", "description": "Nikmati percutian yang selesa dan mesra keluarga di lokasi strategik Bandar Hilir, Melaka."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Homestay Anjung Melaka", "telephone": "+60123456704", "address": "Bandar Hilir, Melaka", "description": "Nikmati percutian santai di Bandar Hilir dengan pilihan unit homestay luas, bersih dan tenang untuk seisi keluarga."}</script>
 </head>
-<body class="vibe-friendly">
+<body class="vibe-friendly " >
 <div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Homestay Anjung Melaka (belum diaktifkan)</div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">Homestay Anjung Melaka</a>
   <a class="btn btn-sm" href="#book" data-go="book">Tempah</a>
 </div></header>
+
 <main id="top">
-<section class="hero center"><div class="wrap">
-  <h1>Homestay Anjung Melaka - Penginapan Selesa Untuk Keluarga</h1>
-  <p class="sub">Nikmati percutian yang selesa dan mesra keluarga di lokasi strategik Bandar Hilir, Melaka.</p>
+<section class="hero center tp-info"><div class="wrap">
+  <h1>Penginapan Selesa Untuk Seisi Keluarga di Melaka</h1>
+  <p class="sub">Nikmati percutian santai di Bandar Hilir dengan pilihan unit homestay luas, bersih dan tenang untuk seisi keluarga.</p>
   <div class="cta-row">
-    <a class="btn btn-cta" href="#book" data-go="book">Tempah Sekarang</a>
+    <a class="btn btn-cta" href="#book" data-go="book">Tempah Penginapan</a>
     <a class="btn btn-line" href="https://wa.me/60123456704" target="_blank" rel="noopener">WhatsApp kami</a>
   </div>
   <p class="loc">📍 Bandar Hilir, Melaka</p>
@@ -121,13 +146,13 @@ body.has-cart footer{padding-bottom:110px}
 <section id="services"><div class="wrap">
   <h2 class="sec-title">Unit & bilik kami</h2>
   <p class="sec-sub">Pilih unit, kemudian pilih tarikh dan masa daftar masuk.</p>
-  <div class="grid g3"><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Unit A (2 bilik) - RM250 semalam</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Unit A (2 bilik) - RM250 semalam">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Unit B (3 bilik) - RM350 semalam</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Unit B (3 bilik) - RM350 semalam">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Unit C (4 bilik) - RM450 semalam</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Unit C (4 bilik) - RM450 semalam">Tempah servis ini</button></article></div>
+  <div class="grid g3"><article class="card svc"><div class="ico" aria-hidden="true">🏡</div><h3>Unit A (2 bilik) - RM250 semalam</h3><p>Penginapan selesa untuk keluarga kecil yang inginkan percutian ringkas dan menyenangkan.</p><button type="button" class="btn btn-sm" data-service="Unit A (2 bilik) - RM250 semalam">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">🏠</div><h3>Unit B (3 bilik) - RM350 semalam</h3><p>Ruang sederhana luas dengan tiga bilik, sesuai untuk keluarga bercuti bersama.</p><button type="button" class="btn btn-sm" data-service="Unit B (3 bilik) - RM350 semalam">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">🏘️</div><h3>Unit C (4 bilik) - RM450 semalam</h3><p>Unit paling luas dengan empat bilik untuk keselesaan keluarga besar berkumpul.</p><button type="button" class="btn btn-sm" data-service="Unit C (4 bilik) - RM450 semalam">Tempah servis ini</button></article></div>
 </div></section>
 
-<section id="why" class="alt about"><div class="wrap">
-  <h2 class="sec-title">Tentang Kami</h2>
-  <p class="lead">Homestay Anjung Melaka menawarkan pelbagai pilihan penginapan yang luas, bersih, dan selesa untuk keluarga anda berehat ketika melawati bandar bersejarah Melaka.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Strategik</h3><p>Terletak di tengah-tengah Bandar Hilir, memudahkan anda melawat tempat menarik.</p></div><div class="card"><div class="ico" aria-hidden="true">👨‍👩‍</div><h3>Suasana Keluarga</h3><p>Ruang penginapan yang luas dan sesuai untuk percutian santai seisi keluarga.</p></div><div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Bersih &amp; Kemas</h3><p>Kebersihan unit sentiasa diutamakan untuk keselesaan tetamu kami.</p></div></div>
+<section id="why" class="alt about tp-info"><div class="wrap">
+  <h2 class="sec-title">Mengenai Homestay Anjung Melaka</h2>
+  <p class="lead">Homestay Anjung Melaka menyediakan kediaman percutian yang selesa di Bandar Hilir, Melaka. Sesuai untuk percutian keluarga yang mencari suasana rehat yang damai dengan susun atur yang praktikal dan mesra penghuni.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Bandar Hilir</h3><p>Kedudukan strategik di Bandar Hilir memudahkan perancangan aktiviti percutian keluarga.</p></div><div class="card"><div class="ico" aria-hidden="true">👨‍👩‍</div><h3>Mesra Keluarga</h3><p>Ruang kediaman yang selesa dan lapang untuk meluangkan masa berkualiti bersama.</p></div><div class="card"><div class="ico" aria-hidden="true">🛋️</div><h3>Suasana Menenangkan</h3><p>Persekitaran bersih dan tenang untuk rehat yang menyegarkan selepas seharian berjalan.</p></div></div>
 </div></section>
 
 <section id="book"><div class="wrap">
@@ -149,14 +174,14 @@ body.has-cart footer{padding-bottom:110px}
   </form>
 </div></section>
 
-<section id="contact" class="alt"><div class="wrap contact-grid">
+<section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
-    <h2 class="sec-title">Hubungi kami</h2>
-    <p class="sec-sub">Hubungi kami hari ini untuk urusan booking penginapan anda di Melaka!</p>
+    <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
+    <p class="sec-sub">Rancang percutian keluarga anda di Bandar Hilir bersama Homestay Anjung Melaka.</p>
   </div>
   <div>
-    <p>📍 Bandar Hilir, Melaka<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Homestay%20Anjung%20Melaka%20Bandar%20Hilir%2C%20Melaka" target="_blank" rel="noopener">Buka di Google Maps</a></p>
-    <p>🕘 Waktu tempahan: 09:00 &ndash; 22:00</p>
+    <p>📍 Bandar Hilir, Melaka<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Homestay%20Anjung%20Melaka%20Bandar%20Hilir%2C%20Melaka" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>
+    <p>🕘 Waktu tempahan: 08:00 &ndash; 22:00</p>
     <p>📱 <a href="https://wa.me/60123456704" target="_blank" rel="noopener">+60 12-345 6704</a> (WhatsApp)</p>
   </div>
 </div></section>
@@ -166,7 +191,7 @@ body.has-cart footer{padding-bottom:110px}
 
 <script>
 (function () {
-  var B = {"name": "Homestay Anjung Melaka", "whatsapp": "60123456704", "status": "demo", "services": ["Unit A (2 bilik) - RM250 semalam", "Unit B (3 bilik) - RM350 semalam", "Unit C (4 bilik) - RM450 semalam"], "open": "09:00", "close": "22:00", "slot": 60, "slug": "homestay-anjung-melaka", "category": "property_homestay", "script": "", "labels": {"svc": "Unit / bilik", "notes": "Bilangan tetamu (pax)"}};
+  var B = {"name": "Homestay Anjung Melaka", "whatsapp": "60123456704", "status": "demo", "services": ["Unit A (2 bilik) - RM250 semalam", "Unit B (3 bilik) - RM350 semalam", "Unit C (4 bilik) - RM450 semalam"], "open": "08:00", "close": "22:00", "slot": 60, "slug": "homestay-anjung-melaka", "category": "property_homestay", "script": "", "labels": {"svc": "Unit / bilik", "notes": "Bilangan tetamu (pax)"}};
   function $(s) { return document.querySelector(s); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -191,7 +216,9 @@ body.has-cart footer{padding-bottom:110px}
   /* smooth in-page links */
   function go(id) {
     var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    if (typeof setTab === 'function' && document.body.classList.contains('tabbed')) setTab(el.classList.contains('tp-menu') ? 'menu' : 'info');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('data-go')); });

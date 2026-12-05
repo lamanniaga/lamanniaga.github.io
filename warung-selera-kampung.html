@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warung Selera Kampung - Seksyen 7, Shah Alam, Selangor</title>
-<meta name="description" content="Masakan kampung, pesan terus melalui WhatsApp. Nikmati hidangan lazat dan panas setiap hari dengan mudah.">
+<meta name="description" content="Pilihan lauk dan sajian panas membuka selera. Pesan mudah melalui WhatsApp untuk bawa pulang atau penghantaran.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#2d5a27">
+<meta name="theme-color" content="#b43416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--primary:#2d5a27;--secondary:#d4a373;--accent:#bc6c25;--bg:#faedcd;--surface:#fefae0;--text:#283618;--muted:#787c5d;--border:#ddd3b4;--on-primary:#ffffff;--on-hero:#ffffff;--cta:#ffffff;--on-cta:#111827;--link:#2d5a27;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+:root{--primary:#b43416;--secondary:#d97706;--accent:#16a34a;--bg:#fdfbf7;--surface:#ffffff;--text:#262322;--muted:#787573;--border:#dfddd9;--on-primary:#ffffff;--on-hero:#ffffff;--cta:#ffffff;--on-cta:#111827;--link:#b43416;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -97,72 +97,101 @@ body.has-cart footer{padding-bottom:110px}
 .price-row .pr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .price{font-family:var(--font-head);font-weight:700;font-size:18px;white-space:nowrap}
 .price.ask{font-size:14px;color:var(--muted);font-weight:600}
+.navr{display:flex;align-items:center;gap:8px}
+.lang-sel{width:auto;padding:7px 8px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body)}
+.tbl-badge{display:inline-block;background:var(--cta);color:var(--on-cta);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tabbar{position:sticky;top:58px;z-index:49;background:var(--bg);border-bottom:1px solid var(--border)}
+.tabbar .wrap{display:grid;grid-template-columns:1fr 1fr}
+.tabbar button{padding:13px 8px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:700 15px var(--font-body);cursor:pointer}
+.tabbar button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--primary)}
+body.tabbed[data-tab="info"] .tp-menu,body.tabbed[data-tab="menu"] .tp-info{display:none!important}
+body.tabbed .brand{max-width:38%}
+body.tabbed section{scroll-margin-top:112px}
+.od-item{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:4px}
+.od-item .od-line{border-bottom:0}
+.note-toggle{background:none;border:0;color:var(--link);font:600 13px var(--font-body);cursor:pointer;padding:2px 0 6px;text-align:left}
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r) * .6);padding:10px;margin-bottom:6px}
+.note-box input{padding:10px 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 12px;font:600 13px var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-block{width:100%}
+.receipt{text-align:center;font-size:15px}
+.rc-id{font:700 28px var(--font-head);margin:6px 0;letter-spacing:.02em}
+.rc-list{text-align:left;margin:14px 0}
+.rc-item{padding:6px 0;border-bottom:1px solid var(--border)}
+.rc-note{color:var(--muted);font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Warung Selera Kampung", "telephone": "+60123456701", "address": "Seksyen 7, Shah Alam, Selangor", "description": "Masakan kampung, pesan terus melalui WhatsApp. Nikmati hidangan lazat dan panas setiap hari dengan mudah."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Warung Selera Kampung", "telephone": "+60123456701", "address": "Seksyen 7, Shah Alam, Selangor", "description": "Pilihan lauk dan sajian panas membuka selera. Pesan mudah melalui WhatsApp untuk bawa pulang atau penghantaran."}</script>
 </head>
-<body class="vibe-friendly">
+<body class="vibe-friendly tabbed" data-tab="info">
 <div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Warung Selera Kampung (belum diaktifkan)</div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">Warung Selera Kampung</a>
-  <a class="btn btn-sm" href="#order" data-go="order">Pesan</a>
+  <div class="navr"><span id="tbl-badge" class="tbl-badge" hidden></span><select id="lang" class="lang-sel" aria-label="Language"><option value="ms">BM</option><option value="en">EN</option><option value="th">TH</option><option value="zh">ZH</option><option value="id">ID</option></select><a class="btn btn-sm" href="#order" data-go="order" data-i="nav_order">Pesan</a></div>
 </div></header>
+<nav class="tabbar" role="tablist"><div class="wrap"><button type="button" role="tab" data-tab="info" aria-selected="true" data-i="tab_info">Info Restoran</button><button type="button" role="tab" data-tab="menu" aria-selected="false" data-i="tab_menu">Menu &amp; Order</button></div></nav>
 <main id="top">
-<section class="hero center"><div class="wrap">
-  <h1>Warung Selera Kampung di Seksyen 7, Shah Alam</h1>
-  <p class="sub">Masakan kampung, pesan terus melalui WhatsApp. Nikmati hidangan lazat dan panas setiap hari dengan mudah.</p>
+<section class="hero left tp-info"><div class="wrap">
+  <h1>Nikmati Masakan Kampung Asli di Seksyen 7</h1>
+  <p class="sub">Pilihan lauk dan sajian panas membuka selera. Pesan mudah melalui WhatsApp untuk bawa pulang atau penghantaran.</p>
   <div class="cta-row">
-    <a class="btn btn-cta" href="#services" data-go="services">🛒 Lihat menu &amp; pesan</a>
-    <a class="btn btn-line" href="https://wa.me/60123456701" target="_blank" rel="noopener">WhatsApp kami</a>
+    <a class="btn btn-cta" href="#services" data-go="services" data-i="hero_cta">🛒 Lihat menu &amp; pesan</a>
+    <a class="btn btn-line" href="https://wa.me/60123456701" target="_blank" rel="noopener" data-i="hero_wa">WhatsApp kami</a>
   </div>
   <p class="loc">📍 Seksyen 7, Shah Alam, Selangor</p>
 </div></section>
 
-<section id="services"><div class="wrap">
-  <h2 class="sec-title">Menu</h2>
-  <p class="sec-sub">Tekan + untuk tambah ke pesanan anda. Harga boleh berubah; kami akan sahkan di WhatsApp.</p>
-  <div class="menu-tools"><div id="mn-pills" class="pills" role="group" aria-label="Kategori menu"><button type="button" class="pill" data-sec="all" aria-pressed="true">Semua</button><button type="button" class="pill" data-sec="Nasi" aria-pressed="false">Nasi</button><button type="button" class="pill" data-sec="Mee &amp; Sup" aria-pressed="false">Mee &amp; Sup</button><button type="button" class="pill" data-sec="Minuman" aria-pressed="false">Minuman</button><button type="button" class="pill" data-sec="Pencuci Mulut" aria-pressed="false">Pencuci Mulut</button></div></div>
-  <div class="menu-list"><h3 class="menu-sec" data-sec="Nasi">Nasi</h3><article class="card price-row menu-row" data-id="i0" data-sec="Nasi" data-name="nasi lemak ayam goreng"><div class="pr-left"><div class="pr-main"><h3>Nasi Lemak Ayam Goreng</h3><p>Nasi lemak harum berempah berserta ayam goreng rangup panas-panas.</p></div></div><div class="pr-side"><span class="price">RM12</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i1" data-sec="Nasi" data-name="nasi goreng kampung"><div class="pr-left"><div class="pr-main"><h3>Nasi Goreng Kampung</h3><p>Nasi goreng tradisi dengan ikan bilis, cili padi, dan kangkung segar.</p></div></div><div class="pr-side"><span class="price">RM9</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Mee &amp; Sup">Mee &amp; Sup</h3><article class="card price-row menu-row" data-id="i2" data-sec="Mee &amp; Sup" data-name="mee goreng mamak"><div class="pr-left"><div class="pr-main"><h3>Mee Goreng Mamak</h3><p>Mee kuning digoreng sempoi dengan rasa pedas manis yang memikat.</p></div></div><div class="pr-side"><span class="price">RM9</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i3" data-sec="Mee &amp; Sup" data-name="sup tulang"><div class="pr-left"><div class="pr-main"><h3>Sup Tulang</h3><p>Sup tulang lembu empuk bersama hirisan sup dan bawang goreng wangi.</p></div></div><div class="pr-side"><span class="price">RM14</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Minuman">Minuman</h3><article class="card price-row menu-row" data-id="i4" data-sec="Minuman" data-name="teh tarik"><div class="pr-left"><div class="pr-main"><h3>Teh Tarik</h3><p>Minuman kegemaran ramai ditarik sempurna dengan buih berkrim.</p></div></div><div class="pr-side"><span class="price">RM3.50</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i5" data-sec="Minuman" data-name="sirap bandung"><div class="pr-left"><div class="pr-main"><h3>Sirap Bandung</h3><p>Air sirap ros segar dicampur susu pekat manis yang menyegarkan.</p></div></div><div class="pr-side"><span class="price">RM4</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Pencuci Mulut">Pencuci Mulut</h3><article class="card price-row menu-row" data-id="i6" data-sec="Pencuci Mulut" data-name="cendol"><div class="pr-left"><div class="pr-main"><h3>Cendol</h3><p>Pencuci mulut sejuk dengan santan segar, gula melaka, dan cendol hijau.</p></div></div><div class="pr-side"><span class="price">RM5</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article></div>
-  <p id="mn-empty" class="hint" hidden>Tiada menu yang sepadan dengan carian anda.</p>
+<section id="services" class="tp-menu"><div class="wrap">
+  <h2 class="sec-title" data-i="menu_title">Menu</h2>
+  <p class="sec-sub" data-i="menu_sub">Tekan + untuk tambah ke pesanan. Harga boleh berubah; kami akan sahkan.</p>
+  <div class="menu-tools">
+    <input id="mn-q" type="search" placeholder="Cari menu..." data-ip="search_ph" autocomplete="off" aria-label="Search">
+    <div id="mn-pills" class="pills" role="group" aria-label="Category"></div>
+  </div>
+  <div class="menu-list"><h3 class="menu-sec" data-sec="Nasi">Nasi</h3><article class="card price-row menu-row" data-id="i0" data-sec="Nasi" data-name="nasi lemak ayam goreng"><div class="pr-left"><div class="pr-main"><h3>Nasi Lemak Ayam Goreng</h3><p>Nasi lemak wangi beraroma disajikan bersama ayam goreng rempah garing, sambal padu, timun dan telur.</p></div></div><div class="pr-side"><span class="price">RM12</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i1" data-sec="Nasi" data-name="nasi goreng kampung"><div class="pr-left"><div class="pr-main"><h3>Nasi Goreng Kampung</h3><p>Nasi goreng pedas menyengat dengan ikan bilis rangup dan kangkung segar penambah selera.</p></div></div><div class="pr-side"><span class="price">RM9</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Mee &amp; Sup">Mee &amp; Sup</h3><article class="card price-row menu-row" data-id="i2" data-sec="Mee &amp; Sup" data-name="mee goreng mamak"><div class="pr-left"><div class="pr-main"><h3>Mee Goreng Mamak</h3><p>Mee kuning goreng basah berempah dengan cucur, tauhu dan perahan limau nipis segar.</p></div></div><div class="pr-side"><span class="price">RM9</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i3" data-sec="Mee &amp; Sup" data-name="sup tulang"><div class="pr-left"><div class="pr-main"><h3>Sup Tulang</h3><p>Sup tulang lembu empuk dengan kuah herba herba pekat yang harum dan memanaskan badan.</p></div></div><div class="pr-side"><span class="price">RM14</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Minuman">Minuman</h3><article class="card price-row menu-row" data-id="i4" data-sec="Minuman" data-name="teh tarik"><div class="pr-left"><div class="pr-main"><h3>Teh Tarik</h3><p>Minuman teh tarik buih berkrim dengan rasa pekat manis yang cukup memikat.</p></div></div><div class="pr-side"><span class="price">RM3.50</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i5" data-sec="Minuman" data-name="sirap bandung"><div class="pr-left"><div class="pr-main"><h3>Sirap Bandung</h3><p>Kombinasi sirap ros manis dan susu pekat berkrim, disajikan sejuk menyegarkan.</p></div></div><div class="pr-side"><span class="price">RM4</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Pencuci Mulut">Pencuci Mulut</h3><article class="card price-row menu-row" data-id="i6" data-sec="Pencuci Mulut" data-name="cendol"><div class="pr-left"><div class="pr-main"><h3>Cendol</h3><p>Pencuci mulut klasik bersama santan segar, gula melaka pekat, dan pulut beraroma.</p></div></div><div class="pr-side"><span class="price">RM5</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article></div>
+  <p id="mn-empty" class="hint" hidden data-i="menu_empty">Tiada menu yang sepadan.</p>
 </div></section>
 
-<section id="why" class="alt about"><div class="wrap">
-  <h2 class="sec-title">Tentang Warung Kami</h2>
-  <p class="lead">Kami menyajikan pelbagai menu masakan kampung yang autentik dan mengenyangkan untuk warga Seksyen 7, Shah Alam. Pesan melalui WhatsApp untuk ambil sendiri atau hantar ke tempat anda.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">🍲</div><h3>Masakan Kampung Asli</h3><p>Rasa tradisi yang membangkitkan selera makan anda setiap hari.</p></div><div class="card"><div class="ico" aria-hidden="true">📱</div><h3>Pesanan Mudah</h3><p>Pilih menu kegemaran anda dan hantar pesanan terus melalui WhatsApp.</p></div><div class="card"><div class="ico" aria-hidden="true">🚗</div><h3>Pantas &amp; Mesra</h3><p>Servis cepat untuk ambil sendiri atau terus sampai ke pintu anda.</p></div></div>
+<section id="why" class="alt about tp-info"><div class="wrap">
+  <h2 class="sec-title">Selera Tradisi Warung Kami</h2>
+  <p class="lead">Warung Selera Kampung menyajikan hidangan kegemaran ramai di Seksyen 7, Shah Alam. Kami menyediakan aneka nasi, mee, sup serta minuman segar yang boleh dipesan terus secara dalam talian dengan pantas dan mudah.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">🍲</div><h3>Rasa Asli Kampung</h3><p>Resipi tradisi menggunakan bahan segar untuk keenakan sajian harian anda sekeluarga.</p></div><div class="card"><div class="ico" aria-hidden="true">📱</div><h3>Pesan Mudah di WhatsApp</h3><p>Pilih menu idaman anda, masukkan ke troli, dan hantar pesanan terus secara lancar.</p></div><div class="card"><div class="ico" aria-hidden="true">🛵</div><h3>Ambil Sendiri atau Hantar</h3><p>Pilihan fleksibel untuk mengambil pesanan panas anda di kedai atau dihantar ke depan pintu.</p></div></div>
 </div></section>
 
-<section id="order" class="alt"><div class="wrap">
-  <h2 class="sec-title">Pesanan anda</h2>
-  <p class="sec-sub">Semak pesanan, isi butiran dan hantar melalui WhatsApp.</p>
+<section id="order" class="alt tp-menu"><div class="wrap">
+  <h2 class="sec-title" data-i="ord_title">Pesanan anda</h2>
+  <p class="sec-sub" data-i="ord_sub">Semak pesanan, tambah nota untuk dapur, kemudian hantar.</p>
   <form id="orderform" class="book-card" novalidate>
-    <div id="od-items" class="od-items"><p class="hint">Belum ada item. Tambah dari menu di atas.</p></div>
+    <div id="od-items" class="od-items"><p class="hint" data-i="cart_empty">Belum ada item. Tambah dari menu di atas.</p></div>
     <p id="od-total" class="od-total"></p>
-    <label for="od-name">Nama anda</label>
-    <input id="od-name" type="text" autocomplete="name" placeholder="Contoh: Siti Aminah">
-    <label for="od-how">Cara terima pesanan</label>
+    <label for="od-name" data-i="f_name">Nama anda</label>
+    <input id="od-name" type="text" autocomplete="name" placeholder="Contoh: Siti Aminah" data-ip="f_name_ph">
+    <label for="od-how" data-i="f_how">Cara terima pesanan</label>
     <select id="od-how"></select>
-    <div id="od-addr-wrap" hidden><label for="od-addr">Alamat penghantaran</label><textarea id="od-addr" rows="3" autocomplete="street-address"></textarea></div>
-    <div id="od-table-wrap" hidden><label for="od-table">Nombor meja</label><input id="od-table" type="text" inputmode="numeric"></div>
-    <label for="od-date">Tarikh (jika tempahan awal)</label>
+    <div id="od-table-wrap" hidden><label for="od-table" data-i="f_table">Nombor meja</label><input id="od-table" type="text" inputmode="numeric" maxlength="6"></div>
+    <label for="od-date" data-i="f_dt">Tarikh &amp; Masa (jika tempahan awal — biarkan kosong jika order sekarang)</label>
     <input id="od-date" type="date">
-    <label for="od-time">Masa</label>
+    <label for="od-time" data-i="f_dt">Tarikh &amp; Masa (jika tempahan awal — biarkan kosong jika order sekarang)</label>
     <input id="od-time" type="time">
-    <label for="od-note">Catatan</label>
-    <textarea id="od-note" rows="2" placeholder="Contoh: kurang pedas, tanpa bawang"></textarea>
+    <label for="od-note" data-i="f_note">Catatan</label>
+    <textarea id="od-note" rows="2" placeholder="Contoh: kurang pedas, tanpa bawang" data-ip="f_note_ph"></textarea>
     <p id="od-msg" class="msg" role="alert"></p>
-    <button id="od-send" class="btn btn-wa" type="submit">Hantar pesanan melalui WhatsApp</button>
+    <button id="od-send-kitchen" class="btn btn-cta btn-block" type="button" data-i="btn_kitchen">🍳 Hantar Terus ke Dapur (Dine-In / QR Meja)</button>
+    <button id="od-send-wa" class="btn btn-wa" type="button" style="margin-top:10px" data-i="btn_wa">💬 Order via WhatsApp (Takeaway / Tempahan Awal)</button>
   </form>
-  <div id="cartbar" hidden><span id="cb-text"></span><button type="button" id="cb-go" class="btn btn-sm btn-cta">Lihat pesanan</button></div>
+  <div id="od-receipt" class="book-card receipt" hidden aria-live="polite"></div>
+  <div id="cartbar" hidden><span id="cb-text"></span><button type="button" id="cb-go" class="btn btn-sm btn-cta" data-i="cart_view">Lihat pesanan</button></div>
 </div></section>
 
-<section id="contact" class="alt"><div class="wrap contact-grid">
+<section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
-    <h2 class="sec-title">Hubungi kami</h2>
-    <p class="sec-sub">Jom pakat pesan makanan kegemaran anda hari ini melalui WhatsApp!</p>
+    <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
+    <p class="sec-sub">Lapar masakan kampung? Tekan butang WhatsApp dan pesan lauk kegemaran anda sekarang!</p>
   </div>
   <div>
-    <p>📍 Seksyen 7, Shah Alam, Selangor<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Warung%20Selera%20Kampung%20Seksyen%207%2C%20Shah%20Alam%2C%20Selangor" target="_blank" rel="noopener">Buka di Google Maps</a></p>
+    <p>📍 Seksyen 7, Shah Alam, Selangor<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Warung%20Selera%20Kampung%20Seksyen%207%2C%20Shah%20Alam%2C%20Selangor" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>
     <p>🕘 Hubungi kami untuk waktu operasi</p>
     <p>📱 <a href="https://wa.me/60123456701" target="_blank" rel="noopener">+60 12-345 6701</a> (WhatsApp)</p>
   </div>
@@ -173,7 +202,7 @@ body.has-cart footer{padding-bottom:110px}
 
 <script>
 (function () {
-  var B = {"name": "Warung Selera Kampung", "whatsapp": "60123456701", "status": "demo", "services": ["# Nasi", "Nasi Lemak Ayam Goreng - RM12", "Nasi Goreng Kampung - RM9", "# Mee & Sup", "Mee Goreng Mamak - RM9", "Sup Tulang - RM14", "# Minuman", "Teh Tarik - RM3.50", "Sirap Bandung - RM4", "# Pencuci Mulut", "Cendol - RM5"], "open": "11:00", "close": "22:00", "slot": 60, "slug": "warung-selera-kampung", "category": "restaurant", "script": "", "menu": [{"id": "i0", "name": "Nasi Lemak Ayam Goreng", "price": 12.0}, {"id": "i1", "name": "Nasi Goreng Kampung", "price": 9.0}, {"id": "i2", "name": "Mee Goreng Mamak", "price": 9.0}, {"id": "i3", "name": "Sup Tulang", "price": 14.0}, {"id": "i4", "name": "Teh Tarik", "price": 3.5}, {"id": "i5", "name": "Sirap Bandung", "price": 4.0}, {"id": "i6", "name": "Cendol", "price": 5.0}], "fulfil": ["dinein", "pickup", "delivery"]};
+  var B = {"name": "Warung Selera Kampung", "whatsapp": "60123456701", "status": "demo", "services": ["# Nasi", "Nasi Lemak Ayam Goreng - RM12", "Nasi Goreng Kampung - RM9", "# Mee & Sup", "Mee Goreng Mamak - RM9", "Sup Tulang - RM14", "# Minuman", "Teh Tarik - RM3.50", "Sirap Bandung - RM4", "# Pencuci Mulut", "Cendol - RM5"], "open": "10:00", "close": "22:00", "slot": 60, "slug": "warung-selera-kampung", "category": "restaurant", "script": "", "menu": [{"id": "i0", "name": "Nasi Lemak Ayam Goreng", "price": 12.0}, {"id": "i1", "name": "Nasi Goreng Kampung", "price": 9.0}, {"id": "i2", "name": "Mee Goreng Mamak", "price": 9.0}, {"id": "i3", "name": "Sup Tulang", "price": 14.0}, {"id": "i4", "name": "Teh Tarik", "price": 3.5}, {"id": "i5", "name": "Sirap Bandung", "price": 4.0}, {"id": "i6", "name": "Cendol", "price": 5.0}], "fulfil": ["dinein", "pickup"], "default_lang": "ms"};
   function $(s) { return document.querySelector(s); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -198,54 +227,246 @@ body.has-cart footer{padding-bottom:110px}
   /* smooth in-page links */
   function go(id) {
     var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    if (typeof setTab === 'function' && document.body.classList.contains('tabbed')) setTab(el.classList.contains('tp-menu') ? 'menu' : 'info');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('data-go')); });
   });
 
-  /* digital menu + cart */
-  var MENU = B.menu || [], cart = {};
-  var FUL = B.fulfil && B.fulfil.length ? B.fulfil : ['pickup'];
-  var HOW = { pickup: 'Ambil sendiri', delivery: 'Hantar', dinein: 'Makan di sini' };
-  var howEl = $('#od-how'), itemsEl = $('#od-items'), totalEl = $('#od-total'), msgEl = $('#od-msg');
-  var dateEl = $('#od-date');
-  FUL.forEach(function (f) {
-    var o = document.createElement('option'); o.value = f; o.textContent = HOW[f] || f; howEl.appendChild(o);
-  });
+  /* restaurant: 2 tabs, digital menu, per-item notes, dual checkout, 5 languages */
+  var MENU = B.menu || [], cart = {}, notes = {}, noteOpen = {}, lang = 'ms', activeSec = 'all', tableParam = '';
+  var HOWS = ['dinein', 'pickup'];
+  var LOC = { ms: 'ms-MY', en: 'en-MY', th: 'th-TH', zh: 'zh-CN', id: 'id-ID' };
+  var I = {
+    ms: { nav_order: 'Pesan', tab_info: 'Info Restoran', tab_menu: 'Menu & Order', hero_cta: '🛒 Lihat menu & pesan', hero_wa: 'WhatsApp kami',
+      menu_title: 'Menu', menu_sub: 'Tekan + untuk tambah ke pesanan. Harga boleh berubah; kami akan sahkan.', search_ph: 'Cari menu...', all: 'Semua',
+      menu_empty: 'Tiada menu yang sepadan.', ord_title: 'Pesanan anda', ord_sub: 'Semak pesanan, tambah nota untuk dapur, kemudian hantar.',
+      cart_empty: 'Belum ada item. Tambah dari menu di atas.', total: 'Jumlah', no_price: '(belum termasuk item tanpa harga)', ask_price: 'Tanya harga', unk: '+ tanya harga',
+      f_name: 'Nama anda', f_name_ph: 'Contoh: Siti Aminah', f_how: 'Cara terima pesanan', how_dinein: 'Makan di sini', how_pickup: 'Ambil sendiri', f_table: 'Nombor meja',
+      f_dt: 'Tarikh & Masa (jika tempahan awal — biarkan kosong jika order sekarang)', f_note: 'Catatan', f_note_ph: 'Contoh: kurang pedas, tanpa bawang',
+      item_note: '+ Nota item (pilihan)', item_note_ph: 'Nota untuk dapur...', p1: 'Kurang pedas', p2: 'Tanpa sayur', p3: 'Kurang manis',
+      btn_kitchen: '🍳 Hantar Terus ke Dapur (Dine-In / QR Meja)', btn_wa: '💬 Order via WhatsApp (Takeaway / Tempahan Awal)', items: 'item', cart_view: 'Lihat pesanan',
+      e_items: 'Sila pilih sekurang-kurangnya satu item.', e_name: 'Sila masukkan nama anda.', e_table: 'Sila masukkan nombor meja.', e_past: 'Tarikh tidak boleh pada masa lalu.',
+      rc_title: 'Pesanan diterima!', rc_sub: 'Dapur sedang menyediakan pesanan anda. Simpan nombor ini:', rc_new: 'Buat pesanan baharu', rc_table: 'Meja',
+      contact: 'Hubungi kami', maps: 'Buka di Google Maps', badge_table: '📍 Meja' },
+    en: { nav_order: 'Order', tab_info: 'Restaurant Info', tab_menu: 'Menu & Order', hero_cta: '🛒 View menu & order', hero_wa: 'WhatsApp us',
+      menu_title: 'Menu', menu_sub: 'Tap + to add to your order. Prices may change; we will confirm.', search_ph: 'Search menu...', all: 'All',
+      menu_empty: 'No matching menu items.', ord_title: 'Your order', ord_sub: 'Review your order, add kitchen notes, then send.',
+      cart_empty: 'No items yet. Add from the menu above.', total: 'Total', no_price: '(excludes items without a price)', ask_price: 'Ask price', unk: '+ ask price',
+      f_name: 'Your name', f_name_ph: 'e.g. Siti Aminah', f_how: 'How do you want it?', how_dinein: 'Dine in', how_pickup: 'Takeaway', f_table: 'Table number',
+      f_dt: 'Date & Time (for advance orders — leave blank for an order now)', f_note: 'Notes', f_note_ph: 'e.g. less spicy, no onion',
+      item_note: '+ Item note (optional)', item_note_ph: 'Note for the kitchen...', p1: 'Less spicy', p2: 'No vegetables', p3: 'Less sweet',
+      btn_kitchen: '🍳 Send Straight to Kitchen (Dine-In / QR Table)', btn_wa: '💬 Order via WhatsApp (Takeaway / Advance Order)', items: 'items', cart_view: 'View order',
+      e_items: 'Please choose at least one item.', e_name: 'Please enter your name.', e_table: 'Please enter your table number.', e_past: 'The date cannot be in the past.',
+      rc_title: 'Order received!', rc_sub: 'The kitchen is preparing your order. Keep this number:', rc_new: 'Start a new order', rc_table: 'Table',
+      contact: 'Contact us', maps: 'Open in Google Maps', badge_table: '📍 Table' },
+    th: { nav_order: 'สั่งอาหาร', tab_info: 'ข้อมูลร้าน', tab_menu: 'เมนู & สั่งอาหาร', hero_cta: '🛒 ดูเมนูและสั่งอาหาร', hero_wa: 'แชท WhatsApp',
+      menu_title: 'เมนู', menu_sub: 'แตะ + เพื่อเพิ่มในออเดอร์ ราคาอาจเปลี่ยนแปลง เราจะยืนยันอีกครั้ง', search_ph: 'ค้นหาเมนู...', all: 'ทั้งหมด',
+      menu_empty: 'ไม่พบเมนูที่ตรงกัน', ord_title: 'ออเดอร์ของคุณ', ord_sub: 'ตรวจสอบออเดอร์ เพิ่มหมายเหตุให้ครัว แล้วกดส่ง',
+      cart_empty: 'ยังไม่มีรายการ เพิ่มจากเมนูด้านบน', total: 'รวม', no_price: '(ไม่รวมรายการที่ไม่มีราคา)', ask_price: 'สอบถามราคา', unk: '+ สอบถามราคา',
+      f_name: 'ชื่อของคุณ', f_name_ph: 'เช่น สมชาย', f_how: 'รูปแบบการรับอาหาร', how_dinein: 'ทานที่ร้าน', how_pickup: 'รับกลับบ้าน', f_table: 'หมายเลขโต๊ะ',
+      f_dt: 'วันที่และเวลา (กรณีสั่งล่วงหน้า — เว้นว่างหากสั่งตอนนี้)', f_note: 'หมายเหตุ', f_note_ph: 'เช่น เผ็ดน้อย ไม่ใส่หัวหอม',
+      item_note: '+ หมายเหตุรายการ (ไม่บังคับ)', item_note_ph: 'หมายเหตุถึงครัว...', p1: 'เผ็ดน้อย', p2: 'ไม่ใส่ผัก', p3: 'หวานน้อย',
+      btn_kitchen: '🍳 ส่งเข้าครัวทันที (ทานที่ร้าน / QR โต๊ะ)', btn_wa: '💬 สั่งผ่าน WhatsApp (กลับบ้าน / สั่งล่วงหน้า)', items: 'รายการ', cart_view: 'ดูออเดอร์',
+      e_items: 'กรุณาเลือกอย่างน้อยหนึ่งรายการ', e_name: 'กรุณากรอกชื่อของคุณ', e_table: 'กรุณากรอกหมายเลขโต๊ะ', e_past: 'วันที่ต้องไม่เป็นอดีต',
+      rc_title: 'รับออเดอร์แล้ว!', rc_sub: 'ครัวกำลังเตรียมอาหารของคุณ เก็บหมายเลขนี้ไว้:', rc_new: 'สั่งใหม่', rc_table: 'โต๊ะ',
+      contact: 'ติดต่อเรา', maps: 'เปิดใน Google Maps', badge_table: '📍 โต๊ะ' },
+    zh: { nav_order: '点餐', tab_info: '餐厅资讯', tab_menu: '菜单 & 点餐', hero_cta: '🛒 查看菜单并点餐', hero_wa: 'WhatsApp 联系',
+      menu_title: '菜单', menu_sub: '点按 + 加入订单。价格可能变动，我们会再确认。', search_ph: '搜索菜单...', all: '全部',
+      menu_empty: '没有符合的菜单。', ord_title: '您的订单', ord_sub: '确认订单，为厨房添加备注，然后送出。',
+      cart_empty: '尚未添加任何项目。请从上方菜单添加。', total: '合计', no_price: '（不含未标价项目）', ask_price: '询问价格', unk: '+ 询问价格',
+      f_name: '您的姓名', f_name_ph: '例如：陈小明', f_how: '用餐方式', how_dinein: '堂食', how_pickup: '自取外带', f_table: '桌号',
+      f_dt: '日期与时间（提前预订才填 — 现在点餐请留空）', f_note: '备注', f_note_ph: '例如：少辣、不要洋葱',
+      item_note: '+ 单品备注（选填）', item_note_ph: '给厨房的备注...', p1: '少辣', p2: '不要蔬菜', p3: '少甜',
+      btn_kitchen: '🍳 直接送到厨房（堂食 / 扫码桌号）', btn_wa: '💬 通过 WhatsApp 点餐（外带 / 提前预订）', items: '项', cart_view: '查看订单',
+      e_items: '请至少选择一个项目。', e_name: '请输入您的姓名。', e_table: '请输入桌号。', e_past: '日期不能是过去。',
+      rc_title: '订单已收到！', rc_sub: '厨房正在准备您的订单。请记住此编号：', rc_new: '新订单', rc_table: '桌',
+      contact: '联系我们', maps: '在 Google 地图中打开', badge_table: '📍 桌' },
+    id: { nav_order: 'Pesan', tab_info: 'Info Restoran', tab_menu: 'Menu & Pesan', hero_cta: '🛒 Lihat menu & pesan', hero_wa: 'WhatsApp kami',
+      menu_title: 'Menu', menu_sub: 'Ketuk + untuk menambah ke pesanan. Harga dapat berubah; kami akan konfirmasi.', search_ph: 'Cari menu...', all: 'Semua',
+      menu_empty: 'Tidak ada menu yang cocok.', ord_title: 'Pesanan Anda', ord_sub: 'Periksa pesanan, tambahkan catatan untuk dapur, lalu kirim.',
+      cart_empty: 'Belum ada item. Tambahkan dari menu di atas.', total: 'Total', no_price: '(belum termasuk item tanpa harga)', ask_price: 'Tanya harga', unk: '+ tanya harga',
+      f_name: 'Nama Anda', f_name_ph: 'Contoh: Siti Aminah', f_how: 'Cara menerima pesanan', how_dinein: 'Makan di sini', how_pickup: 'Bawa pulang', f_table: 'Nomor meja',
+      f_dt: 'Tanggal & Waktu (untuk pesanan di muka — kosongkan jika pesan sekarang)', f_note: 'Catatan', f_note_ph: 'Contoh: kurang pedas, tanpa bawang',
+      item_note: '+ Catatan item (opsional)', item_note_ph: 'Catatan untuk dapur...', p1: 'Kurang pedas', p2: 'Tanpa sayur', p3: 'Kurang manis',
+      btn_kitchen: '🍳 Kirim Langsung ke Dapur (Dine-In / QR Meja)', btn_wa: '💬 Pesan via WhatsApp (Bawa Pulang / Pesanan di Muka)', items: 'item', cart_view: 'Lihat pesanan',
+      e_items: 'Pilih setidaknya satu item.', e_name: 'Masukkan nama Anda.', e_table: 'Masukkan nomor meja.', e_past: 'Tanggal tidak boleh di masa lalu.',
+      rc_title: 'Pesanan diterima!', rc_sub: 'Dapur sedang menyiapkan pesanan Anda. Simpan nomor ini:', rc_new: 'Pesanan baru', rc_table: 'Meja',
+      contact: 'Hubungi kami', maps: 'Buka di Google Maps', badge_table: '📍 Meja' }
+  };
+  function t(k) { var d = I[lang] || I.ms; if (d[k] != null) return d[k]; return I.ms[k] != null ? I.ms[k] : k; }
+  function qsa(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var howEl = $('#od-how'), itemsEl = $('#od-items'), totalEl = $('#od-total'), msgEl = $('#od-msg'), dateEl = $('#od-date'), timeEl = $('#od-time');
+  var tableEl = $('#od-table'), nameEl = $('#od-name'), noteEl = $('#od-note'), langEl = $('#lang'), pillsEl = $('#mn-pills'), qEl = $('#mn-q');
   dateEl.min = iso(new Date());
   function money(n) { return 'RM' + n.toFixed(2); }
-  function totals() {
-    var n = 0, t = 0, unk = 0;
-    MENU.forEach(function (it) {
-      var q = cart[it.id] || 0; if (!q) return;
-      n += q; if (it.price == null) unk += q; else t += q * it.price;
+
+  /* tabs: Info Restoran / Menu & Order */
+  function setTab(name) {
+    document.body.setAttribute('data-tab', name);
+    qsa('.tabbar button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false'); });
+  }
+  qsa('.tabbar button').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); window.scrollTo(0, 0); });
+  });
+
+  /* QR table: ?table=5 */
+  try {
+    var tp = new URLSearchParams(window.location.search).get('table');
+    if (tp && /^[A-Za-z0-9-]{1,6}$/.test(tp.trim())) tableParam = tp.trim();
+  } catch (e) { tableParam = ''; }
+
+  function fillHow() {
+    var cur = tableParam ? 'dinein' : (howEl.value || 'dinein');
+    howEl.innerHTML = '';
+    HOWS.forEach(function (f) { var o = mk('option', '', t('how_' + f)); o.value = f; howEl.appendChild(o); });
+    howEl.value = cur;
+  }
+  function syncHow() { $('#od-table-wrap').hidden = howEl.value !== 'dinein'; }
+  function lockTable() {
+    if (!tableParam) return;
+    howEl.value = 'dinein'; howEl.disabled = true;
+    tableEl.value = tableParam; tableEl.readOnly = true;
+    var bd = $('#tbl-badge'); bd.textContent = t('badge_table') + ' ' + tableParam; bd.hidden = false;
+    syncHow();
+  }
+  howEl.addEventListener('change', syncHow);
+
+  /* language */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    qsa('[data-i]').forEach(function (e) { e.textContent = t(e.getAttribute('data-i')); });
+    qsa('[data-ip]').forEach(function (e) { e.placeholder = t(e.getAttribute('data-ip')); });
+    langEl.value = lang;
+    fillHow(); lockTable(); syncHow(); rebuildPills(); render();
+  }
+  langEl.addEventListener('change', function () { lang = langEl.value; applyLang(); });
+
+  /* menu rows (server-rendered + owner-added items from the sheet) */
+  function buildRow(it) {
+    var art = mk('article', 'card price-row menu-row');
+    art.setAttribute('data-id', it.id); art.setAttribute('data-sec', it.section); art.setAttribute('data-name', it.name.toLowerCase());
+    var left = mk('div', 'pr-left');
+    if (it.photo) { var im = mk('img', 'm-img'); im.src = it.photo; im.alt = it.name; im.loading = 'lazy'; im.width = 72; im.height = 72; left.appendChild(im); }
+    var main = mk('div', 'pr-main'); main.appendChild(mk('h3', '', it.name)); left.appendChild(main); art.appendChild(left);
+    var side = mk('div', 'pr-side');
+    var pr = it.price == null ? mk('span', 'price ask', t('ask_price')) : mk('span', 'price', money(it.price));
+    if (it.price == null) pr.setAttribute('data-i', 'ask_price');
+    side.appendChild(pr);
+    var q = mk('div', 'qty');
+    var mi = mk('button', 'q-minus', '−'); mi.type = 'button'; mi.setAttribute('aria-label', '-');
+    var qn = mk('span', 'q-n', '0'); qn.setAttribute('aria-live', 'polite');
+    var pl = mk('button', 'q-plus', '+'); pl.type = 'button'; pl.setAttribute('aria-label', '+');
+    q.appendChild(mi); q.appendChild(qn); q.appendChild(pl); side.appendChild(q); art.appendChild(side);
+    return art;
+  }
+  function addRemote(list) {
+    var wrapEl = document.querySelector('.menu-list'), known = {};
+    MENU.forEach(function (it) { known[it.name.toLowerCase()] = 1; });
+    list.forEach(function (r) {
+      var nm = String((r && r.name) || '').trim(); if (!nm || known[nm.toLowerCase()]) return;
+      known[nm.toLowerCase()] = 1;
+      var sec = String(r.category || 'Menu').trim() || 'Menu', pr = Number(r.price);
+      var id = 'r' + String(r.id || nm).replace(/[^A-Za-z0-9_-]/g, '');
+      if (MENU.some(function (x) { return x.id === id; })) id += MENU.length;
+      var it = { id: id, name: nm, price: pr > 0 ? pr : null, section: sec, photo: /^https:\/\//.test(String(r.image_url || '')) ? String(r.image_url) : '' };
+      MENU.push(it);
+      var secs = qsa('.menu-sec').filter(function (h) { return h.getAttribute('data-sec') === sec; });
+      if (!secs.length) { var h = mk('h3', 'menu-sec', sec); h.setAttribute('data-sec', sec); wrapEl.appendChild(h); }
+      var rows = qsa('.menu-row').filter(function (x) { return x.getAttribute('data-sec') === sec; });
+      var row = buildRow(it);
+      if (rows.length) rows[rows.length - 1].parentNode.insertBefore(row, rows[rows.length - 1].nextSibling); else wrapEl.appendChild(row);
     });
-    return { n: n, t: t, unk: unk };
+    rebuildPills(); applyFilter(); render();
+  }
+  function loadRemoteMenu() {
+    if (!B.script) return;
+    try {
+      fetch(B.script + (B.script.indexOf('?') > -1 ? '&' : '?') + 'action=menu&t=' + Date.now())
+        .then(function (r) { return r.json(); })
+        .then(function (d) { if (d && d.ok && Array.isArray(d.menu)) addRemote(d.menu); })
+        .catch(function () { /* menu from the page stays */ });
+    } catch (e) { /* ignore */ }
+  }
+
+  /* search + category pills */
+  function rebuildPills() {
+    var secs = [];
+    qsa('.menu-sec').forEach(function (h) { var s = h.getAttribute('data-sec'); if (secs.indexOf(s) < 0) secs.push(s); });
+    if (activeSec !== 'all' && secs.indexOf(activeSec) < 0) activeSec = 'all';
+    pillsEl.innerHTML = '';
+    [['all', t('all')]].concat(secs.map(function (s) { return [s, s]; })).forEach(function (p) {
+      var b = mk('button', 'pill', p[1]); b.type = 'button'; b.setAttribute('data-sec', p[0]); b.setAttribute('aria-pressed', p[0] === activeSec ? 'true' : 'false'); pillsEl.appendChild(b);
+    });
+    pillsEl.hidden = secs.length < 2;
+  }
+  function applyFilter() {
+    var tx = qEl.value.trim().toLowerCase(), visible = {}, shown = 0;
+    qsa('.menu-row').forEach(function (r) {
+      var ok = (activeSec === 'all' || r.getAttribute('data-sec') === activeSec) && (!tx || (r.getAttribute('data-name') || '').indexOf(tx) > -1);
+      r.hidden = !ok; if (ok) { visible[r.getAttribute('data-sec')] = 1; shown++; }
+    });
+    qsa('.menu-sec').forEach(function (h) { h.hidden = !visible[h.getAttribute('data-sec')]; });
+    $('#mn-empty').hidden = shown > 0;
+  }
+  qEl.addEventListener('input', applyFilter);
+  pillsEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('button[data-sec]') : null; if (!b) return;
+    activeSec = b.getAttribute('data-sec');
+    qsa('#mn-pills button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    applyFilter();
+  });
+
+  /* cart */
+  function totals() {
+    var n = 0, tt = 0, unk = 0;
+    MENU.forEach(function (it) { var q = cart[it.id] || 0; if (!q) return; n += q; if (it.price == null) unk += q; else tt += q * it.price; });
+    return { n: n, t: tt, unk: unk };
+  }
+  function noteBox(it) {
+    var box = mk('div', 'note-box'), chips = mk('div', 'chips'), inp = mk('input'), id = it.id;
+    inp.type = 'text'; inp.maxLength = 150; inp.placeholder = t('item_note_ph'); inp.value = notes[id] || '';
+    function parts() { return (notes[id] || '').split(/\s*,\s*/).filter(Boolean); }
+    function paint() { Array.prototype.forEach.call(chips.children, function (c) { c.setAttribute('aria-pressed', parts().indexOf(c.getAttribute('data-p')) > -1 ? 'true' : 'false'); }); }
+    ['p1', 'p2', 'p3'].forEach(function (k) {
+      var c = mk('button', 'chip', t(k)); c.type = 'button'; c.setAttribute('data-p', t(k));
+      c.addEventListener('click', function () {
+        var ps = parts(), i = ps.indexOf(t(k));
+        if (i > -1) ps.splice(i, 1); else ps.push(t(k));
+        notes[id] = ps.join(', ').slice(0, 150); inp.value = notes[id]; paint();
+      });
+      chips.appendChild(c);
+    });
+    inp.addEventListener('input', function () { notes[id] = inp.value.slice(0, 150); paint(); });
+    box.appendChild(chips); box.appendChild(inp); paint();
+    return box;
   }
   function render() {
-    MENU.forEach(function (it) {
-      var el = document.querySelector('[data-id="' + it.id + '"] .q-n');
-      if (el) el.textContent = cart[it.id] || 0;
-    });
+    qsa('.menu-row').forEach(function (r) { var el = r.querySelector('.q-n'); if (el) el.textContent = cart[r.getAttribute('data-id')] || 0; });
     var tt = totals(), bar = $('#cartbar');
     if (tt.n > 0) {
       bar.hidden = false; document.body.classList.add('has-cart');
-      $('#cb-text').textContent = tt.n + ' item · ' + money(tt.t) + (tt.unk ? ' + tanya harga' : '');
+      $('#cb-text').textContent = tt.n + ' ' + t('items') + ' · ' + money(tt.t) + (tt.unk ? ' ' + t('unk') : '');
     } else { bar.hidden = true; document.body.classList.remove('has-cart'); }
     itemsEl.innerHTML = '';
-    if (!tt.n) {
-      var p = document.createElement('p'); p.className = 'hint'; p.textContent = 'Belum ada item. Tambah dari menu di atas.'; itemsEl.appendChild(p);
-      totalEl.textContent = ''; return;
-    }
+    if (!tt.n) { itemsEl.appendChild(mk('p', 'hint', t('cart_empty'))); totalEl.textContent = ''; return; }
     MENU.forEach(function (it) {
       var q = cart[it.id]; if (!q) return;
-      var row = document.createElement('div'); row.className = 'od-line';
-      var a = document.createElement('span'); a.textContent = q + 'x ' + it.name;
-      var b = document.createElement('span'); b.textContent = it.price == null ? 'tanya harga' : money(it.price * q);
-      row.appendChild(a); row.appendChild(b); itemsEl.appendChild(row);
+      var line = mk('div', 'od-item'), row = mk('div', 'od-line');
+      row.appendChild(mk('span', '', q + 'x ' + it.name));
+      row.appendChild(mk('span', '', it.price == null ? t('ask_price') : money(it.price * q)));
+      line.appendChild(row);
+      var tg = mk('button', 'note-toggle', notes[it.id] ? '📝 ' + notes[it.id] : t('item_note')); tg.type = 'button';
+      tg.setAttribute('aria-expanded', noteOpen[it.id] ? 'true' : 'false');
+      tg.addEventListener('click', function () { noteOpen[it.id] = !noteOpen[it.id]; render(); });
+      line.appendChild(tg);
+      if (noteOpen[it.id]) line.appendChild(noteBox(it));
+      itemsEl.appendChild(line);
     });
-    totalEl.textContent = 'Jumlah: ' + money(tt.t) + (tt.unk ? ' (belum termasuk item tanpa harga)' : '');
+    totalEl.textContent = t('total') + ': ' + money(tt.t) + (tt.unk ? ' ' + t('no_price') : '');
   }
   document.querySelector('.menu-list').addEventListener('click', function (e) {
     var btn = e.target.closest ? e.target.closest('button') : null; if (!btn) return;
@@ -254,77 +475,89 @@ body.has-cart footer{padding-bottom:110px}
     if (btn.classList.contains('q-plus')) q = Math.min(q + 1, 99);
     else if (btn.classList.contains('q-minus')) q = Math.max(q - 1, 0);
     else return;
-    if (q) cart[id] = q; else delete cart[id];
+    if (q) cart[id] = q; else { delete cart[id]; delete notes[id]; delete noteOpen[id]; }
     msgEl.textContent = ''; render();
   });
   $('#cb-go').addEventListener('click', function () { go('order'); });
 
-  /* live search + category pills */
-  var qEl = $('#mn-q'), pillsEl = $('#mn-pills'), activeSec = 'all';
-  function applyFilter() {
-    var t = qEl ? qEl.value.trim().toLowerCase() : '', visible = {}, shown = 0;
-    Array.prototype.forEach.call(document.querySelectorAll('.menu-row'), function (r) {
-      var ok = (activeSec === 'all' || r.getAttribute('data-sec') === activeSec) &&
-               (!t || (r.getAttribute('data-name') || '').indexOf(t) > -1);
-      r.hidden = !ok; if (ok) { visible[r.getAttribute('data-sec')] = 1; shown++; }
-    });
-    Array.prototype.forEach.call(document.querySelectorAll('.menu-sec'), function (h) { h.hidden = !visible[h.getAttribute('data-sec')]; });
-    $('#mn-empty').hidden = shown > 0;
-  }
-  if (qEl) qEl.addEventListener('input', applyFilter);
-  if (pillsEl) pillsEl.addEventListener('click', function (e) {
-    var b = e.target.closest ? e.target.closest('button[data-sec]') : null; if (!b) return;
-    activeSec = b.getAttribute('data-sec');
-    Array.prototype.forEach.call(pillsEl.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    applyFilter();
-  });
-
-  function syncHow() {
-    var v = howEl.value;
-    $('#od-addr-wrap').hidden = v !== 'delivery';
-    $('#od-table-wrap').hidden = v !== 'dinein';
-  }
-  howEl.addEventListener('change', syncHow); syncHow();
-
-  $('#orderform').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var tt = totals(), name = $('#od-name').value.trim(), how = howEl.value;
-    var addr = $('#od-addr').value.trim(), table = $('#od-table').value.trim();
-    var d = dateEl.value, tm = $('#od-time').value, note = $('#od-note').value.trim();
-    if (!tt.n) { msgEl.textContent = 'Sila pilih sekurang-kurangnya satu item dari menu.'; return; }
-    if (!name) { msgEl.textContent = 'Sila masukkan nama anda.'; return; }
-    if (how === 'delivery' && !addr) { msgEl.textContent = 'Sila masukkan alamat penghantaran.'; return; }
-    if (how === 'dinein' && !table) { msgEl.textContent = 'Sila masukkan nombor meja.'; return; }
-    if (d && d < iso(new Date())) { msgEl.textContent = 'Tarikh tidak boleh pada masa lalu.'; return; }
+  /* checkout: 1) straight to the kitchen board  2) WhatsApp (also logged) */
+  function build() {
+    var tt = totals(), name = nameEl.value.trim(), how = howEl.value, table = tableEl.value.trim();
+    var d = dateEl.value, tm = timeEl.value, note = noteEl.value.trim();
+    if (!tt.n) { msgEl.textContent = t('e_items'); return null; }
+    if (!name) { msgEl.textContent = t('e_name'); return null; }
+    if (how === 'dinein' && !table) { msgEl.textContent = t('e_table'); return null; }
+    if (d && d < iso(new Date())) { msgEl.textContent = t('e_past'); return null; }
     msgEl.textContent = '';
-    var id = newId('ORD'), items = [];
-    var lines = ['Salam ' + B.name + ', saya nak buat pesanan ' + id + ':', ''];
+    var items = [];
     MENU.forEach(function (it) {
       var q = cart[it.id]; if (!q) return;
-      items.push({ name: it.name, qty: q, price: it.price });
-      lines.push(q + 'x ' + it.name + (it.price == null ? ' (harga: tanya)' : ' - ' + money(it.price * q)));
+      items.push({ name: it.name, qty: q, price: it.price, note: (notes[it.id] || '').trim().slice(0, 150) });
     });
-    lines.push('', 'Jumlah: ' + money(tt.t) + (tt.unk ? ' (belum termasuk item tanpa harga)' : ''));
-    if (how === 'delivery') lines.push('(belum termasuk caj penghantaran, jika ada)');
-    lines.push('', 'Nama: ' + name, 'Cara: ' + (HOW[how] || how));
-    if (how === 'delivery') lines.push('Alamat: ' + addr);
-    if (how === 'dinein') lines.push('Meja: ' + table);
-    if (d) {
-      var p = d.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]), label;
-      try { label = dt.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (err) { label = d; }
+    var id = newId('ORD');
+    return { id: id, tt: tt, name: name, how: how, table: how === 'dinein' ? table : '', d: d, tm: tm, note: note, items: items,
+      payload: { action: 'new', type: 'order', id: id, slug: B.slug, business: B.name, customer: name, items: items,
+        total: Math.round(tt.t * 100) / 100, how: how, table: how === 'dinein' ? table : '', date: d, time: tm, notes: note, status: 'PENDING_PAYMENT' } };
+  }
+  function showReceipt(r) {
+    var box = $('#od-receipt'); box.innerHTML = '';
+    box.appendChild(mk('div', '', '✅'));
+    box.appendChild(mk('h3', '', t('rc_title')));
+    box.appendChild(mk('p', 'hint', t('rc_sub')));
+    box.appendChild(mk('div', 'rc-id', r.id));
+    var list = mk('div', 'rc-list');
+    r.items.forEach(function (it) {
+      var li = mk('div', 'rc-item', it.qty + 'x ' + it.name + (it.price == null ? '' : ' - ' + money(it.price * it.qty)));
+      if (it.note) li.appendChild(mk('div', 'rc-note', '↳ ' + it.note));
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+    box.appendChild(mk('p', 'od-total', t('total') + ': ' + money(r.tt.t) + (r.tt.unk ? ' ' + t('no_price') : '')));
+    box.appendChild(mk('p', 'hint', r.name + ' · ' + (r.how === 'dinein' ? t('rc_table') + ' ' + r.table : t('how_pickup')) +
+      (r.d ? ' · ' + r.d + (r.tm ? ' ' + r.tm : '') : '')));
+    var nb = mk('button', 'btn btn-sm', t('rc_new')); nb.type = 'button'; nb.style.marginTop = '12px';
+    nb.addEventListener('click', function () { box.hidden = true; $('#orderform').hidden = false; go('services'); });
+    box.appendChild(nb);
+    $('#orderform').hidden = true; box.hidden = false;
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('#od-send-kitchen').addEventListener('click', function () {
+    var r = build(); if (!r) return;
+    logToSheet(r.payload);                                   /* demo mode (no sheet): receipt is still shown */
+    showReceipt(r);
+    cart = {}; notes = {}; noteOpen = {}; nameEl.value = ''; noteEl.value = ''; dateEl.value = ''; timeEl.value = '';
+    render();
+  });
+  $('#od-send-wa').addEventListener('click', function () {
+    var r = build(); if (!r) return;
+    var lines = ['Salam ' + B.name + ', saya nak buat pesanan ' + r.id + ':', ''];
+    r.items.forEach(function (it) {
+      lines.push(it.qty + 'x ' + it.name + (it.price == null ? ' (harga: tanya)' : ' - ' + money(it.price * it.qty)));
+      if (it.note) lines.push('   ↳ Nota: ' + it.note);
+    });
+    lines.push('', 'Jumlah: ' + money(r.tt.t) + (r.tt.unk ? ' (belum termasuk item tanpa harga)' : ''));
+    lines.push('', 'Nama: ' + r.name, 'Cara: ' + (r.how === 'dinein' ? 'Makan di sini' : 'Ambil sendiri'));
+    if (r.how === 'dinein') lines.push('Meja: ' + r.table);
+    if (r.d) {
+      var p = r.d.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]), label;
+      try { label = dt.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (err) { label = r.d; }
       lines.push('Tarikh: ' + label);
     }
-    if (tm) lines.push('Masa: ' + tm);
-    if (note) lines.push('Catatan: ' + note);
+    if (r.tm) lines.push('Masa: ' + r.tm);
+    if (r.note) lines.push('Catatan: ' + r.note);
     lines.push('', 'Terima kasih.');
-    logToSheet({ action: 'new', type: 'order', id: id, slug: B.slug, business: B.name, customer: name, items: items,
-                 total: Math.round(tt.t * 100) / 100, how: how, table: table, address: addr, date: d, time: tm,
-                 notes: note, status: 'PENDING_PAYMENT' });
+    logToSheet(r.payload);
     var url = 'https://wa.me/' + B.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
     var w = window.open(url, '_blank', 'noopener');
     if (!w) window.location.href = url;
   });
-  render();
+  $('#orderform').addEventListener('submit', function (e) { e.preventDefault(); });
+
+  /* start */
+  lang = I[B.default_lang] ? B.default_lang : 'ms';
+  setTab(tableParam ? 'menu' : 'info');
+  applyLang();
+  loadRemoteMenu();
 
 })();
 </script>

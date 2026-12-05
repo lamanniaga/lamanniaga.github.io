@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salon Kak Nina - Taman Molek, Johor Bahru, Johor</title>
-<meta name="description" content="Potong, warna dan rawat rambut dengan teliti. Nikmati pengalaman dandanan profesional yang selesa di Taman Molek, Johor Bahru.">
+<meta name="description" content="Salon Kak Nina sedia membantu anda tampil lebih yakin dengan khidmat dandanan, rawatan rambut dan solekan rapi.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#d4a373">
+<meta name="theme-color" content="#8e4a5e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--primary:#d4a373;--secondary:#faedcd;--accent:#ccd5ae;--bg:#fefae0;--surface:#ffffff;--text:#283618;--muted:#798064;--border:#e0dfc4;--on-primary:#111827;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#283618;--r:12px;--rb:10px;--font-head:'Playfair Display',Georgia,'Times New Roman',serif;--font-body:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+:root{--primary:#8e4a5e;--secondary:#c48b9f;--accent:#c5a059;--bg:#faf6f5;--surface:#ffffff;--text:#2b2325;--muted:#7a7374;--border:#ddd8d8;--on-primary:#ffffff;--on-hero:#ffffff;--cta:#ffffff;--on-cta:#111827;--link:#8e4a5e;--r:12px;--rb:10px;--font-head:'Playfair Display',Georgia,'Times New Roman',serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -97,22 +97,47 @@ body.has-cart footer{padding-bottom:110px}
 .price-row .pr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .price{font-family:var(--font-head);font-weight:700;font-size:18px;white-space:nowrap}
 .price.ask{font-size:14px;color:var(--muted);font-weight:600}
+.navr{display:flex;align-items:center;gap:8px}
+.lang-sel{width:auto;padding:7px 8px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body)}
+.tbl-badge{display:inline-block;background:var(--cta);color:var(--on-cta);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tabbar{position:sticky;top:58px;z-index:49;background:var(--bg);border-bottom:1px solid var(--border)}
+.tabbar .wrap{display:grid;grid-template-columns:1fr 1fr}
+.tabbar button{padding:13px 8px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:700 15px var(--font-body);cursor:pointer}
+.tabbar button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--primary)}
+body.tabbed[data-tab="info"] .tp-menu,body.tabbed[data-tab="menu"] .tp-info{display:none!important}
+body.tabbed .brand{max-width:38%}
+body.tabbed section{scroll-margin-top:112px}
+.od-item{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:4px}
+.od-item .od-line{border-bottom:0}
+.note-toggle{background:none;border:0;color:var(--link);font:600 13px var(--font-body);cursor:pointer;padding:2px 0 6px;text-align:left}
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r) * .6);padding:10px;margin-bottom:6px}
+.note-box input{padding:10px 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 12px;font:600 13px var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-block{width:100%}
+.receipt{text-align:center;font-size:15px}
+.rc-id{font:700 28px var(--font-head);margin:6px 0;letter-spacing:.02em}
+.rc-list{text-align:left;margin:14px 0}
+.rc-item{padding:6px 0;border-bottom:1px solid var(--border)}
+.rc-note{color:var(--muted);font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salon Kak Nina", "telephone": "+60123456703", "address": "Taman Molek, Johor Bahru, Johor", "description": "Potong, warna dan rawat rambut dengan teliti. Nikmati pengalaman dandanan profesional yang selesa di Taman Molek, Johor Bahru."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salon Kak Nina", "telephone": "+60123456703", "address": "Taman Molek, Johor Bahru, Johor", "description": "Salon Kak Nina sedia membantu anda tampil lebih yakin dengan khidmat dandanan, rawatan rambut dan solekan rapi."}</script>
 </head>
-<body class="vibe-elegant">
+<body class="vibe-elegant " >
 <div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Salon Kak Nina (belum diaktifkan)</div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">Salon Kak Nina</a>
   <a class="btn btn-sm" href="#book" data-go="book">Tempah</a>
 </div></header>
+
 <main id="top">
-<section class="hero center"><div class="wrap">
-  <h1>Cantikkan Rambut Anda Bersama Salon Kak Nina</h1>
-  <p class="sub">Potong, warna dan rawat rambut dengan teliti. Nikmati pengalaman dandanan profesional yang selesa di Taman Molek, Johor Bahru.</p>
+<section class="hero center tp-info"><div class="wrap">
+  <h1>Sentuhan Rambut Cantik &amp; Rapi di Taman Molek</h1>
+  <p class="sub">Salon Kak Nina sedia membantu anda tampil lebih yakin dengan khidmat dandanan, rawatan rambut dan solekan rapi.</p>
   <div class="cta-row">
-    <a class="btn btn-cta" href="#book" data-go="book">Tempah Slot Anda</a>
+    <a class="btn btn-cta" href="#book" data-go="book">Booking Slot Anda</a>
     <a class="btn btn-line" href="https://wa.me/60123456703" target="_blank" rel="noopener">WhatsApp kami</a>
   </div>
   <p class="loc">📍 Taman Molek, Johor Bahru, Johor</p>
@@ -124,10 +149,10 @@ body.has-cart footer{padding-bottom:110px}
   <div class="grid g3"><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Gunting Rambut - RM25</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Gunting Rambut - RM25">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Syampu &amp; Blow - RM20</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Syampu &amp; Blow - RM20">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Pewarna Rambut - RM120</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Pewarna Rambut - RM120">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Rawatan Rambut - RM60</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Rawatan Rambut - RM60">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Solekan Majlis - RM150</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Solekan Majlis - RM150">Tempah servis ini</button></article></div>
 </div></section>
 
-<section id="why" class="alt about"><div class="wrap">
+<section id="why" class="alt about tp-info"><div class="wrap">
   <h2 class="sec-title">Tentang Salon Kak Nina</h2>
-  <p class="lead">Kami komited memberikan penjagaan rambut dan solekan terbaik untuk menyerlahkan keyakinan diri anda. Suasana yang selesa dan mesra menanti anda di Taman Molek, Johor Bahru.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Produk Berkualiti</h3><p>Kami menggunakan produk terpelihara untuk menjaga kesihatan rambut anda.</p></div><div class="card"><div class="ico" aria-hidden="true">✂️</div><h3>Sentuhan Teliti</h3><p>Setiap potongan dan gaya disesuaikan khas mengikut citarasa anda.</p></div><div class="card"><div class="ico" aria-hidden="true">🌿</div><h3>Suasana Selesa</h3><p>Ruang salon yang bersih, tenang dan privasi untuk keselesaan anda.</p></div></div>
+  <p class="lead">Kami menyediakan ruang santai untuk anda memanjakan diri di Taman Molek, Johor Bahru. Setiap khidmat dandanan dan rawatan dilakukan dengan teliti agar rambut anda kekal sihat, segar dan terurus rapi.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">✂️</div><h3>Khidmat Teliti</h3><p>Setiap helaian rambut digunting dan dirawat dengan penuh perhatian mengikut citarasa anda.</p></div><div class="card"><div class="ico" aria-hidden="true">🌸</div><h3>Suasana Selesa</h3><p>Nikmati masa rehat anda dalam persekitaran salon yang tenang, bersih dan mesra pelanggan.</p></div><div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Hasil Menawan</h3><p>Dapatkan gaya rambut impian dan solekan kemas yang menyerlahkan lagi keyakinan diri anda.</p></div></div>
 </div></section>
 
 <section id="book"><div class="wrap">
@@ -149,14 +174,14 @@ body.has-cart footer{padding-bottom:110px}
   </form>
 </div></section>
 
-<section id="contact" class="alt"><div class="wrap contact-grid">
+<section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
-    <h2 class="sec-title">Hubungi kami</h2>
-    <p class="sec-sub">Jom tampil lebih yakin hari ini. Hubungi kami untuk booking slot anda!</p>
+    <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
+    <p class="sec-sub">Kunjungi Salon Kak Nina di Taman Molek untuk penampilan segar dan menawan hari ini.</p>
   </div>
   <div>
-    <p>📍 Taman Molek, Johor Bahru, Johor<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Salon%20Kak%20Nina%20Taman%20Molek%2C%20Johor%20Bahru%2C%20Johor" target="_blank" rel="noopener">Buka di Google Maps</a></p>
-    <p>🕘 Waktu tempahan: 10:00 &ndash; 20:00</p>
+    <p>📍 Taman Molek, Johor Bahru, Johor<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Salon%20Kak%20Nina%20Taman%20Molek%2C%20Johor%20Bahru%2C%20Johor" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>
+    <p>🕘 Waktu tempahan: 10:00 &ndash; 19:00</p>
     <p>📱 <a href="https://wa.me/60123456703" target="_blank" rel="noopener">+60 12-345 6703</a> (WhatsApp)</p>
   </div>
 </div></section>
@@ -166,7 +191,7 @@ body.has-cart footer{padding-bottom:110px}
 
 <script>
 (function () {
-  var B = {"name": "Salon Kak Nina", "whatsapp": "60123456703", "status": "demo", "services": ["Gunting Rambut - RM25", "Syampu & Blow - RM20", "Pewarna Rambut - RM120", "Rawatan Rambut - RM60", "Solekan Majlis - RM150"], "open": "10:00", "close": "20:00", "slot": 60, "slug": "salon-kak-nina", "category": "salon_clinic", "script": "", "labels": {"svc": "Servis / rawatan", "notes": "Catatan (pilihan)"}};
+  var B = {"name": "Salon Kak Nina", "whatsapp": "60123456703", "status": "demo", "services": ["Gunting Rambut - RM25", "Syampu & Blow - RM20", "Pewarna Rambut - RM120", "Rawatan Rambut - RM60", "Solekan Majlis - RM150"], "open": "10:00", "close": "19:00", "slot": 60, "slug": "salon-kak-nina", "category": "salon_clinic", "script": "", "labels": {"svc": "Servis / rawatan", "notes": "Catatan (pilihan)"}};
   function $(s) { return document.querySelector(s); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -191,7 +216,9 @@ body.has-cart footer{padding-bottom:110px}
   /* smooth in-page links */
   function go(id) {
     var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    if (typeof setTab === 'function' && document.body.classList.contains('tabbed')) setTab(el.classList.contains('tp-menu') ? 'menu' : 'info');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('data-go')); });

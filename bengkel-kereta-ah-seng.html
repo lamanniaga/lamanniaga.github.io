@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bengkel Kereta Ah Seng - Taman Segar, Cheras, Kuala Lumpur</title>
-<meta name="description" content="Bengkel kereta trusted di Taman Segar, Cheras. Jom buat booking slot servis anda secara online tanpa perlu tunggu lama.">
+<meta name="description" content="Servis kereta anda, tempah slot dengan mudah. Penyelenggaraan teliti untuk memastikan pemanduan harian anda sentiasa selamat.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#e63946">
+<meta name="theme-color" content="#1e3a8a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--primary:#e63946;--secondary:#1d3557;--accent:#f4a261;--bg:#f1faee;--surface:#ffffff;--text:#1d3557;--muted:#6e8090;--border:#d3ded9;--on-primary:#111827;--on-hero:#ffffff;--cta:#f4a261;--on-cta:#111827;--link:#e63946;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+:root{--primary:#1e3a8a;--secondary:#3b82f6;--accent:#f97316;--bg:#f8fafc;--surface:#ffffff;--text:#0f172a;--muted:#686d7a;--border:#d7dadf;--on-primary:#ffffff;--on-hero:#ffffff;--cta:#ffffff;--on-cta:#111827;--link:#1e3a8a;--r:12px;--rb:10px;--font-head:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -97,20 +97,45 @@ body.has-cart footer{padding-bottom:110px}
 .price-row .pr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .price{font-family:var(--font-head);font-weight:700;font-size:18px;white-space:nowrap}
 .price.ask{font-size:14px;color:var(--muted);font-weight:600}
+.navr{display:flex;align-items:center;gap:8px}
+.lang-sel{width:auto;padding:7px 8px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body)}
+.tbl-badge{display:inline-block;background:var(--cta);color:var(--on-cta);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tabbar{position:sticky;top:58px;z-index:49;background:var(--bg);border-bottom:1px solid var(--border)}
+.tabbar .wrap{display:grid;grid-template-columns:1fr 1fr}
+.tabbar button{padding:13px 8px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:700 15px var(--font-body);cursor:pointer}
+.tabbar button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--primary)}
+body.tabbed[data-tab="info"] .tp-menu,body.tabbed[data-tab="menu"] .tp-info{display:none!important}
+body.tabbed .brand{max-width:38%}
+body.tabbed section{scroll-margin-top:112px}
+.od-item{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:4px}
+.od-item .od-line{border-bottom:0}
+.note-toggle{background:none;border:0;color:var(--link);font:600 13px var(--font-body);cursor:pointer;padding:2px 0 6px;text-align:left}
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r) * .6);padding:10px;margin-bottom:6px}
+.note-box input{padding:10px 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 12px;font:600 13px var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-block{width:100%}
+.receipt{text-align:center;font-size:15px}
+.rc-id{font:700 28px var(--font-head);margin:6px 0;letter-spacing:.02em}
+.rc-list{text-align:left;margin:14px 0}
+.rc-item{padding:6px 0;border-bottom:1px solid var(--border)}
+.rc-note{color:var(--muted);font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Bengkel Kereta Ah Seng", "telephone": "+60123456702", "address": "Taman Segar, Cheras, Kuala Lumpur", "description": "Bengkel kereta trusted di Taman Segar, Cheras. Jom buat booking slot servis anda secara online tanpa perlu tunggu lama."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Bengkel Kereta Ah Seng", "telephone": "+60123456702", "address": "Taman Segar, Cheras, Kuala Lumpur", "description": "Servis kereta anda, tempah slot dengan mudah. Penyelenggaraan teliti untuk memastikan pemanduan harian anda sentiasa selamat."}</script>
 </head>
-<body class="vibe-friendly">
+<body class="vibe-modern " >
 <div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Bengkel Kereta Ah Seng (belum diaktifkan)</div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">Bengkel Kereta Ah Seng</a>
   <a class="btn btn-sm" href="#book" data-go="book">Tempah</a>
 </div></header>
+
 <main id="top">
-<section class="hero center"><div class="wrap">
-  <h1>Servis Kereta Anda, Tempah Slot Dengan Mudah</h1>
-  <p class="sub">Bengkel kereta trusted di Taman Segar, Cheras. Jom buat booking slot servis anda secara online tanpa perlu tunggu lama.</p>
+<section class="hero left tp-info"><div class="wrap">
+  <h1>Servis Kereta Lancar &amp; Mudah di Taman Segar</h1>
+  <p class="sub">Servis kereta anda, tempah slot dengan mudah. Penyelenggaraan teliti untuk memastikan pemanduan harian anda sentiasa selamat.</p>
   <div class="cta-row">
     <a class="btn btn-cta" href="#book" data-go="book">Tempah Slot Sekarang</a>
     <a class="btn btn-line" href="https://wa.me/60123456702" target="_blank" rel="noopener">WhatsApp kami</a>
@@ -124,10 +149,10 @@ body.has-cart footer{padding-bottom:110px}
   <div class="grid g3"><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Servis Berkala &amp; Tukar Minyak - RM150</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Servis Berkala &amp; Tukar Minyak - RM150">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Alignment &amp; Balancing Tayar - RM80</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Alignment &amp; Balancing Tayar - RM80">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Tukar Bateri Kereta - RM220</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Tukar Bateri Kereta - RM220">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Servis &amp; Tukar Pad Brek - RM120</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Servis &amp; Tukar Pad Brek - RM120">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Diagnostik Enjin - RM60</h3><p>Hubungi kami untuk maklumat lanjut.</p><button type="button" class="btn btn-sm" data-service="Diagnostik Enjin - RM60">Tempah servis ini</button></article></div>
 </div></section>
 
-<section id="why" class="alt about"><div class="wrap">
+<section id="why" class="alt about tp-info"><div class="wrap">
   <h2 class="sec-title">Tentang Bengkel Kereta Ah Seng</h2>
-  <p class="lead">Kami menyediakan servis penyelenggaraan dan pembaikan kereta yang jujur, cepat dan berkualiti untuk penduduk di sekitar Taman Segar, Cheras, Kuala Lumpur.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">⚡</div><h3>Booking Pantas</h3><p>Tempah masa servis anda secara online dengan mudah dan cepat.</p></div><div class="card"><div class="ico" aria-hidden="true">🔧</div><h3>Servis Telus</h3><p>Penerangan jelas tentang masalah kereta sebelum kerja pembaikan bermula.</p></div><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Strategik</h3><p>Mudah diakses untuk anda yang berada di sekitar Cheras.</p></div></div>
+  <p class="lead">Bengkel Kereta Ah Seng di Taman Segar, Cheras sedia membantu menjaga prestasi kenderaan anda. Kami menawarkan pelbagai khidmat penyelenggaraan berkala dan pembaikan dengan proses tempahan yang ringkas untuk keselesaan anda.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">🔧</div><h3>Servis Menyeluruh</h3><p>Pemeriksaan rapi komponen utama kenderaan agar sentiasa berada dalam keadaan selamat.</p></div><div class="card"><div class="ico" aria-hidden="true">📅</div><h3>Tempahan Fleksibel</h3><p>Pilih waktu servis mengikut kelapangan anda dan elakkan masa menunggu yang lama di bengkel.</p></div><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Mudah Dicari</h3><p>Beroperasi di Taman Segar, Cheras untuk kemudahan pemandu sekitar Kuala Lumpur.</p></div></div>
 </div></section>
 
 <section id="book"><div class="wrap">
@@ -149,14 +174,14 @@ body.has-cart footer{padding-bottom:110px}
   </form>
 </div></section>
 
-<section id="contact" class="alt"><div class="wrap contact-grid">
+<section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
-    <h2 class="sec-title">Hubungi kami</h2>
-    <p class="sec-sub">Tempah slot anda hari ini untuk pengalaman servis kereta yang lebih tenang.</p>
+    <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
+    <p class="sec-sub">Pandu dengan yakin. Tempah slot servis kenderaan anda di Taman Segar hari ini.</p>
   </div>
   <div>
-    <p>📍 Taman Segar, Cheras, Kuala Lumpur<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bengkel%20Kereta%20Ah%20Seng%20Taman%20Segar%2C%20Cheras%2C%20Kuala%20Lumpur" target="_blank" rel="noopener">Buka di Google Maps</a></p>
-    <p>🕘 Waktu tempahan: 09:00 &ndash; 18:00</p>
+    <p>📍 Taman Segar, Cheras, Kuala Lumpur<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bengkel%20Kereta%20Ah%20Seng%20Taman%20Segar%2C%20Cheras%2C%20Kuala%20Lumpur" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>
+    <p>🕘 Waktu tempahan: 09:00 &ndash; 18:30</p>
     <p>📱 <a href="https://wa.me/60123456702" target="_blank" rel="noopener">+60 12-345 6702</a> (WhatsApp)</p>
   </div>
 </div></section>
@@ -166,7 +191,7 @@ body.has-cart footer{padding-bottom:110px}
 
 <script>
 (function () {
-  var B = {"name": "Bengkel Kereta Ah Seng", "whatsapp": "60123456702", "status": "demo", "services": ["Servis Berkala & Tukar Minyak - RM150", "Alignment & Balancing Tayar - RM80", "Tukar Bateri Kereta - RM220", "Servis & Tukar Pad Brek - RM120", "Diagnostik Enjin - RM60"], "open": "09:00", "close": "18:00", "slot": 60, "slug": "bengkel-kereta-ah-seng", "category": "workshop", "script": "", "labels": {"svc": "Servis", "notes": "No. plat / kenderaan"}};
+  var B = {"name": "Bengkel Kereta Ah Seng", "whatsapp": "60123456702", "status": "demo", "services": ["Servis Berkala & Tukar Minyak - RM150", "Alignment & Balancing Tayar - RM80", "Tukar Bateri Kereta - RM220", "Servis & Tukar Pad Brek - RM120", "Diagnostik Enjin - RM60"], "open": "09:00", "close": "18:30", "slot": 60, "slug": "bengkel-kereta-ah-seng", "category": "workshop", "script": "", "labels": {"svc": "Servis", "notes": "No. plat / kenderaan"}};
   function $(s) { return document.querySelector(s); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -191,7 +216,9 @@ body.has-cart footer{padding-bottom:110px}
   /* smooth in-page links */
   function go(id) {
     var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    if (typeof setTab === 'function' && document.body.classList.contains('tabbed')) setTab(el.classList.contains('tp-menu') ? 'menu' : 'info');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('data-go')); });
