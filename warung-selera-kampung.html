@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warung Selera Kampung - Seksyen 7, Shah Alam, Selangor</title>
-<meta name="description" content="Pilihan hidangan panas dan minuman kegemaran di Seksyen 7, Shah Alam. Pilih menu, hantar pesanan melalui WhatsApp untuk bungkus atau penghantaran.">
+<meta name="description" content="Hidangan panas dan lazat sedia untuk dinikmati. Pilih menu kegemaran anda dan buat pesanan terus melalui WhatsApp untuk ambil sendiri atau penghantaran.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#c85a17">
+<meta name="theme-color" content="#b44a1e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--primary:#c85a17;--secondary:#2c5e3b;--accent:#e5a93c;--bg:#fdfbf7;--surface:#ffffff;--text:#2d241e;--muted:#7c7670;--border:#e0ddd9;--on-primary:#ffffff;--on-hero:#ffffff;--cta:#e5a93c;--on-cta:#111827;--link:#c85a17;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+:root{--primary:#b44a1e;--secondary:#2c5e3b;--accent:#e58e26;--bg:#fdfbf7;--surface:#ffffff;--text:#261d1a;--muted:#78716e;--border:#dfdcd8;--on-primary:#ffffff;--on-hero:#ffffff;--cta:#e58e26;--on-cta:#111827;--link:#b44a1e;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -69,7 +69,14 @@ input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--bord
 .contact-grid p{margin-bottom:10px}
 footer{padding:28px 0 96px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:55;background:#15803d;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.menu-list{display:grid;gap:12px}
+.menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu-sec{grid-column:1/-1}
+.menu-row{flex-direction:column;align-items:stretch;padding:12px;gap:10px}
+.menu-row .pr-left{flex-direction:column;align-items:flex-start;gap:8px}
+.menu-row .m-img{width:100%;height:124px;border-radius:calc(var(--r) * .75)}
+.menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between;width:100%;margin-top:auto}
+.menu-row .qty{gap:6px}
+.menu-row .qty button{width:30px;height:30px;font-size:16px}
 .menu-tools{display:grid;gap:10px;margin-bottom:16px}
 .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .pill{flex:none;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 14px;font:600 14px var(--font-body);cursor:pointer}
@@ -123,7 +130,7 @@ body.tabbed section{scroll-margin-top:112px}
 .rc-note{color:var(--muted);font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Warung Selera Kampung", "telephone": "+60123456701", "address": "Seksyen 7, Shah Alam, Selangor", "description": "Pilihan hidangan panas dan minuman kegemaran di Seksyen 7, Shah Alam. Pilih menu, hantar pesanan melalui WhatsApp untuk bungkus atau penghantaran."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Warung Selera Kampung", "telephone": "+60123456701", "address": "Seksyen 7, Shah Alam, Selangor", "description": "Hidangan panas dan lazat sedia untuk dinikmati. Pilih menu kegemaran anda dan buat pesanan terus melalui WhatsApp untuk ambil sendiri atau penghantaran."}</script>
 </head>
 <body class="vibe-friendly tabbed" data-tab="info">
 <div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Warung Selera Kampung (belum diaktifkan)</div>
@@ -133,9 +140,9 @@ body.tabbed section{scroll-margin-top:112px}
 </div></header>
 <nav class="tabbar" role="tablist"><div class="wrap"><button type="button" role="tab" data-tab="info" aria-selected="true" data-i="tab_info">Info Restoran</button><button type="button" role="tab" data-tab="menu" aria-selected="false" data-i="tab_menu">Menu &amp; Order</button></div></nav>
 <main id="top">
-<section class="hero left tp-info"><div class="wrap">
-  <h1>Nikmati Selera Kampung Asli, Pesan Terus ke WhatsApp</h1>
-  <p class="sub">Pilihan hidangan panas dan minuman kegemaran di Seksyen 7, Shah Alam. Pilih menu, hantar pesanan melalui WhatsApp untuk bungkus atau penghantaran.</p>
+<section class="hero center tp-info"><div class="wrap">
+  <h1>Nikmati Masakan Kampung Asli di Shah Alam</h1>
+  <p class="sub">Hidangan panas dan lazat sedia untuk dinikmati. Pilih menu kegemaran anda dan buat pesanan terus melalui WhatsApp untuk ambil sendiri atau penghantaran.</p>
   <div class="cta-row">
     <a class="btn btn-cta" href="#services" data-go="services" data-i="hero_cta">🛒 Lihat menu &amp; pesan</a>
     <a class="btn btn-line" href="https://wa.me/60123456701" target="_blank" rel="noopener" data-i="hero_wa">WhatsApp kami</a>
@@ -150,14 +157,14 @@ body.tabbed section{scroll-margin-top:112px}
     <input id="mn-q" type="search" placeholder="Cari menu..." data-ip="search_ph" autocomplete="off" aria-label="Search">
     <div id="mn-pills" class="pills" role="group" aria-label="Category"></div>
   </div>
-  <div class="menu-list"><h3 class="menu-sec" data-sec="Nasi">Nasi</h3><article class="card price-row menu-row" data-id="i0" data-sec="Nasi" data-name="nasi lemak ayam goreng"><div class="pr-left"><div class="pr-main"><h3>Nasi Lemak Ayam Goreng</h3><p>Nasi bersantan wangi disajikan bersama ayam goreng berempah, sambal pedas manis, telur rebus dan timun.</p></div></div><div class="pr-side"><span class="price">RM12</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i1" data-sec="Nasi" data-name="nasi goreng kampung"><div class="pr-left"><div class="pr-main"><h3>Nasi Goreng Kampung</h3><p>Nasi goreng panas dengan kangkung segar, cili padi pedas dan taburan ikan bilis garing.</p></div></div><div class="pr-side"><span class="price">RM9</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Mee &amp; Sup">Mee &amp; Sup</h3><article class="card price-row menu-row" data-id="i2" data-sec="Mee &amp; Sup" data-name="mee goreng mamak"><div class="pr-left"><div class="pr-main"><h3>Mee Goreng Mamak</h3><p>Mee kuning goreng basah bersama cucur, tauhu, telur dan perahan limau nipis yang membuka selera.</p></div></div><div class="pr-side"><span class="price">RM9</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i3" data-sec="Mee &amp; Sup" data-name="sup tulang"><div class="pr-left"><div class="pr-main"><h3>Sup Tulang</h3><p>Sup tulang lembu empuk berempah wangi, ditabur daun sup dan bawang goreng rangup.</p></div></div><div class="pr-side"><span class="price">RM14</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Minuman">Minuman</h3><article class="card price-row menu-row" data-id="i4" data-sec="Minuman" data-name="teh tarik"><div class="pr-left"><div class="pr-main"><h3>Teh Tarik</h3><p>Teh pekat berbuih berkrim, dibancuh sempurna untuk dinikmati panas atau sejuk.</p></div></div><div class="pr-side"><span class="price">RM3.50</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i5" data-sec="Minuman" data-name="sirap bandung"><div class="pr-left"><div class="pr-main"><h3>Sirap Bandung</h3><p>Minuman manis sirap ros bersama susu berkrim yang segar dan melegakan dahaga.</p></div></div><div class="pr-side"><span class="price">RM4</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Pencuci Mulut">Pencuci Mulut</h3><article class="card price-row menu-row" data-id="i6" data-sec="Pencuci Mulut" data-name="cendol"><div class="pr-left"><div class="pr-main"><h3>Cendol</h3><p>Pencuci mulut ais parut bersama santan lemak manis, gula melaka pekat dan jeli cendol pandan.</p></div></div><div class="pr-side"><span class="price">RM5</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article></div>
+  <div class="menu-list"><h3 class="menu-sec" data-sec="Nasi">Nasi</h3><article class="card price-row menu-row" data-id="i0" data-sec="Nasi" data-name="nasi lemak ayam goreng"><div class="pr-left"><div class="pr-main"><h3>Nasi Lemak Ayam Goreng</h3><p>Nasi lemak wangi bersama ayam goreng rangup berempah, sambal padu dan pelengkap tradisi.</p></div></div><div class="pr-side"><span class="price">RM12</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i1" data-sec="Nasi" data-name="nasi goreng kampung"><div class="pr-left"><div class="pr-main"><h3>Nasi Goreng Kampung</h3><p>Nasi goreng pedas menyengat dengan ikan bilis garing dan kangkung segar.</p></div></div><div class="pr-side"><span class="price">RM9</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Mee &amp; Sup">Mee &amp; Sup</h3><article class="card price-row menu-row" data-id="i2" data-sec="Mee &amp; Sup" data-name="mee goreng mamak"><div class="pr-left"><div class="pr-main"><h3>Mee Goreng Mamak</h3><p>Mee kuning digoreng panas dengan rasa rempah seimbang dan sedikit rasa manis pedas.</p></div></div><div class="pr-side"><span class="price">RM9</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i3" data-sec="Mee &amp; Sup" data-name="sup tulang"><div class="pr-left"><div class="pr-main"><h3>Sup Tulang</h3><p>Sup daging bertulang herba yang direneh empuk bersama aroma rempah asli.</p></div></div><div class="pr-side"><span class="price">RM14</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Minuman">Minuman</h3><article class="card price-row menu-row" data-id="i4" data-sec="Minuman" data-name="teh tarik"><div class="pr-left"><div class="pr-main"><h3>Teh Tarik</h3><p>Minuman teh tarik berbuih pekat, berkrim dan manis secukup rasa.</p></div></div><div class="pr-side"><span class="price">RM3.50</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><article class="card price-row menu-row" data-id="i5" data-sec="Minuman" data-name="sirap bandung"><div class="pr-left"><div class="pr-main"><h3>Sirap Bandung</h3><p>Minuman sirap ros manis diadun bersama susu pekat yang berkrim dan menyegarkan.</p></div></div><div class="pr-side"><span class="price">RM4</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article><h3 class="menu-sec" data-sec="Pencuci Mulut">Pencuci Mulut</h3><article class="card price-row menu-row" data-id="i6" data-sec="Pencuci Mulut" data-name="cendol"><div class="pr-left"><div class="pr-main"><h3>Cendol</h3><p>Pencuci mulut sejuk dengan santan berkrim, gula melaka pekat dan cendol hijau lembut.</p></div></div><div class="pr-side"><span class="price">RM5</span><div class="qty"><button type="button" class="q-minus" aria-label="Kurang">&minus;</button><span class="q-n" aria-live="polite">0</span><button type="button" class="q-plus" aria-label="Tambah">+</button></div></div></article></div>
   <p id="mn-empty" class="hint" hidden data-i="menu_empty">Tiada menu yang sepadan.</p>
 </div></section>
 
 <section id="why" class="alt about tp-info"><div class="wrap">
-  <h2 class="sec-title">Mengenai Warung Selera Kampung</h2>
-  <p class="lead">Kami menyajikan aneka sajian tradisi Melayu kegemaran ramai di Seksyen 7, Shah Alam. Dari sarapan hingga makan malam, nikmati kemudahan memilih menu dan memesan terus secara pantas untuk diambil sendiri atau dihantar terus kepada anda.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">📲</div><h3>Pesanan Pantas</h3><p>Pilih hidangan kegemaran anda dan hantar senarai pesanan terus ke WhatsApp dengan mudah dan cepat.</p></div><div class="card"><div class="ico" aria-hidden="true">🍲</div><h3>Rasa Tradisi</h3><p>Setiap hidangan dimasak segar menggunakan ramuan masakan kampung yang menyelerakan.</p></div><div class="card"><div class="ico" aria-hidden="true">🛵</div><h3>Ambil &amp; Hantar</h3><p>Sedia untuk dibungkus bagi ambilan pantas atau nikmati kemudahan penghantaran ke lokasi anda.</p></div></div>
+  <h2 class="sec-title">Tentang Warung Selera Kampung</h2>
+  <p class="lead">Warung Selera Kampung di Seksyen 7, Shah Alam membawakan selera warisan kegemaran ramai. Nikmati masakan kampung yang lazat dan menyelerakan, kini lebih mudah dipesan terus melalui WhatsApp untuk kemudahan anda dan keluarga.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">🍲</div><h3>Cita Rasa Kampung</h3><p>Hidangan tradisi yang dimasak segar setiap hari untuk kepuasan selera anda.</p></div><div class="card"><div class="ico" aria-hidden="true">📲</div><h3>Pesanan Pantas WhatsApp</h3><p>Pilih menu kegemaran, semak troli dan hantar pesanan terus dengan mudah.</p></div><div class="card"><div class="ico" aria-hidden="true">🛵</div><h3>Bungkus &amp; Penghantaran</h3><p>Sedia untuk diambil sendiri di kedai atau dihantar terus ke depan pintu rumah.</p></div></div>
 </div></section>
 
 <section id="order" class="alt tp-menu"><div class="wrap">
@@ -188,7 +195,7 @@ body.tabbed section{scroll-margin-top:112px}
 <section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
     <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
-    <p class="sec-sub">Lapar masakan kampung? Pilih hidangan anda dan mulakan pesanan WhatsApp sekarang!</p>
+    <p class="sec-sub">Teringin masakan kampung hari ini? Pesan terus melalui WhatsApp sekarang juga!</p>
   </div>
   <div>
     <p>📍 Seksyen 7, Shah Alam, Selangor<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Warung%20Selera%20Kampung%20Seksyen%207%2C%20Shah%20Alam%2C%20Selangor" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>
@@ -202,7 +209,7 @@ body.tabbed section{scroll-margin-top:112px}
 
 <script>
 (function () {
-  var B = {"name": "Warung Selera Kampung", "whatsapp": "60123456701", "status": "demo", "services": ["# Nasi", "Nasi Lemak Ayam Goreng - RM12", "Nasi Goreng Kampung - RM9", "# Mee & Sup", "Mee Goreng Mamak - RM9", "Sup Tulang - RM14", "# Minuman", "Teh Tarik - RM3.50", "Sirap Bandung - RM4", "# Pencuci Mulut", "Cendol - RM5"], "open": "08:00", "close": "22:00", "slot": 60, "slug": "warung-selera-kampung", "category": "restaurant", "script": "", "menu": [{"id": "i0", "name": "Nasi Lemak Ayam Goreng", "price": 12.0}, {"id": "i1", "name": "Nasi Goreng Kampung", "price": 9.0}, {"id": "i2", "name": "Mee Goreng Mamak", "price": 9.0}, {"id": "i3", "name": "Sup Tulang", "price": 14.0}, {"id": "i4", "name": "Teh Tarik", "price": 3.5}, {"id": "i5", "name": "Sirap Bandung", "price": 4.0}, {"id": "i6", "name": "Cendol", "price": 5.0}], "fulfil": ["dinein", "pickup"], "default_lang": "ms"};
+  var B = {"name": "Warung Selera Kampung", "whatsapp": "60123456701", "status": "demo", "services": ["# Nasi", "Nasi Lemak Ayam Goreng - RM12", "Nasi Goreng Kampung - RM9", "# Mee & Sup", "Mee Goreng Mamak - RM9", "Sup Tulang - RM14", "# Minuman", "Teh Tarik - RM3.50", "Sirap Bandung - RM4", "# Pencuci Mulut", "Cendol - RM5"], "open": "10:00", "close": "22:00", "slot": 60, "slug": "warung-selera-kampung", "category": "restaurant", "script": "", "menu": [{"id": "i0", "name": "Nasi Lemak Ayam Goreng", "price": 12.0}, {"id": "i1", "name": "Nasi Goreng Kampung", "price": 9.0}, {"id": "i2", "name": "Mee Goreng Mamak", "price": 9.0}, {"id": "i3", "name": "Sup Tulang", "price": 14.0}, {"id": "i4", "name": "Teh Tarik", "price": 3.5}, {"id": "i5", "name": "Sirap Bandung", "price": 4.0}, {"id": "i6", "name": "Cendol", "price": 5.0}], "fulfil": ["dinein", "pickup"], "default_lang": "ms"};
   function $(s) { return document.querySelector(s); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -396,7 +403,8 @@ body.tabbed section{scroll-margin-top:112px}
   function rebuildPills() {
     var secs = [];
     qsa('.menu-sec').forEach(function (h) { var s = h.getAttribute('data-sec'); if (secs.indexOf(s) < 0) secs.push(s); });
-    if (activeSec !== 'all' && secs.indexOf(activeSec) < 0) activeSec = 'all';
+    if (activeSec === 'all' && secs.length) activeSec = secs[0];
+    if (activeSec !== 'all' && secs.indexOf(activeSec) < 0) activeSec = secs[0] || 'all';
     pillsEl.innerHTML = '';
     [['all', t('all')]].concat(secs.map(function (s) { return [s, s]; })).forEach(function (p) {
       var b = mk('button', 'pill', p[1]); b.type = 'button'; b.setAttribute('data-sec', p[0]); b.setAttribute('aria-pressed', p[0] === activeSec ? 'true' : 'false'); pillsEl.appendChild(b);

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0f17">
 <title>Papan Operasi - Warung Selera Kampung</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#c85a17;--on-accent:#ffffff;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#b44a1e;--on-accent:#ffffff;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
@@ -96,6 +96,10 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
 .qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);font-size:20px;font-weight:700;line-height:1}
 .qty .plus{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .psec{font-weight:800;margin:14px 0 2px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.pos-pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;-ms-overflow-style:none}
+.pos-pills::-webkit-scrollbar{display:none}
+.pos-pill{flex:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;white-space:nowrap}
+.pos-pill[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .ntg{background:none;border:0;color:var(--prog);font-size:13px;font-weight:600;padding:2px 0 6px;text-align:left}
 .nbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
@@ -280,7 +284,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   var role = null, pin = '', staffId = '', orders = [], tab = 'board', soundOn = true, audioCtx = null;
   var knownIds = null, timer = null, liveMsg = '';
   var demo = null, remoteMenu = [], staffList = [], collapsed = { hist: true }, editId = '';
-  var pos = { how: 'dinein', table: '', name: '', notes: '', cart: {}, inotes: {}, open: {}, msg: '', ok: false };
+  var pos = { how: 'dinein', table: '', name: '', notes: '', sec: '', q: '', cart: {}, inotes: {}, open: {}, msg: '', ok: false };
 
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -535,7 +539,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     if (dine) tl.appendChild(el('span', 'tbadge', '(' + t('dine') + ' ' + (o.table || '-') + ')'));
     else if (take) tl.appendChild(el('span', 'tbadge tk', '(' + t('take') + ')'));
     top.appendChild(tl);
-    top.appendChild(role === 'owner' ? el('span', 'tot', money(o.total)) : el('span', 'tot mask', 'RM ••••'));
+    top.appendChild(role !== 'kitchen' ? el('span', 'tot', money(o.total)) : el('span', 'tot mask', 'RM ••••'));
     c.appendChild(top);
     c.appendChild(el('div', 'meta', (o.customer || '-') + ' · ' + ago(o.created_at) + ' - ' + hhmm(o.created_at) + (o.staff_id ? ' · ' + o.staff_id : '')));
     c.appendChild(summaryNode(o));
@@ -562,7 +566,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     var k = $('#kpis'); k.innerHTML = ''; k.hidden = tab !== 'board';
     k.appendChild(kpi(tf('kpi_today', { one: t('one') }), today.length));
     k.appendChild(kpi(t('pend'), P.length)); k.appendChild(kpi(t('prog'), G.length)); k.appendChild(kpi(t('ready'), R.length));
-    if (owner) {                                           /* RM figures are only ever built for the owner */
+    if (role !== 'kitchen') {                              /* RM figures hidden ONLY for Kitchen; Staff & Owner see RM */
       var dt = D.filter(function (o) { return sameDay(o.created_at); });
       k.appendChild(kpi(t('kpi_done'), dt.length));
       k.appendChild(kpi(t('kpi_sales'), money(dt.reduce(function (s, o) { return s + Number(o.total || 0); }, 0))));
@@ -628,12 +632,35 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     p.appendChild(box);
 
     var menu = allMenu(), mp = el('div', 'panel'), secs = [], total = 0, n = 0;
+    menu.forEach(function (it) {
+      var q = pos.cart[it.id] || 0; if (q) { n += q; total += q * (it.price || 0); }
+      if (secs.indexOf(it.section) < 0) secs.push(it.section);
+    });
     if (!menu.length) mp.appendChild(el('div', 'empty', t('pos_nomenu')));
-    menu.forEach(function (it) { if (secs.indexOf(it.section) < 0) secs.push(it.section); });
-    secs.forEach(function (sec) {
-      mp.appendChild(el('div', 'psec', sec));
-      menu.filter(function (it) { return it.section === sec; }).forEach(function (it) {
-        var q = pos.cart[it.id] || 0; if (q) { n += q; total += q * (it.price || 0); }
+    if (menu.length) {
+      var srch = el('input'); srch.type = 'search'; srch.placeholder = '🔍 Cari menu...'; srch.value = pos.q || '';
+      srch.style.marginBottom = '10px';
+      srch.addEventListener('input', function () { pos.q = srch.value; renderPos(); var elS = $('#pane-pos input[type=search]'); if (elS) { elS.focus(); elS.setSelectionRange(elS.value.length, elS.value.length); } });
+      mp.appendChild(srch);
+
+      if (!pos.sec && secs.length) pos.sec = secs[0];
+      if (pos.sec !== 'ALL' && secs.indexOf(pos.sec) < 0 && secs.length) pos.sec = secs[0];
+
+      var pillBar = el('div', 'pos-pills');
+      [['ALL', 'Semua (' + menu.length + ')']].concat(secs.map(function (s) { return [s, s]; })).forEach(function (pair) {
+        var pb = btn('pos-pill', pair[1], function () { pos.sec = pair[0]; pos.q = ''; renderPos(); });
+        pb.setAttribute('aria-pressed', (!pos.q && pos.sec === pair[0]) ? 'true' : 'false');
+        pillBar.appendChild(pb);
+      });
+      mp.appendChild(pillBar);
+
+      var qLower = (pos.q || '').trim().toLowerCase();
+      var visible = menu.filter(function (it) {
+        if (qLower) return it.name.toLowerCase().indexOf(qLower) > -1 || it.section.toLowerCase().indexOf(qLower) > -1;
+        return pos.sec === 'ALL' || it.section === pos.sec;
+      });
+      visible.forEach(function (it) {
+        var q = pos.cart[it.id] || 0;
         var row = el('div', 'prow'), nm = el('div', 'pn', it.name);
         nm.appendChild(el('small', '', it.price == null ? '' : money(it.price)));
         row.appendChild(nm);
@@ -647,7 +674,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
           if (pos.open[it.id]) mp.appendChild(noteBox(pos.inotes, it.id));
         }
       });
-    });
+    }
     p.appendChild(mp);
     var fp = el('div', 'panel');
     fp.appendChild(el('label', 'lbl', t('pos_notes')));

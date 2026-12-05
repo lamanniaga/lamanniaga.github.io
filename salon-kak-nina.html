@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salon Kak Nina - Taman Molek, Johor Bahru, Johor</title>
-<meta name="description" content="Salon Kak Nina menawarkan khidmat dandanan, rawatan rambut dan solekan rapi untuk penampilan yakin setiap hari.">
+<meta name="description" content="Potong, warna dan rawat rambut dengan teliti. Nikmati servis dandanan mesra dalam suasana salon yang selesa.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#a35c6a">
+<meta name="theme-color" content="#8c4a5a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <style>
-:root{--primary:#a35c6a;--secondary:#d8a48f;--accent:#c58940;--bg:#fdfbf7;--surface:#ffffff;--text:#2b2325;--muted:#7b7575;--border:#e0ddda;--on-primary:#ffffff;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#a35c6a;--r:12px;--rb:10px;--font-head:'Playfair Display',Georgia,'Times New Roman',serif;--font-body:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+:root{--primary:#8c4a5a;--secondary:#d4a373;--accent:#c06c84;--bg:#fdfbf7;--surface:#ffffff;--text:#2d2327;--muted:#7c7576;--border:#e0ddda;--on-primary:#ffffff;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#8c4a5a;--r:12px;--rb:10px;--font-head:'Playfair Display',Georgia,'Times New Roman',serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -69,7 +69,14 @@ input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--bord
 .contact-grid p{margin-bottom:10px}
 footer{padding:28px 0 96px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:55;background:#15803d;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.menu-list{display:grid;gap:12px}
+.menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu-sec{grid-column:1/-1}
+.menu-row{flex-direction:column;align-items:stretch;padding:12px;gap:10px}
+.menu-row .pr-left{flex-direction:column;align-items:flex-start;gap:8px}
+.menu-row .m-img{width:100%;height:124px;border-radius:calc(var(--r) * .75)}
+.menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between;width:100%;margin-top:auto}
+.menu-row .qty{gap:6px}
+.menu-row .qty button{width:30px;height:30px;font-size:16px}
 .menu-tools{display:grid;gap:10px;margin-bottom:16px}
 .pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
 .pill{flex:none;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 14px;font:600 14px var(--font-body);cursor:pointer}
@@ -123,7 +130,7 @@ body.tabbed section{scroll-margin-top:112px}
 .rc-note{color:var(--muted);font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salon Kak Nina", "telephone": "+60123456703", "address": "Taman Molek, Johor Bahru, Johor", "description": "Salon Kak Nina menawarkan khidmat dandanan, rawatan rambut dan solekan rapi untuk penampilan yakin setiap hari."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salon Kak Nina", "telephone": "+60123456703", "address": "Taman Molek, Johor Bahru, Johor", "description": "Potong, warna dan rawat rambut dengan teliti. Nikmati servis dandanan mesra dalam suasana salon yang selesa."}</script>
 </head>
 <body class="vibe-elegant " >
 <div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Salon Kak Nina (belum diaktifkan)</div>
@@ -134,10 +141,10 @@ body.tabbed section{scroll-margin-top:112px}
 
 <main id="top">
 <section class="hero center tp-info"><div class="wrap">
-  <h1>Rambut Cantik, Anggun dan Terjaga di Taman Molek</h1>
-  <p class="sub">Salon Kak Nina menawarkan khidmat dandanan, rawatan rambut dan solekan rapi untuk penampilan yakin setiap hari.</p>
+  <h1>Rambut Cantik dan Terurus di Taman Molek</h1>
+  <p class="sub">Potong, warna dan rawat rambut dengan teliti. Nikmati servis dandanan mesra dalam suasana salon yang selesa.</p>
   <div class="cta-row">
-    <a class="btn btn-cta" href="#book" data-go="book">Tempah Temujanji</a>
+    <a class="btn btn-cta" href="#book" data-go="book">Tempah Slot Anda</a>
     <a class="btn btn-line" href="https://wa.me/60123456703" target="_blank" rel="noopener">WhatsApp kami</a>
   </div>
   <p class="loc">📍 Taman Molek, Johor Bahru, Johor</p>
@@ -150,9 +157,9 @@ body.tabbed section{scroll-margin-top:112px}
 </div></section>
 
 <section id="why" class="alt about tp-info"><div class="wrap">
-  <h2 class="sec-title">Sentuhan Teliti untuk Mahkota Anda</h2>
-  <p class="lead">Salon Kak Nina di Taman Molek, Johor Bahru sedia membantu anda tampil segar dan menawan dengan layanan dandanan rambut serta solekan yang kemas dan selesa.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">✂️</div><h3>Layanan Mesra</h3><p>Khidmat santai dan peribadi untuk keselesaan anda sepanjang sesi dandanan.</p></div><div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Sentuhan Kemas</h3><p>Setiap potongan, rawatan dan solekan dilakukan dengan teliti mengikut gaya anda.</p></div><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Strategik</h3><p>Mudah dikunjungi dan selesa untuk warga Taman Molek dan sekitar Johor Bahru.</p></div></div>
+  <h2 class="sec-title">Tentang Salon Kak Nina</h2>
+  <p class="lead">Terletak di Taman Molek, Johor Bahru, Salon Kak Nina sedia membantu anda tampil yakin dan segar. Kami mengutamakan perhatian teliti pada setiap perincian rambut anda untuk hasil yang memuaskan.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">✂️</div><h3>Sentuhan Teliti</h3><p>Setiap gaya potongan dan dandanan dilakukan dengan cermat mengikut citarasa anda.</p></div><div class="card"><div class="ico" aria-hidden="true">💆‍♀️</div><h3>Suasana Selesa</h3><p>Ruang salon yang bersih dan tenang untuk pengalaman mendandan rambut yang santai.</p></div><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Strategik</h3><p>Terletak di kawasan Taman Molek, Johor Bahru yang mudah diakses untuk temujanji anda.</p></div></div>
 </div></section>
 
 <section id="book"><div class="wrap">
@@ -177,7 +184,7 @@ body.tabbed section{scroll-margin-top:112px}
 <section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
     <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
-    <p class="sec-sub">Kunjungi Salon Kak Nina di Taman Molek dan serahkan mahkota anda kepada kami.</p>
+    <p class="sec-sub">Kunjungi Salon Kak Nina di Taman Molek untuk penampilan rambut yang anggun dan bergaya.</p>
   </div>
   <div>
     <p>📍 Taman Molek, Johor Bahru, Johor<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Salon%20Kak%20Nina%20Taman%20Molek%2C%20Johor%20Bahru%2C%20Johor" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>
