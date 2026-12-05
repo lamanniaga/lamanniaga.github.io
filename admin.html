@@ -638,7 +638,7 @@ bot4_market_analyst.py
   function slugify(text) {
     return String(text || '')
       .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 500).replace(/-+$/g, '');
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/g, '');
   }
 
   function normalizeWa(v) {
@@ -1053,7 +1053,7 @@ bot4_market_analyst.py
       if (d.location) { setVal('#f-loc', d.location); filled.push('location'); }
       if (d.tagline) { setVal('#f-tagline', d.tagline); filled.push('tagline'); }
       if (CATS[d.category]) { $('#f-category').value = d.category; syncCategory(); filled.push('category: ' + CATS[d.category]); }
-      const svc = Array.isArray(d.services) ? d.services.map((s) => String(s).trim()).filter(Boolean).slice(0, 500) : [];
+      const svc = Array.isArray(d.services) ? d.services.map((s) => String(s).trim()).filter(Boolean).slice(0, 60) : [];
       if (svc.length) { $('#f-services').value = svc.join('\n'); filled.push(svc.length + ' services'); }
       status.textContent = filled.length
         ? 'Filled: ' + filled.join(', ') + '.' + (wa ? '' : ' No valid mobile number found, so add the WhatsApp number yourself.') + ' Check everything before saving.'
@@ -1167,7 +1167,7 @@ bot4_market_analyst.py
     if (lines.length === 1 && lines[0].includes(',') && !/\d/.test(lines[0])) {       // old style "a, b, c"
       lines = lines[0].split(',').map((s) => s.trim()).filter(Boolean);
     }
-    return Array.from(new Set(lines)).slice(0, 500);
+    return Array.from(new Set(lines)).slice(0, 60);
   }
 
   function fileToJpegB64(file, maxDim, quality) {
