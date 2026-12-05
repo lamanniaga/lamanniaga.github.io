@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Agency desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+  if (window.tailwind) tailwind.config = { theme: { extend: { fontFamily: { sans: ['Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'] } } } };
+</script>
+<style>
+  :root { --paper:#eef1f6; --ink:#0f172a; --muted:#566074; --line:#d6ddea; --signal:#2f3fff; --ok:#0f9d58; --bad:#b42318; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { background: var(--paper); color: var(--ink); font-family: Figtree, ui-sans-serif, system-ui, sans-serif; padding-bottom: calc(env(safe-area-inset-bottom) + 90px); }
+  .hidden { display:none !important; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:16px; }
+  .field { width:100%; border:1.5px solid #c9d1e1; border-radius:12px; padding:12px 14px; font-size:16px; background:#fff; color:var(--ink); font-family:inherit; }
+  textarea.field { resize:vertical; line-height:1.45; }
+  .field:focus { outline:3px solid #cfd3ff; border-color:var(--signal); }
+  .field[readonly] { background:#f1f4f9; color:#667085; }
+  .lbl { display:block; font-size:13px; font-weight:600; color:var(--muted); margin:14px 0 6px; }
+  .hint { font-size:12px; color:var(--muted); margin-top:5px; line-height:1.4; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:12px; padding:11px 16px; font-weight:700; font-size:15px; border:1.5px solid transparent; cursor:pointer; min-height:46px; text-decoration:none; line-height:1.2; text-align:center; font-family:inherit; }
+  .btn:focus-visible, .tab:focus-visible, .chk:focus-visible, .pill:focus-visible, summary:focus-visible { outline:3px solid #cfd3ff; outline-offset:2px; }
+  .btn-pri { background:var(--signal); color:#fff; }
+  .btn-ok { background:var(--ok); color:#fff; }
+  .btn-wa { background:#15803d; color:#fff; }
+  .btn-ghost { background:#fff; border-color:#c9d1e1; color:var(--ink); }
+  .btn-danger { background:#fff; border-color:#f1bdb7; color:var(--bad); }
+  .btn-sm { min-height:42px; padding:8px 12px; font-size:14px; }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity:.55; cursor:not-allowed; }
+  .chip { font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; white-space:nowrap; display:inline-block; }
+  .chip-demo { background:#fff0cf; color:#7c4400; }
+  .chip-active, .chip-paid { background:#d7f4e3; color:#0a6636; }
+  .chip-monthly { background:#dfe6ff; color:#1e2fb8; }
+  .chip-unpaid { background:#fde8e6; color:#9a1c12; }
+  .chip-src { background:#e8ecf4; color:#3b475c; }
+  .pill { border:1.5px solid #c9d1e1; background:#fff; border-radius:999px; padding:7px 14px; font-weight:700; font-size:13px; color:var(--muted); cursor:pointer; font-family:inherit; }
+  .pill[aria-pressed="true"] { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .tab { flex:1; padding:13px 1px; font-weight:700; font-size:13px; color:var(--muted); border-bottom:3px solid transparent; background:none; cursor:pointer; font-family:inherit; }
+  .tab[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--signal); }
+  .chk { width:34px; height:34px; flex:none; border-radius:10px; border:2px solid #b8c2d6; background:#fff; color:transparent; font-weight:800; font-size:18px; cursor:pointer; display:grid; place-items:center; }
+  .chk[aria-checked="true"] { background:var(--ok); border-color:var(--ok); color:#fff; }
+  details > summary { list-style:none; cursor:pointer; }
+  details > summary::-webkit-details-marker { display:none; }
+  details[open] > summary .caret { transform: rotate(90deg); }
+  .caret { display:inline-block; transition: transform .15s; }
+  .steps li { margin: 0 0 8px 0; }
+  .steps { list-style: decimal; padding-left: 20px; font-size:14.5px; line-height:1.55; color:#243047; }
+  .guide p, .guide li { font-size:14.5px; line-height:1.55; color:#243047; }
+  .guide ol { list-style: decimal; padding-left: 20px; }
+  .guide ul { list-style: disc; padding-left: 20px; }
+  .guide li { margin-bottom: 6px; }
+  .guide code, .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12.5px; background:#eef1f6; border-radius:6px; padding:1px 6px; word-break:break-all; }
+  .guide pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; background:#0f172a; color:#e2e8f0; border-radius:12px; padding:12px; overflow-x:auto; }
+  #toast { position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 18px); transform:translateX(-50%) translateY(20px); opacity:0; pointer-events:none; transition:all .2s; z-index:80; max-width:min(92vw,460px); padding:12px 16px; border-radius:12px; font-weight:600; font-size:14px; color:#fff; background:#0f172a; box-shadow:0 10px 30px rgba(15,23,42,.35); }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+  #toast.err { background:var(--bad); }
+  #toast.ok { background:#0a6636; }
+  .thumb { width:64px; height:64px; object-fit:cover; border-radius:10px; border:1px solid var(--line); }
+  .kpi-n { font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.15; }
+  .note { background:#f6f8fc; border:1px solid var(--line); border-radius:10px; padding:8px 10px; font-size:13px; color:#3b475c; white-space:pre-wrap; word-break:break-word; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="max-w-xl mx-auto px-4 pt-5">
+
+  <!-- Header -->
+  <header class="flex items-center justify-between mb-3">
+    <div>
+      <h1 class="text-2xl font-extrabold tracking-tight">Agency desk</h1>
+      <p id="today-label" class="text-sm text-slate-500"></p>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="conn-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+      <span id="conn-text" class="text-sm font-semibold text-slate-500">Not connected</span>
+    </div>
+  </header>
+
+  <!-- KPI summary bar -->
+  <section id="kpis" class="grid grid-cols-2 gap-2 mb-4" aria-label="Summary">
+    <div class="panel p-3"><p class="text-xs font-semibold text-slate-500">Total clients</p><p id="kpi-total" class="kpi-n">0</p></div>
+    <div class="panel p-3"><p class="text-xs font-semibold text-slate-500">Paid and active</p><p id="kpi-paid" class="kpi-n" style="color:var(--ok)">0</p></div>
+    <div class="panel p-3"><p class="text-xs font-semibold text-slate-500">Revenue collected</p><p id="kpi-revenue" class="kpi-n">RM 0</p><p class="text-[11px] text-slate-500 leading-tight mt-0.5">Includes RM19 renewals</p></div>
+    <div class="panel p-3"><p class="text-xs font-semibold text-slate-500">Discovered leads</p><p id="kpi-leads" class="kpi-n" style="color:var(--signal)">0</p></div>
+  </section>
+
+  <!-- Connection -->
+  <details id="conn" class="panel mb-4">
+    <summary class="flex items-center justify-between p-4 font-bold">
+      <span>Connection and keys</span>
+      <span class="caret text-slate-400">›</span>
+    </summary>
+    <div class="px-4 pb-4">
+      <p class="text-sm text-slate-600">Everything below is saved only in this browser (<span class="code">localStorage</span>). Nothing is stored in the repo.</p>
+      <label class="lbl" for="cfg-user">GitHub username</label>
+      <input id="cfg-user" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="your-username">
+      <label class="lbl" for="cfg-repo">Repository name</label>
+      <input id="cfg-repo" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ai-agency">
+      <label class="lbl" for="cfg-token">Fine-grained token (Contents and Actions: Read and write)</label>
+      <div class="flex gap-2">
+        <input id="cfg-token" type="password" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_...">
+        <button id="cfg-show-token" type="button" class="btn btn-ghost btn-sm" data-show="cfg-token" aria-label="Show or hide token">Show</button>
+      </div>
+      <label class="lbl" for="cfg-gemini">Google Gemini API key (for AI Smart Paste)</label>
+      <div class="flex gap-2">
+        <input id="cfg-gemini" type="password" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AIza...">
+        <button id="cfg-show-gemini" type="button" class="btn btn-ghost btn-sm" data-show="cfg-gemini" aria-label="Show or hide Gemini key">Show</button>
+      </div>
+      <p class="hint">Free key from aistudio.google.com/app/apikey. No credit card needed.</p>
+      <label class="lbl" for="cfg-sites">Public sites repo (optional, owner/name)</label>
+      <input id="cfg-sites" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="lamanniaga/lamanniaga.github.io">
+      <p class="hint">Fill this in when your main repo is private. Live website links then use this repo's GitHub Pages address.</p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button id="cfg-save" type="button" class="btn btn-ghost">Save on this device</button>
+        <button id="cfg-test" type="button" class="btn btn-pri">Test connection</button>
+        <button id="cfg-clear" type="button" class="btn btn-danger btn-sm">Forget keys</button>
+      </div>
+      <p id="cfg-result" class="text-sm mt-3 whitespace-pre-line" role="status"></p>
+    </div>
+  </details>
+
+  <!-- Tabs -->
+  <div role="tablist" class="flex border-b border-slate-300 mb-4 sticky top-0 z-30" style="background:var(--paper)">
+    <button id="tab-clients" role="tab" aria-selected="true" aria-controls="pane-clients" class="tab">Clients</button>
+    <button id="tab-leads" role="tab" aria-selected="false" aria-controls="pane-leads" class="tab">Leads <span id="tab-leads-n" class="ml-0.5 text-xs font-bold text-slate-500"></span></button>
+    <button id="tab-today" role="tab" aria-selected="false" aria-controls="pane-today" class="tab">Today <span id="tab-progress" class="ml-0.5 text-xs font-bold text-slate-500"></span></button>
+    <button id="tab-mega" role="tab" aria-selected="false" aria-controls="pane-mega" class="tab">Mega</button>
+    <button id="tab-create" role="tab" aria-selected="false" aria-controls="pane-create" class="tab">Create</button>
+  </div>
+
+  <!-- ===================== TAB 1: BUILDER + CRM ===================== -->
+  <section id="pane-clients" role="tabpanel" aria-labelledby="tab-clients">
+
+    <details id="builder" class="panel mb-5">
+      <summary class="flex items-center justify-between p-4 font-extrabold text-lg">
+        <span id="form-title">Add a client</span>
+        <span class="caret text-slate-400">›</span>
+      </summary>
+      <div class="px-4 pb-4">
+
+        <!-- AI Smart Text Paste -->
+        <div class="rounded-xl p-3" style="background:#f2f4ff;border:1px solid #d5daff">
+          <label class="lbl" style="margin-top:0" for="smart-text">AI Smart Text Paste</label>
+          <textarea id="smart-text" class="field" rows="5" placeholder="Paste anything copied from a Google Maps listing or Facebook page: name, address, phone, services, prices…"></textarea>
+          <button id="smart-go" type="button" class="btn btn-pri w-full mt-3">Fill the form with AI</button>
+          <p id="smart-status" class="hint" role="status">Uses your Gemini key (picks the newest Flash model it can use). Fills name, owner, WhatsApp, location, hours, tagline and services. Check the result before saving.</p>
+        </div>
+
+        <p id="prospect-note" class="note mt-3 hidden"></p>
+
+        <form id="lead-form" novalidate>
+          <label class="lbl" for="f-name">Business name</label>
+          <input id="f-name" class="field" autocomplete="off" placeholder="Warung Pak Din">
+
+          <label class="lbl" for="f-slug">URL slug</label>
+          <input id="f-slug" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="auto-filled from the name">
+          <p id="f-slug-hint" class="hint"></p>
+
+          <label class="lbl" for="f-category">Category</label>
+          <select id="f-category" class="field">
+            <option value="restaurant">Restaurant (menu + cart)</option>
+            <option value="workshop">Workshop (slot booking)</option>
+            <option value="salon_clinic">Salon / Clinic (appointments)</option>
+            <option value="property_homestay">Property / Homestay (unit booking)</option>
+          </select>
+
+          <label class="lbl" for="f-tier">Package tier</label>
+          <select id="f-tier" class="field">
+            <option value="Package A">Package A - Basic RM200</option>
+            <option value="Package B">Package B - Pro + Live Board RM390</option>
+            <option value="Mega Menu">Mega Menu 100+ Photos - RM490</option>
+          </select>
+          <p id="f-tier-note" class="hint"></p>
+
+          <label class="lbl" for="f-owner">Owner name</label>
+          <input id="f-owner" class="field" autocomplete="off" placeholder="Encik Din">
+
+          <label class="lbl" for="f-wa">WhatsApp number</label>
+          <input id="f-wa" class="field" inputmode="tel" autocomplete="off" placeholder="60123456789">
+          <p class="hint">Format 601xxxxxxxx. A leading 0 is converted for you (0123456789 becomes 60123456789).</p>
+
+          <label class="lbl" for="f-loc">Location</label>
+          <input id="f-loc" class="field" autocomplete="off" placeholder="Seksyen 7, Shah Alam">
+
+          <label class="lbl" for="f-tagline">Tagline</label>
+          <input id="f-tagline" class="field" autocomplete="off" placeholder="Masakan kampung, pesan terus">
+
+          <label id="f-services-lbl" class="lbl" for="f-services">Menu items and prices (one per line)</label>
+          <textarea id="f-services" class="field" rows="6"></textarea>
+          <p id="f-services-hint" class="hint"></p>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="lbl" for="f-status">Status</label>
+              <select id="f-status" class="field"><option value="demo">demo</option><option value="active">active</option></select>
+            </div>
+            <div>
+              <label class="lbl" for="f-pay">Payment status</label>
+              <select id="f-pay" class="field"><option>Unpaid Demo</option><option>Paid Full</option><option>Monthly Plan</option></select>
+            </div>
+          </div>
+
+          <label class="lbl" for="f-price">Price (RM)</label>
+          <input id="f-price" class="field" inputmode="decimal" autocomplete="off" placeholder="200">
+
+          <label class="lbl" for="f-script">Google Apps Script URL (optional)</label>
+          <input id="f-script" class="field" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+          <p class="hint">Package B / Mega Menu: leave empty and the live board runs in interactive Demo Mode with sample orders. With a URL, orders and bookings are logged to the client's Google Sheet and the board reads them live.</p>
+
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="lbl" for="f-opin">Owner PIN</label>
+              <input id="f-opin" class="field" inputmode="numeric" maxlength="4" autocomplete="off" value="8899">
+            </div>
+            <div>
+              <label class="lbl" for="f-kpin">Kitchen PIN</label>
+              <input id="f-kpin" class="field" inputmode="numeric" maxlength="4" autocomplete="off" value="2222">
+            </div>
+            <div>
+              <label class="lbl" for="f-spin">Staff PIN</label>
+              <input id="f-spin" class="field" inputmode="numeric" maxlength="4" autocomplete="off" value="1111">
+            </div>
+          </div>
+          <p class="hint">Owner PIN: all tabs, sales (RM), history, menu and staff management. Staff PIN: Ambil Order + Papan (sees RM); can only press Selesai. Kitchen PIN: Papan only (no RM), moves orders forward and backward.</p>
+
+          <label class="lbl" for="f-lang">Default language (website &amp; live board)</label>
+          <select id="f-lang" class="field">
+            <option value="ms">Bahasa Melayu (BM)</option>
+            <option value="en">English (EN)</option>
+            <option value="th">ไทย (TH)</option>
+            <option value="zh">中文 (ZH)</option>
+            <option value="id">Bahasa Indonesia (ID)</option>
+          </select>
+          <p class="hint">Customers and staff can still switch language from the page header.</p>
+
+          <label class="lbl" for="f-due">Next maintenance due</label>
+          <input id="f-due" class="field" type="date">
+          <p class="hint">Leave empty for 90 days after the created date. "Mark Paid &amp; Activate" and "Renew RM19" move it for you.</p>
+
+          <label class="lbl" for="f-notes">Private notes</label>
+          <textarea id="f-notes" class="field" rows="3" placeholder="Called on Monday, wants a Chinese version later…"></textarea>
+          <p class="hint">Notes are saved in leads.json (a private repo). Keep them non-sensitive anyway.</p>
+
+          <label id="f-redesign-wrap" class="flex items-start gap-3 mt-4 hidden" style="margin:16px 0 0">
+            <input id="f-redesign" type="checkbox" style="width:22px;height:22px;flex:none;margin-top:1px">
+            <span class="text-sm"><b>Redesign with AI</b> (new colours and layout). Leave unticked for text, price and status changes: those update the page without a new design.</span>
+          </label>
+
+          <span class="lbl">Brand screenshot (optional)</span>
+          <div class="flex items-center gap-3">
+            <img id="f-thumb" class="thumb hidden" alt="Selected screenshot preview">
+            <div class="flex-1">
+              <input id="f-file" type="file" accept="image/*" class="hidden">
+              <button id="f-pick" type="button" class="btn btn-ghost btn-sm">Choose screenshot</button>
+              <button id="f-unpick" type="button" class="btn btn-ghost btn-sm hidden">Remove</button>
+              <p id="f-file-hint" class="hint">Logo or Facebook/Google cover photo. Resized and saved as <span class="code">brand_refs/slug.jpg</span> so the AI matches the brand colours.</p>
+            </div>
+          </div>
+
+          <button id="f-save" type="submit" class="btn btn-pri w-full mt-5">Save and build site</button>
+          <button id="form-cancel" type="button" class="btn btn-ghost w-full mt-2 hidden">Cancel</button>
+          <p id="f-status-line" class="text-sm text-slate-600 mt-3" role="status"></p>
+        </form>
+      </div>
+    </details>
+
+    <!-- Client CRM + live link manager -->
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="text-lg font-extrabold">Client CRM <span id="crm-count" class="text-slate-500 font-semibold"></span></h2>
+      <div class="flex gap-2">
+        <a id="link-actions" class="btn btn-ghost btn-sm hidden" target="_blank" rel="noopener">Bot runs</a>
+        <button id="crm-refresh" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+      </div>
+    </div>
+    <input id="crm-q" type="search" class="field mb-2" placeholder="Search name, owner, area, phone, notes…" autocomplete="off">
+    <div id="crm-filters" class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter clients">
+      <button type="button" class="pill" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="pill" data-filter="demo" aria-pressed="false">Demo</button>
+      <button type="button" class="pill" data-filter="active" aria-pressed="false">Active</button>
+      <button type="button" class="pill" data-filter="unpaid" aria-pressed="false">Unpaid</button>
+      <button type="button" class="pill" data-filter="paid" aria-pressed="false">Paid</button>
+      <button type="button" class="pill" data-filter="due" aria-pressed="false">Renewal due</button>
+      <button type="button" class="pill" data-filter="expired" aria-pressed="false">Expired</button>
+    </div>
+    <div id="crm-list" class="space-y-3"></div>
+  </section>
+
+  <!-- ===================== TAB 2: DISCOVERED LEADS ===================== -->
+  <section id="pane-leads" role="tabpanel" aria-labelledby="tab-leads" class="hidden">
+    <div class="panel p-4 mb-4">
+      <h2 class="text-lg font-extrabold">Businesses without a website</h2>
+      <p class="text-sm text-slate-600 mt-1">Found automatically every day at 5:30 PM. Tap below to search again right now (takes 1-2 minutes).</p>
+      <button id="pull-btn" type="button" class="btn btn-pri w-full mt-3">Pull fresh leads now</button>
+      <p id="run-status" class="text-sm text-slate-600 mt-3" role="status"></p>
+    </div>
+    <details id="market" class="panel mb-4">
+      <summary class="flex items-center justify-between p-4 font-bold">
+        <span>Market analysis <span id="market-date" class="text-xs font-semibold text-slate-500"></span></span>
+        <span class="caret text-slate-400">›</span>
+      </summary>
+      <div class="px-4 pb-4">
+        <p class="text-sm text-slate-600">Bot 4 compares kinds of business in Kuala Lumpur and Selangor by how many list a phone number but have no website. It runs every Monday at 9:00 AM.</p>
+        <button id="market-run" type="button" class="btn btn-ghost btn-sm mt-3">Run analysis now</button>
+        <p id="market-status" class="text-sm text-slate-600 mt-2" role="status"></p>
+        <div id="market-body" class="mt-3 space-y-2"></div>
+      </div>
+    </details>
+
+    <div class="flex items-center justify-between mb-2">
+      <h2 class="text-lg font-extrabold">Queue <span id="leads-count" class="text-slate-500 font-semibold"></span></h2>
+      <button id="leads-refresh" type="button" class="btn btn-ghost btn-sm">Refresh</button>
+    </div>
+    <input id="leads-q" type="search" class="field mb-3" placeholder="Search leads…" autocomplete="off">
+    <div id="leads-list" class="space-y-3"></div>
+    <button id="leads-more" type="button" class="btn btn-ghost w-full mt-3 hidden">Show more</button>
+  </section>
+
+  <!-- ===================== TAB: CREATE (product -> plan) ===================== -->
+  <section id="pane-create" role="tabpanel" aria-labelledby="tab-create" class="hidden">
+    <div class="panel p-4 mb-4">
+      <h2 class="text-lg font-extrabold">Product to plan</h2>
+      <p class="text-sm text-slate-600 mt-1">Pick the product you chose in TikTok Showcase. You get a complete faceless POV production plan for a 15-second video.</p>
+
+      <label class="lbl" for="cr-account">Account</label>
+      <select id="cr-account" class="field"></select>
+      <p id="cr-look" class="hint"></p>
+
+      <label class="lbl" for="cr-product">Product name</label>
+      <input id="cr-product" class="field" autocomplete="off" placeholder="Foldable sink drying rack">
+
+      <label class="lbl" for="cr-details">Listing details (recommended)</label>
+      <textarea id="cr-details" class="field" rows="5" placeholder="Paste the title, price and bullet points from the TikTok Shop listing…"></textarea>
+      <p class="hint">The plan only uses facts you paste here. With no details it keeps claims generic and tells you to add real specs.</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="lbl" for="cr-lang">Voiceover language</label>
+          <select id="cr-lang" class="field">
+            <option value="english">Malaysian-friendly English</option>
+            <option value="manglish">Manglish</option>
+            <option value="bm">Bahasa Melayu</option>
+          </select>
+        </div>
+        <div>
+          <span class="lbl">Opening hook</span>
+          <label class="flex items-center gap-2 text-sm font-semibold" style="margin:12px 0 0">
+            <input id="cr-ai" type="checkbox" checked style="width:22px;height:22px"> AI opening scene
+          </label>
+          <p class="hint">Untick to use a real messy POV shot instead (no AI label needed).</p>
+        </div>
+      </div>
+
+      <button id="cr-go" type="button" class="btn btn-pri w-full mt-4">Generate plan</button>
+      <p id="cr-status" class="hint" role="status"></p>
+    </div>
+
+    <div id="cr-out" class="space-y-3"></div>
+
+    <div class="mt-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold">Recent plans</h2>
+        <button id="cr-clear" type="button" class="btn btn-ghost btn-sm">Clear</button>
+      </div>
+      <div id="cr-history" class="space-y-2 mt-2"></div>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 4: MEGA MENU ===================== -->
+  <section id="pane-mega" role="tabpanel" aria-labelledby="tab-mega" class="hidden">
+    <div class="panel p-4 mb-4">
+      <h2 class="text-lg font-extrabold">🍜 Mega Menu (100+ photos)</h2>
+      <p class="text-sm text-slate-600 mt-1">Turn a Google Drive folder of food photos into a searchable photo menu with a cart, plus the dual-PIN live kitchen board. RM0: no Google sign-in is needed.</p>
+
+      <label class="lbl" for="m-name">Restaurant name</label>
+      <input id="m-name" class="field" autocomplete="off" placeholder="Restoran Selera Kampung">
+      <label class="lbl" for="m-slug">URL slug</label>
+      <input id="m-slug" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="auto-filled from the name">
+      <label class="lbl" for="m-wa">WhatsApp number</label>
+      <input id="m-wa" class="field" inputmode="tel" autocomplete="off" placeholder="60123456789">
+      <label class="lbl" for="m-loc">Location</label>
+      <input id="m-loc" class="field" autocomplete="off" placeholder="Kajang, Selangor">
+      <label class="lbl" for="m-folder">Google Drive folder ID or link</label>
+      <input id="m-folder" class="field" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/...">
+      <p class="hint">Share the folder as <b>Anyone with the link → Viewer</b> first.</p>
+      <label class="lbl" for="m-script">Google Apps Script URL (optional)</label>
+      <input id="m-script" class="field" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/.../exec">
+      <div class="grid grid-cols-2 gap-3">
+        <div><label class="lbl" for="m-opin">Owner PIN</label><input id="m-opin" class="field" inputmode="numeric" maxlength="4" value="8899"></div>
+        <div><label class="lbl" for="m-spin">Staff PIN</label><input id="m-spin" class="field" inputmode="numeric" maxlength="4" value="1111"></div>
+      </div>
+      <button id="m-go" type="button" class="btn btn-pri w-full mt-4">Save job and build Mega Menu</button>
+      <p id="m-status" class="text-sm text-slate-600 mt-3" role="status"></p>
+    </div>
+
+    <div class="panel p-4 mb-4 guide">
+      <h3 class="font-extrabold mb-2">How to prepare the photos</h3>
+      <ol>
+        <li>Put the photos in a Google Drive folder. Use <b>sub-folders per category</b> (Nasi, Mee &amp; Sup, Lauk Pauk, Minuman, Snek &amp; Pencuci Mulut). Google lists only about 50 files per folder, so keep each folder under 50 photos.</li>
+        <li>Name files like <span class="code">Nasi Lemak Ayam - RM12.jpg</span> to set the dish name and price. Generic names (IMG_1234.jpg) are identified by Gemini. Prices are only read when visible in the photo, otherwise the menu shows "Tanya harga".</li>
+        <li>Photos become 500 px WebP files. They go to Cloudinary if you added the <span class="code">CLOUDINARY_URL</span> secret, otherwise into the repo.</li>
+        <li>You get both links, the PINs and the item count in Discord. The client also appears in the Clients tab as "Mega Menu".</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== TAB 3: TODAY ===================== -->
+  <section id="pane-today" role="tabpanel" aria-labelledby="tab-today" class="hidden">
+
+    <div class="panel p-4 mb-4">
+      <div class="flex items-end justify-between">
+        <div>
+          <p class="text-sm font-semibold text-slate-500">Today's progress</p>
+          <p id="prog-text" class="text-2xl font-extrabold">0 of 6 done</p>
+        </div>
+        <button id="todo-reset" type="button" class="btn btn-ghost btn-sm">Reset today</button>
+      </div>
+      <div class="h-3 rounded-full bg-slate-200 mt-3 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="prog-bar-wrap">
+        <div id="prog-bar" class="h-full rounded-full" style="width:0%;background:var(--ok);transition:width .25s"></div>
+      </div>
+      <p id="prog-msg" class="text-sm text-slate-600 mt-3">The list resets itself every day (Malaysia time).</p>
+    </div>
+
+    <ul id="task-list" class="space-y-3 mb-6"></ul>
+
+    <!-- One-time setup guide -->
+    <details class="panel mb-4">
+      <summary class="flex items-center justify-between p-4 font-bold">
+        <span>One-time setup guide</span>
+        <span class="caret text-slate-400">›</span>
+      </summary>
+      <div class="px-4 pb-4 guide space-y-3">
+        <p>Do these once. About 30 minutes, and everything is RM0 with no credit card.</p>
+
+        <details class="border border-slate-200 rounded-xl" open>
+          <summary class="p-3 font-bold flex items-center justify-between"><span>1. Two repositories (keeps clients private)</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <p>Free GitHub accounts can only publish GitHub Pages from a <b>public</b> repo, but a public repo shows every file to everyone. So use two:</p>
+            <ul>
+              <li><b>Private repo</b> (your current one): the bots, <span class="code">leads.json</span> (owners, prices, notes), <span class="code">prospects.json</span>, brand screenshots, demo videos and state. Nobody else can see it.</li>
+              <li><b>Public display repo</b>: only finished websites and this dashboard page. No client database, no scripts. Name it <span class="code">NAME.github.io</span> (for example <span class="code">lamanniaga.github.io</span>) and your clients get clean links like <span class="code">https://NAME.github.io/their-shop.html</span>.</li>
+            </ul>
+            <ol>
+              <li>Create the public repo under the account you want in the links. It must be <b>Public</b>, with a README.</li>
+              <li>In it: <b>Settings → Pages → Build and deployment</b> → Source <i>Deploy from a branch</i> → Branch <span class="code">main</span> and folder <span class="code">/ (root)</span> → Save. (If you choose <span class="code">/docs</span> instead, also add the variable <span class="code">SITES_SUBDIR</span> = <span class="code">docs</span> in step 3.)</li>
+              <li>In your <b>private</b> repo: <b>Settings → Secrets and variables → Actions → Variables tab → New repository variable</b>. Name <span class="code">SITES_REPO</span>, value <span class="code">NAME/NAME.github.io</span>.</li>
+              <li>Same private repo: <b>Settings → Actions → General → Workflow permissions → Read and write permissions → Save</b>.</li>
+            </ol>
+            <p class="mt-2"><b>The dashboard page is not published automatically.</b> It contains no data and no keys, so you can upload <span class="code">admin.html</span> to the public repo by hand (Add file → Upload files) and open <span class="code">https://NAME.github.io/admin.html</span>; the bot never overwrites or deletes that copy. Or set the repository variable <span class="code">PUBLISH_ADMIN</span> = <span class="code">1</span> to let Bot 2 copy it for you. In <b>Connection and keys</b> put your <i>private</i> repo name in "Repository name" and <span class="code">NAME/NAME.github.io</span> in "Public sites repo".</p>
+            <p class="mt-2">The public home page does not list your clients. Only people given a client's exact link can find that client's site.</p>
+          </div>
+        </details>
+
+        <details class="border border-slate-200 rounded-xl">
+          <summary class="p-3 font-bold flex items-center justify-between"><span>2. Create the dashboard token (PAT)</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <ol>
+              <li>On github.com tap your <b>profile photo</b> (top right) → <b>Settings</b>.</li>
+              <li>Scroll the left menu to the bottom → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+              <li><b>Token name:</b> <span class="code">agency-admin</span>. <b>Expiration:</b> pick 90 days (you will make a new one when it expires). <b>Resource owner:</b> your account.</li>
+              <li><b>Repository access → Only select repositories</b> → choose your <b>private</b> repo.</li>
+              <li><b>Permissions → Repository permissions</b>: set <b>Contents</b> to <i>Read and write</i> and <b>Actions</b> to <i>Read and write</i>. (Metadata is added automatically.)</li>
+              <li>Tap <b>Generate token</b>. Copy it now; it starts with <span class="code">github_pat_</span> and GitHub never shows it again.</li>
+              <li>Paste it into <b>Connection and keys</b> above with your username and repo name, tap <b>Test connection</b>.</li>
+            </ol>
+            <p class="mt-2">The token stays in this browser only. Anyone holding it can change that repo, so never share it.</p>
+          </div>
+        </details>
+
+        <details class="border border-slate-200 rounded-xl">
+          <summary class="p-3 font-bold flex items-center justify-between"><span>3. Create the publishing token (PUBLIC_SITE_TOKEN)</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <p>A second token lets the bot copy websites into the public repo. Make it separate, with the least access.</p>
+            <ol>
+              <li>Create it while signed in to the account that owns the public repo (or pick that account/organisation as <b>Resource owner</b>). <b>Fine-grained tokens → Generate new token</b>, name <span class="code">sites-publisher</span>.</li>
+              <li><b>Repository access → Only select repositories</b> → choose only the public display repo.</li>
+              <li><b>Repository permissions → Contents → Read and write</b>. Nothing else.</li>
+              <li>Generate and copy it. In your <b>private</b> repo: <b>Settings → Secrets and variables → Actions → Secrets tab → New repository secret</b>, name <span class="code">PUBLIC_SITE_TOKEN</span>, paste the token. (An older secret called <span class="code">SITES_TOKEN</span> also works.)</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="border border-slate-200 rounded-xl">
+          <summary class="p-3 font-bold flex items-center justify-between"><span>4. Google Gemini API key (free)</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <ol>
+              <li>Open <span class="code">aistudio.google.com/app/apikey</span>, sign in and tap <b>Create API key</b>.</li>
+              <li>Paste it into <b>Connection and keys</b> above. This powers <b>AI Smart Text Paste</b> in your browser.</li>
+              <li>Also add it as the repo secret <span class="code">GEMINI_API_KEY</span> so the bots can design websites and write reports.</li>
+              <li>The free tier has rate limits that Google may change. The bots retry automatically.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="border border-slate-200 rounded-xl">
+          <summary class="p-3 font-bold flex items-center justify-between"><span>5. Discord webhooks</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <ol>
+              <li>Create four text channels: <span class="code">#acc1-home</span>, <span class="code">#acc2-auto</span>, <span class="code">#acc3-lifestyle</span> and one for SME work such as <span class="code">#sme-demos</span>.</li>
+              <li>For each: long-press the channel → <b>Edit Channel → Integrations → Webhooks → New Webhook → Copy Webhook URL</b>.</li>
+              <li>Treat the URLs like passwords.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="border border-slate-200 rounded-xl">
+          <summary class="p-3 font-bold flex items-center justify-between"><span>6. All secrets and variables</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <p>In the <b>private</b> repo → <b>Settings → Secrets and variables → Actions</b>:</p>
+            <ul>
+              <li>Secret <span class="code">GEMINI_API_KEY</span></li>
+              <li>Secret <span class="code">DISCORD_WEBHOOK_URL</span> (the <span class="code">#sme-demos</span> webhook: demos, pitches, lead and market reports)</li>
+              <li>Secrets <span class="code">WEBHOOK_ACC1</span>, <span class="code">WEBHOOK_ACC2</span>, <span class="code">WEBHOOK_ACC3</span> (TikTok channels)</li>
+              <li>Secret <span class="code">PUBLIC_SITE_TOKEN</span> (publishes to the public repo) and variable <span class="code">SITES_REPO</span> (default <span class="code">lamanniaga/lamanniaga.github.io</span>); optional variables <span class="code">SITES_SUBDIR</span> (<span class="code">docs</span> only if Pages uses /docs) and <span class="code">PUBLISH_ADMIN</span> (<span class="code">1</span> to publish this dashboard page)</li>
+              <li>Optional secret <span class="code">CLOUDINARY_URL</span> (free Cloudinary account) for the Mega Menu photos. Without it the photos are saved inside the repo.</li>
+              <li>Optional secret <span class="code">GOOGLE_PLACES_API_KEY</span>: skip it for RM0. Google Maps Platform usually needs a billing account.</li>
+            </ul>
+            <p class="mt-2">Files in the private repo:</p>
+<pre>docs/admin.html            (stays private)
+leads.json
+mega_menu_job.json         (written by the Mega tab)
+bot2_builder.py
+bot2_mega_menu.py
+bot2_maintenance.py
+bot2_lead_finder.py
+bot3_tiktok.py
+bot4_market_analyst.py
+.github/workflows/bot2_websites.yml
+.github/workflows/bot2_mega_menu.yml
+.github/workflows/bot2_maintenance.yml
+.github/workflows/bot2_leads.yml
+.github/workflows/bot3_tiktok.yml
+.github/workflows/bot4_market.yml</pre>
+            <p class="mt-2">The folder must be spelled <span class="code">.github</span> with the dot at the start, or no bot will run.</p>
+          </div>
+        </details>
+
+        <details class="border border-slate-200 rounded-xl">
+          <summary class="p-3 font-bold flex items-center justify-between"><span>7. Google Sheet backend for the live board (optional)</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <p>Without this, the live board runs in <b>Demo Mode</b> with sample orders (good for showing clients). To log real orders and bookings:</p>
+            <ol>
+              <li>Create a Google Sheet for the client. <b>Extensions → Apps Script</b>, paste the code from <span class="code">google_apps_script.gs</span> (in the project zip), save.</li>
+              <li><b>Project Settings → Script properties</b>: add <span class="code">OWNER_PIN</span> and <span class="code">STAFF_PIN</span> with the same PINs you gave the client.</li>
+              <li><b>Deploy → New deployment → Web app</b>: Execute as <i>Me</i>, access <i>Anyone</i>. Copy the <span class="code">/exec</span> URL.</li>
+              <li>Paste that URL into <b>Google Apps Script URL</b> on the client (Edit) or in the Mega tab. The website then logs every #ORD / #BKG silently and the board reads it live.</li>
+            </ol>
+            <p class="mt-2">The sheet checks the PIN on the server and never sends RM totals to the Staff PIN. The Demo Mode PIN lock only hides things on screen, so anyone technical can read the page source: use the sheet for real data.</p>
+          </div>
+        </details>
+
+        <details class="border border-slate-200 rounded-xl">
+          <summary class="p-3 font-bold flex items-center justify-between"><span>8. Weekly maintenance and the RM19 plan</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <ul>
+              <li>Every Sunday 9:00 AM Malaysia time, Bot 2 deletes temporary files older than 7 days and removes <b>demo</b> sites older than 30 days (they show as "Expired demo"; <b>Revive</b> brings one back).</li>
+              <li>It checks that every active site and live board answers, and posts the renewals due within 7 days to Discord with a ready Bahasa Melayu reminder.</li>
+              <li>When a client pays RM19, tap <b>Renew RM19 (+90 Days)</b> on their card. Revenue includes each renewal.</li>
+              <li>Edits to text, prices and status update the page without a new AI design. Tick <b>Redesign with AI</b> in Edit only when you want new colours or layout.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="border border-slate-200 rounded-xl">
+          <summary class="p-3 font-bold flex items-center justify-between"><span>Something not working?</span><span class="caret text-slate-400">›</span></summary>
+          <div class="px-3 pb-3">
+            <ul>
+              <li><b>Dashboard URL shows 404 "There isn't a GitHub Pages site here":</b> Pages only works on the public display repo, so open <span class="code">https://NAME.github.io/admin.html</span> (the public display repo), and only after the first Bot 2 run copied it there.</li>
+              <li><b>Test connection says 404:</b> wrong username or repo name, or the token has no access to that repo.</li>
+              <li><b>401 or 403:</b> token expired or missing permissions. Make a new one with Contents and Actions set to Read and write.</li>
+              <li><b>Bot 2 fails at "Publish docs":</b> check the <span class="code">PUBLIC_SITE_TOKEN</span> secret and the <span class="code">SITES_REPO</span> variable.</li>
+              <li><b>Few or no leads:</b> OpenStreetMap only lists businesses volunteers have mapped. The finder rotates categories on each run.</li>
+              <li><b>Live site shows 404 right after saving:</b> Pages needs about a minute. Refresh.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+    </details>
+  </section>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ================================================================== *
+   * Helpers
+   * ================================================================== */
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const RESERVED = ['index', 'admin'];
+  const LS_CFG = 'agency_cfg_v2';
+  const LS_CFG_OLD = 'agency_cfg_v1';
+  const LS_TODO = 'agency_todo_';
+  const API = 'https://api.github.com';
+  const GEMINI_FALLBACKS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-2.5-flash'];
+  const LS_GMODEL = 'agency_gemini_model';
+  const PAY = { unpaid: 'Unpaid Demo', full: 'Paid Full', monthly: 'Monthly Plan' };
+  const POLL_FIRST_MS = 4000, POLL_MS = 6000, POLL_MAX = 60;
+
+  let cfg = { user: '', repo: '', token: '', gemini: '', sites: '' };
+  let market = null;        // data/market_snapshot.json (Bot 4)
+  let leads = [];            // leads.json  (clients)
+  let prospects = [];        // prospects.json (discovered leads)
+  let crmFilter = 'all';
+  let prospectLimit = 30;
+  let editingSlug = null;
+  let slugTouched = false;
+  let pickedFile = null;
+  let thumbUrl = null;
+  let fromProspect = null;
+  let busy = false;
+  let polling = false;
+  let defaultBranch = '';
+
+  let toastTimer = null;
+  function toast(msg, type) {
+    const t = $('#toast');
+    t.textContent = msg;
+    t.className = 'show ' + (type || '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = ''; }, type === 'err' ? 7000 : 3800);
+  }
+
+  function slugify(text) {
+    return String(text || '')
+      .normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/g, '');
+  }
+
+  function normalizeWa(v) {
+    let d = String(v || '').replace(/\D/g, '');
+    if (d.startsWith('00')) d = d.slice(2);
+    if (d.startsWith('0')) d = '6' + d;
+    else if (d.startsWith('1')) d = '60' + d;
+    return /^601\d{7,9}$/.test(d) ? d : '';
+  }
+
+  function fmtPhone(n) {
+    n = String(n || '');
+    if (/^601\d{7,9}$/.test(n)) {
+      const rest = n.slice(2), cut = rest.length <= 9 ? 5 : 6;
+      return '+60 ' + rest.slice(0, 2) + '-' + rest.slice(2, cut) + ' ' + rest.slice(cut);
+    }
+    if (/^60[3-9]\d{7,8}$/.test(n)) { const r = n.slice(2); return '+60 ' + r.slice(0, 1) + '-' + r.slice(1, 5) + ' ' + r.slice(5); }
+    return n;
+  }
+
+  const money = (n) => 'RM ' + Number(n || 0).toLocaleString('en-MY', { maximumFractionDigits: 2 });
+  const payOf = (l) => l.payment_status || (l.status === 'active' ? PAY.full : PAY.unpaid);
+  const isPaid = (l) => payOf(l) !== PAY.unpaid;
+
+  function parsePrice(v) {
+    const s = String(v == null ? '' : v).replace(/[^\d.]/g, '');
+    if (!s) return null;
+    const n = parseFloat(s);
+    return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
+  }
+
+  /* ================================================================== *
+   * Config (localStorage only)
+   * ================================================================== */
+  function loadCfg() {
+    try {
+      let c = JSON.parse(localStorage.getItem(LS_CFG) || 'null');
+      if (!c) c = JSON.parse(localStorage.getItem(LS_CFG_OLD) || 'null');   // keep the previous version's login
+      if (c && typeof c === 'object') cfg = { user: c.user || '', repo: c.repo || '', token: c.token || '', gemini: c.gemini || '', sites: c.sites || '' };
+    } catch (e) { /* storage unavailable or corrupt */ }
+  }
+  function readCfgFromInputs() {
+    cfg = {
+      user: $('#cfg-user').value.trim().replace(/^@/, ''),
+      repo: $('#cfg-repo').value.trim().replace(/\.git$/, ''),
+      token: $('#cfg-token').value.trim(),
+      gemini: $('#cfg-gemini').value.trim(),
+      sites: $('#cfg-sites').value.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/, '').replace(/^\/+|\/+$/g, ''),
+    };
+  }
+  function persistCfg() {
+    try { localStorage.setItem(LS_CFG, JSON.stringify(cfg)); return true; }
+    catch (e) { toast('Could not save: browser storage is blocked (private mode?).', 'err'); return false; }
+  }
+  const cfgReady = () => !!(cfg.user && cfg.repo && cfg.token);
+
+  function setConn(state, text) {
+    $('#conn-dot').className = 'inline-block w-2.5 h-2.5 rounded-full ' +
+      (state === 'ok' ? 'bg-emerald-500' : state === 'err' ? 'bg-red-500' : 'bg-slate-300');
+    $('#conn-text').textContent = text;
+    $('#conn-text').className = 'text-sm font-semibold ' +
+      (state === 'ok' ? 'text-emerald-700' : state === 'err' ? 'text-red-700' : 'text-slate-500');
+  }
+
+  function siteBase() {
+    let u = cfg.user.toLowerCase(), r = cfg.repo;
+    if (cfg.sites && cfg.sites.indexOf('/') > 0) {           // private main repo: sites live in the public repo
+      const parts = cfg.sites.split('/');
+      u = parts[0].toLowerCase(); r = parts[1];
+    }
+    if (r.toLowerCase() === u + '.github.io') return 'https://' + u + '.github.io/';
+    return 'https://' + u + '.github.io/' + r + '/';
+  }
+  const liveUrl = (slug) => siteBase() + encodeURIComponent(slug) + '.html';
+
+  /* ================================================================== *
+   * GitHub API
+   * ================================================================== */
+  const repoPath = () => '/repos/' + encodeURIComponent(cfg.user) + '/' + encodeURIComponent(cfg.repo);
+  const filePath = (p) => repoPath() + '/contents/' + p.split('/').map(encodeURIComponent).join('/');
+
+  async function gh(path, opts) {
+    opts = opts || {};
+    const headers = {
+      'Authorization': 'Bearer ' + cfg.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+    };
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    const res = await fetch(API + path, { method: opts.method || 'GET', headers, body: opts.body, cache: 'no-store' });
+    let data = null;
+    try { data = await res.json(); } catch (e) { /* empty body (e.g. 204) */ }
+    if (!res.ok) {
+      const err = new Error((data && data.message) || ('HTTP ' + res.status));
+      err.status = res.status;
+      throw err;
+    }
+    return data;
+  }
+
+  function friendly(err) {
+    if (err && err.status === 401) return 'GitHub rejected the token (401). It may be wrong or expired.';
+    if (err && err.status === 403) return 'Access denied (403). The token needs Contents (and Actions) set to Read and write on this repo, or you hit a rate limit.';
+    if (err && err.status === 404) return 'Not found (404). Check the username, repo name and that the token can access the repo.';
+    if (err && err.status === 409) return 'Someone changed the file at the same time (409). Try again.';
+    if (err instanceof TypeError) return 'Network error. Check your connection and try again.';
+    return (err && err.message) || 'Something went wrong.';
+  }
+
+  function b64encodeUtf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function b64decodeUtf8(b64) {
+    const bin = atob(String(b64).replace(/\s/g, ''));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  async function getFile(path) {
+    try { return await gh(filePath(path) + '?t=' + Date.now()); }
+    catch (e) { if (e.status === 404) return null; throw e; }
+  }
+
+  function parseList(file, name) {
+    if (!file || !file.content) return [];
+    const txt = b64decodeUtf8(file.content).trim();
+    if (!txt) return [];
+    let arr;
+    try { arr = JSON.parse(txt); } catch (e) { throw new Error(name + ' is not valid JSON. Fix it on GitHub first.'); }
+    if (!Array.isArray(arr)) throw new Error(name + ' must be a JSON list [ ... ].');
+    return arr;
+  }
+
+  /* ---------- client schema: new fields + safe defaults for older entries ---------- */
+  const CATS = { restaurant: 'Restaurant', workshop: 'Workshop', salon_clinic: 'Salon / Clinic', property_homestay: 'Property / Homestay' };
+  const TIERS = {
+    'Package A': { label: 'Package A Basic RM200', price: 200 },
+    'Package B': { label: 'Package B Pro + Live Board RM390', price: 390 },
+    'Mega Menu': { label: 'Mega Menu 100+ Photos RM490', price: 490 },
+  };
+  const MARKET_RANGE = 'RM800 - RM1,500', RENEW_FEE = 'RM19', RENEW_DAYS = 90;
+  const addDays = (d, n) => { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+
+  function migrateLead(raw) {
+    const l = Object.assign({}, raw);
+    l.business_name = l.business_name || l.name || '';
+    l.owner_name = l.owner_name || l.owner || '';
+    if (l.price_rm == null) l.price_rm = l.price != null ? l.price : null;
+    l.brand_screenshot = l.brand_screenshot != null ? !!l.brand_screenshot : !!l.brand;
+    if (!CATS[l.category]) l.category = l.mode === 'order' ? 'restaurant' : 'workshop';
+    if (!TIERS[l.package_tier]) l.package_tier = 'Package A';
+    l.google_script_url = l.google_script_url || '';
+    l.owner_pin = /^\d{4}$/.test(String(l.owner_pin || '')) ? String(l.owner_pin) : '8899';
+    l.staff_pin = /^\d{4}$/.test(String(l.staff_pin || '')) ? String(l.staff_pin) : '1111';
+    l.kitchen_pin = /^\d{4}$/.test(String(l.kitchen_pin || '')) ? String(l.kitchen_pin) : '2222';
+    l.default_lang = ['ms', 'en', 'th', 'zh', 'id'].includes(l.default_lang) ? l.default_lang : 'ms';
+    l.created_date = String(l.created_date || l.created || l.updated || myt().date).slice(0, 10);
+    l.next_maintenance_due = l.next_maintenance_due || addDays(l.created_date, RENEW_DAYS);
+    l.status = l.status === 'active' ? 'active' : 'demo';
+    l.payment_status = ['Unpaid Demo', 'Paid Full', 'Monthly Plan'].includes(l.payment_status) ? l.payment_status : (l.status === 'active' ? 'Paid Full' : 'Unpaid Demo');
+    l.renewal_count = Number(l.renewal_count) || 0;
+    l.notes = l.notes || '';
+    ['name', 'owner', 'price', 'brand', 'fulfil', 'created'].forEach((k) => { delete l[k]; });
+    if (l.mode !== 'walkin') delete l.mode;
+    return l;
+  }
+
+  async function putFile(path, contentB64, message) {
+    const existing = await getFile(path);
+    const body = { message, content: contentB64 };
+    if (existing && existing.sha) body.sha = existing.sha;
+    return gh(filePath(path), { method: 'PUT', body: JSON.stringify(body) });
+  }
+
+  async function deleteFile(path, message) {
+    const existing = await getFile(path);
+    if (!existing) return false;
+    await gh(filePath(path), { method: 'DELETE', body: JSON.stringify({ message, sha: existing.sha }) });
+    return true;
+  }
+
+  /* Read the latest JSON list, apply fn, commit. Retries on write conflicts. */
+  async function mutateJson(path, fn, message, prep) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const f = await getFile(path);
+      const arr = parseList(f, path);
+      const next = fn((prep ? arr.map(prep) : arr).slice());
+      const body = { message, content: b64encodeUtf8(JSON.stringify(next, null, 2) + '\n') };
+      if (f && f.sha) body.sha = f.sha;
+      try {
+        await gh(filePath(path), { method: 'PUT', body: JSON.stringify(body) });
+        return next;
+      } catch (e) {
+        if ((e.status === 409 || e.status === 422) && attempt < 2) { await sleep(700); continue; }
+        throw e;
+      }
+    }
+  }
+  const mutateLeads = async (fn, msg) => { leads = await mutateJson('leads.json', fn, msg, migrateLead); return leads; };
+  const mutateProspects = async (fn, msg) => { prospects = await mutateJson('prospects.json', fn, msg); return prospects; };
+
+  async function fetchAll(silent) {
+    if (!cfgReady()) { renderAll(); return false; }
+    $$('#crm-refresh, #leads-refresh').forEach((b) => { b.disabled = true; });
+    try {
+      const [lf, pf, mf] = await Promise.all([getFile('leads.json'), getFile('prospects.json'),
+        getFile('data/market_snapshot.json').catch(() => null)]);
+      leads = parseList(lf, 'leads.json').map(migrateLead);
+      prospects = parseList(pf, 'prospects.json');
+      market = null;
+      if (mf && mf.content) { try { market = JSON.parse(b64decodeUtf8(mf.content)); } catch (e) { /* ignore a damaged snapshot */ } }
+      renderAll();
+      if (!silent) toast('Loaded ' + leads.length + ' client' + (leads.length === 1 ? '' : 's') + ' and ' + prospects.length + ' lead' + (prospects.length === 1 ? '' : 's') + '.', 'ok');
+      return true;
+    } catch (e) {
+      toast(friendly(e), 'err');
+      return false;
+    } finally {
+      $$('#crm-refresh, #leads-refresh').forEach((b) => { b.disabled = false; });
+    }
+  }
+
+  /* ================================================================== *
+   * Connection test
+   * ================================================================== */
+  async function testConnection() {
+    readCfgFromInputs();
+    const out = $('#cfg-result');
+    const say = (txt, cls) => { out.textContent = txt; out.className = 'text-sm mt-3 whitespace-pre-line ' + cls; };
+    if (!cfgReady()) return say('Fill in username, repo and token first.', 'text-red-700');
+    say('Testing…', 'text-slate-600');
+    $('#cfg-test').disabled = true;
+    try {
+      const r = await gh(repoPath());
+      persistCfg();
+      defaultBranch = r.default_branch || '';
+      const lines = ['Connected: ' + r.full_name + ' (' + (r.private ? 'private' : 'public') + ', branch ' + r.default_branch + ')'];
+      let cls = 'text-emerald-700';
+      if (r.permissions && r.permissions.push === false) { lines.push('Warning: this token cannot write to the repo.'); cls = 'text-amber-700'; }
+      try {
+        await gh(repoPath() + '/actions/workflows/bot2_leads.yml');
+        lines.push('Lead finder workflow found. "Pull fresh leads now" is ready.');
+      } catch (e) {
+        cls = 'text-amber-700';
+        lines.push(e.status === 404
+          ? 'Lead finder workflow (bot2_leads.yml) not found in the repo yet.'
+          : 'Token cannot read Actions. Add Actions: Read and write to use "Pull fresh leads now".');
+      }
+      lines.push(cfg.gemini ? 'Gemini key saved on this device.' : 'No Gemini key yet. AI Smart Paste needs one.');
+      if (cfg.sites) {
+        try {
+          const sr = await gh('/repos/' + cfg.sites.split('/').map(encodeURIComponent).join('/'));
+          if (sr.private) { cls = 'text-amber-700'; lines.push('Sites repo ' + sr.full_name + ' is PRIVATE, so GitHub Pages will not work. Make it public.'); }
+          else lines.push('Sites repo ' + sr.full_name + ' is public. Live links look like ' + siteBase() + 'your-client.html');
+        } catch (e) { cls = 'text-amber-700'; lines.push('Sites repo "' + cfg.sites + '" was not found. Check the owner/name.'); }
+      } else if (r.private) {
+        lines.push('Tip: this repo is private. Create a public "sites" repo and enter it above so live links work.');
+      }
+      say(lines.join('\n'), cls);
+      setConn('ok', r.name);
+      updateLinks();
+      await fetchAll(true);
+    } catch (e) {
+      say(friendly(e), 'text-red-700');
+      setConn('err', 'Check connection');
+    } finally {
+      $('#cfg-test').disabled = false;
+    }
+  }
+
+  function updateLinks() {
+    const a = $('#link-actions');
+    if (cfgReady()) {
+      a.href = 'https://github.com/' + encodeURIComponent(cfg.user) + '/' + encodeURIComponent(cfg.repo) + '/actions';
+      a.classList.remove('hidden');
+    } else a.classList.add('hidden');
+  }
+
+  /* ================================================================== *
+   * KPI bar
+   * ================================================================== */
+  function renderKpis() {
+    $('#kpi-total').textContent = String(leads.length);
+    $('#kpi-paid').textContent = String(leads.filter((l) => l.status === 'active' && isPaid(l)).length);
+    $('#kpi-revenue').textContent = money(leads.filter(isPaid).reduce((s, l) => s + (Number(l.price_rm) || 0), 0) + leads.reduce((s, l) => s + (Number(l.renewal_count) || 0) * 19, 0));
+    $('#kpi-leads').textContent = String(prospects.length);
+    $('#tab-leads-n').textContent = prospects.length ? '(' + prospects.length + ')' : '';
+  }
+
+  function renderMarket() {
+    const body = $('#market-body');
+    if (!market || !Array.isArray(market.categories)) {
+      $('#market-date').textContent = '';
+      body.innerHTML = '<p class="text-sm text-slate-600">No analysis yet. Tap <b>Run analysis now</b>, wait 3-5 minutes, then tap Refresh.</p>';
+      return;
+    }
+    $('#market-date').textContent = '· ' + String(market.generated || '').slice(0, 10);
+    const rows = market.categories.slice(0, 10).map((c) => {
+      const offers = (c.offers || []).map((o) => '<li>' + esc(o) + '</li>').join('');
+      return '<details class="border border-slate-200 rounded-xl">' +
+        '<summary class="p-3 flex items-center justify-between gap-3">' +
+          '<span class="font-bold">' + esc(c.label) + '</span>' +
+          '<span class="text-sm"><b>' + esc(c.no_website) + '</b> <span class="text-slate-500">no website</span></span></summary>' +
+        '<div class="px-3 pb-3 text-sm text-slate-700 space-y-1">' +
+          '<p>Mapped ' + esc(c.mapped) + ' · with phone ' + esc(c.with_phone) + ' · ' + Math.round((c.no_website_share || 0) * 100) + '% of those have no website</p>' +
+          '<p>KL ' + esc((c.kl || {}).no_website) + ' · Selangor ' + esc((c.selangor || {}).no_website) + ' · ' + esc(c.flow) + '</p>' +
+          '<p class="font-semibold mt-2">What to sell</p><ul class="list-disc pl-5">' + offers + '</ul></div></details>';
+    }).join('');
+    const changes = (market.changes || []).length ? '<p class="text-xs text-slate-500">Changes: ' + esc(market.changes.slice(0, 4).join('; ')) + '</p>' : '';
+    body.innerHTML = (market.summary ? '<div class="note">' + esc(market.summary) + '</div>' : '') + changes + rows +
+      '<p class="text-xs text-slate-500">OpenStreetMap only lists businesses volunteers have mapped, so real numbers are higher. Compare categories with each other and confirm with owners.</p>';
+  }
+
+  function renderAll() { renderKpis(); renderClients(); renderProspects(); renderMarket(); }
+
+  /* ================================================================== *
+   * AI Smart Text Paste (Gemini, runs in the browser with your own key)
+   * ================================================================== */
+  function geminiError(status, data) {
+    const msg = (data && data.error && data.error.message) || '';
+    if (status === 400 && /api key/i.test(msg)) return 'Gemini says the API key is not valid. Paste it again in Connection and keys.';
+    if (status === 403) return 'Gemini refused the key (403). Check that it is enabled for the Gemini API.';
+    if (status === 429) return 'Gemini free limit reached for now. Wait a minute and try again.';
+    if (status === 404) return 'That Gemini model is not available for your key.';
+    return 'Gemini error ' + status + (msg ? ': ' + msg.slice(0, 160) : '');
+  }
+
+  async function geminiExtract(text) {
+    if (!cfg.gemini) throw new Error('Add your Gemini API key in "Connection and keys" first.');
+    const prompt =
+      'You extract business details from messy text copied from Google Maps or a Facebook page of a small business in Malaysia.\n' +
+      'Return JSON only with exactly these keys: business_name, owner_name, whatsapp, location, category, tagline, services.\n' +
+      'Rules:\n' +
+      '- Use only what the text says. Never invent facts, names, numbers or prices.\n' +
+      '- business_name: the name of the business.\n' +
+      '- owner_name: only if a person is clearly named as owner / boss / pemilik / contact person, otherwise "".\n' +
+      '- whatsapp: the best mobile or WhatsApp number as digits only in Malaysian format starting with 601 (convert 012-345 6789 to 60123456789). If the text only has a landline, use "".\n' +
+      '- location: short area and city/state taken from the address, e.g. "Cheras, Kuala Lumpur".\n' +
+      '- tagline: the business\'s own slogan if present. Otherwise write a short neutral Bahasa Melayu tagline (max 70 characters) based only on its services, with no claims like "terbaik".\n' +
+      '- services: array of up to 8 services or products, in Bahasa Melayu or as written. Write "Name - RM<price>" ONLY when a price for it appears in the text, otherwise just "Name".\n' +
+      '- category: exactly one of restaurant (food, cafe, warung, bakery), workshop (car/motorcycle repair, tyres, aircond, tools), salon_clinic (salon, barber, spa, beauty, clinic, dental), property_homestay (homestay, rooms, apartments, villas). Use "" if unclear.\n' +
+      '- Use "" or [] when something is unknown.\n\nTEXT:\n' + text.slice(0, 12000);
+    return geminiJson(prompt, { temperature: 0.1, maxTokens: 4096 });
+  }
+
+  /* Calls Gemini and returns parsed JSON. Tries the newest Flash model first and falls back automatically. */
+  async function geminiJson(prompt, opts) {
+    opts = opts || {};
+    if (!cfg.gemini) throw new Error('Add your Gemini API key in "Connection and keys" first.');
+    const queue = [];
+    try { const saved = localStorage.getItem(LS_GMODEL); if (saved) queue.push(saved); } catch (e) { /* ignore */ }
+    GEMINI_FALLBACKS.forEach((m) => { if (!queue.includes(m)) queue.push(m); });
+    const tried = new Set();
+    let last = '';
+    for (let qi = 0; qi < queue.length && tried.size < 8; qi++) {
+      const model = queue[qi];
+      if (tried.has(model)) continue;
+      tried.add(model);
+      const genCfg = { temperature: opts.temperature == null ? 0.1 : opts.temperature, maxOutputTokens: opts.maxTokens || 4096, responseMimeType: 'application/json' };
+      if (/^gemini-2\./.test(model)) genCfg.thinkingConfig = { thinkingBudget: 0 };
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent?key=' + encodeURIComponent(cfg.gemini);
+      const body = JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: genCfg });
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+        let data = null;
+        try { data = await res.json(); } catch (e) { /* ignore */ }
+        const msg = (data && data.error && data.error.message) || '';
+        if ((res.status === 429 || res.status === 503) && attempt === 0) { await sleep(2500); continue; }
+        if (res.ok) {
+          const parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+          const txt = parts.filter((p) => !p.thought).map((p) => p.text || '').join('').trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+          let parsed;
+          try { parsed = JSON.parse(txt); }
+          catch (e) { throw new Error('Gemini did not return usable data. Try again, or paste a bit more text.'); }
+          try { localStorage.setItem(LS_GMODEL, model); } catch (e) { /* ignore */ }
+          return parsed;
+        }
+        if (res.status === 404 || res.status === 429 || (res.status === 400 && /thinking|not supported|not found|no longer/i.test(msg))) {
+          last = msg;
+          (msg.match(/models\/(gemini-[A-Za-z0-9.\-]+)/g) || []).forEach((m) => {     // Google names a replacement model
+            const name = m.replace('models/', '');
+            if (!tried.has(name) && !queue.includes(name)) queue.splice(qi + 1, 0, name);
+          });
+          break;
+        }
+        throw new Error(geminiError(res.status, data));
+      }
+    }
+    try { localStorage.removeItem(LS_GMODEL); } catch (e) { /* ignore */ }
+    throw new Error('No Gemini model answered for your key (tried ' + Array.from(tried).join(', ') + '). ' + (last ? last.slice(0, 160) : 'Check the key at aistudio.google.com/app/apikey.'));
+  }
+
+  function setVal(sel, val) { if (val != null && String(val).trim() !== '') $(sel).value = String(val).trim(); }
+
+  async function onSmartPaste() {
+    const text = $('#smart-text').value.trim();
+    const status = $('#smart-status');
+    if (text.length < 10) { toast('Paste some text from Google Maps or Facebook first.', 'err'); return; }
+    const btn = $('#smart-go');
+    btn.disabled = true; btn.textContent = 'Reading…'; status.textContent = 'Asking Gemini…';
+    try {
+      const d = await geminiExtract(text);
+      const filled = [];
+      if (d.business_name) { setVal('#f-name', d.business_name); filled.push('name'); if (!slugTouched && !editingSlug) $('#f-slug').value = slugify($('#f-name').value); }
+      if (d.owner_name) { setVal('#f-owner', d.owner_name); filled.push('owner'); }
+      const wa = normalizeWa(d.whatsapp);
+      if (wa) { $('#f-wa').value = wa; filled.push('WhatsApp'); }
+      if (d.location) { setVal('#f-loc', d.location); filled.push('location'); }
+      if (d.tagline) { setVal('#f-tagline', d.tagline); filled.push('tagline'); }
+      if (CATS[d.category]) { $('#f-category').value = d.category; syncCategory(); filled.push('category: ' + CATS[d.category]); }
+      const svc = Array.isArray(d.services) ? d.services.map((s) => String(s).trim()).filter(Boolean).slice(0, 500) : [];
+      if (svc.length) { $('#f-services').value = svc.join('\n'); filled.push(svc.length + ' services'); }
+      status.textContent = filled.length
+        ? 'Filled: ' + filled.join(', ') + '.' + (wa ? '' : ' No valid mobile number found, so add the WhatsApp number yourself.') + ' Check everything before saving.'
+        : 'Nothing usable found in that text.';
+      toast(filled.length ? 'Form filled. Please check it.' : 'Nothing usable found.', filled.length ? 'ok' : 'err');
+    } catch (e) {
+      status.textContent = e.message;
+      toast(e.message, 'err');
+    } finally {
+      btn.disabled = false; btn.textContent = 'Fill the form with AI';
+    }
+  }
+
+  /* ================================================================== *
+   * Client builder form
+   * ================================================================== */
+  function setFormBusy(on, text) {
+    busy = on;
+    $('#f-save').disabled = on;
+    $('#f-save').textContent = on ? 'Working…' : (editingSlug ? 'Save changes and rebuild' : 'Save and build site');
+    $('#f-status-line').textContent = text || '';
+  }
+
+  let lastAutoPrice = null;
+  function syncTier() {
+    const tier = $('#f-tier').value, p = TIERS[tier].price, cur = $('#f-price').value.trim();
+    if (!cur || (lastAutoPrice != null && Number(cur) === lastAutoPrice)) { $('#f-price').value = p; lastAutoPrice = p; }
+    $('#f-tier-note').textContent = tier === 'Mega Menu'
+      ? 'The photo menu itself is built from the Mega Menu tab (Google Drive photos). Saving here keeps the client record and pricing.'
+      : tier === 'Package B' ? 'Includes the dual-PIN live board (board-slug.html). Without a Google Apps Script URL it runs in Demo Mode.' : '';
+  }
+  function syncCategory() {
+    const food = $('#f-category').value === 'restaurant';
+    $('#f-services-lbl').textContent = food ? 'Menu items and prices (one per line)' : 'Services and prices (one per line)';
+    $('#f-services').placeholder = food ? '# Nasi\nNasi Lemak Ayam - RM12\n# Minuman\nTeh Tarik - RM3.50' : 'Servis berkala - RM150\nTukar bateri - RM220\nAlignment';
+    $('#f-services-hint').textContent = food
+      ? 'Start a line with # to make a menu heading. Add the price after a dash. Up to 500 items; for 100+ photos use the Mega Menu tab.'
+      : 'Add the price after a dash if the owner gave one. The whole line appears as the service name on the website.';
+  }
+
+  function resetForm() {
+    editingSlug = null; slugTouched = false; fromProspect = null; lastAutoPrice = null;
+    $('#lead-form').reset();
+    $('#smart-text').value = '';
+    $('#smart-status').textContent = 'Uses your Gemini key (gemini-3.8-flash, with automatic fallback). Fills name, owner, WhatsApp, location, category, tagline and services. Check the result before saving.';
+    $('#f-slug').readOnly = false;
+    $('#f-slug-hint').textContent = '';
+    $('#form-title').textContent = 'Add a client';
+    $('#form-cancel').classList.add('hidden');
+    $('#prospect-note').classList.add('hidden');
+    $('#f-save').textContent = 'Save and build site';
+    $('#f-redesign-wrap').classList.add('hidden');
+    $('#f-file-hint').innerHTML = 'Logo or Facebook/Google cover photo. Resized and saved as <span class="code">brand_refs/slug.jpg</span> so the AI matches the brand colours.';
+    clearThumb();
+    syncTier(); syncCategory();
+    $('#f-status-line').textContent = '';
+  }
+
+  function clearThumb() {
+    if (thumbUrl) URL.revokeObjectURL(thumbUrl);
+    thumbUrl = null; pickedFile = null;
+    $('#f-file').value = '';
+    $('#f-thumb').classList.add('hidden');
+    $('#f-unpick').classList.add('hidden');
+    $('#f-pick').textContent = 'Choose screenshot';
+  }
+
+  function openBuilder() {
+    $('#builder').open = true;
+    $('#builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function startEdit(slug) {
+    const l = leads.find((x) => x.slug === slug);
+    if (!l) return;
+    resetForm();
+    editingSlug = slug;
+    $('#f-name').value = l.business_name || '';
+    $('#f-slug').value = l.slug;
+    $('#f-slug').readOnly = true;
+    $('#f-slug-hint').textContent = 'The address cannot change while editing. Delete and re-add the client to use a new one.';
+    $('#f-owner').value = l.owner_name || '';
+    $('#f-wa').value = l.whatsapp || '';
+    $('#f-loc').value = l.location || '';
+    $('#f-tagline').value = l.tagline || '';
+    $('#f-category').value = l.category;
+    $('#f-tier').value = l.package_tier;
+    $('#f-services').value = Array.isArray(l.services) ? l.services.join('\n') : '';
+    $('#f-status').value = l.status;
+    $('#f-pay').value = payOf(l);
+    $('#f-price').value = l.price_rm != null ? l.price_rm : '';
+    $('#f-script').value = l.google_script_url || '';
+    $('#f-opin').value = l.owner_pin;
+    $('#f-spin').value = l.staff_pin;
+    $('#f-kpin').value = l.kitchen_pin || '2222';
+    $('#f-lang').value = l.default_lang || 'ms';
+    $('#f-due').value = l.next_maintenance_due || '';
+    $('#f-notes').value = l.notes || '';
+    $('#f-redesign').checked = false;
+    $('#f-redesign-wrap').classList.remove('hidden');
+    syncTier(); syncCategory();
+    $('#form-title').textContent = 'Edit ' + (l.business_name || slug);
+    $('#form-cancel').classList.remove('hidden');
+    $('#f-save').textContent = 'Save changes and rebuild';
+    if (l.brand_screenshot) $('#f-file-hint').textContent = 'A brand screenshot is already saved. Choose a new one only to replace it.';
+    openBuilder();
+  }
+
+  function parseServices(raw) {
+    let lines = String(raw || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+    if (lines.length === 1 && lines[0].includes(',') && !/\d/.test(lines[0])) {       // old style "a, b, c"
+      lines = lines[0].split(',').map((s) => s.trim()).filter(Boolean);
+    }
+    return Array.from(new Set(lines)).slice(0, 500);
+  }
+
+  function fileToJpegB64(file, maxDim, quality) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        let w = img.naturalWidth, h = img.naturalHeight;
+        const s = Math.min(1, maxDim / Math.max(w, h));
+        w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/jpeg', quality).split(',')[1]);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That image could not be read. Try a JPG or PNG.')); };
+      img.src = url;
+    });
+  }
+
+  async function onSave(e) {
+    e.preventDefault();
+    if (busy) return;
+    if (!cfgReady()) { $('#conn').open = true; toast('Add your GitHub details first.', 'err'); return; }
+
+    const name = $('#f-name').value.trim();
+    const slug = editingSlug || slugify($('#f-slug').value || name);
+    const wa = normalizeWa($('#f-wa').value);
+    const services = parseServices($('#f-services').value);
+    const priceRaw = $('#f-price').value.trim();
+    const price = parsePrice(priceRaw);
+    const script = $('#f-script').value.trim();
+    const opin = $('#f-opin').value.trim(), spin = $('#f-spin').value.trim(), kpin = $('#f-kpin').value.trim();
+    const dlang = $('#f-lang').value || 'ms';
+    const due = $('#f-due').value.trim();
+    const category = $('#f-category').value, tier = $('#f-tier').value;
+
+    if (!name) return toast('Enter the business name.', 'err');
+    if (!slug) return toast('The slug is empty. Use letters and numbers.', 'err');
+    if (RESERVED.includes(slug) || slug.startsWith('board-')) return toast('"' + slug + '" is reserved. Pick another slug.', 'err');
+    if (!wa) return toast('WhatsApp must look like 601xxxxxxxx. For a landline-only lead, ask the owner for their WhatsApp first.', 'err');
+    if (!services.length) return toast('Add at least one service or menu item.', 'err');
+    if (priceRaw && price === null) return toast('Price must be a number, for example 200.', 'err');
+    if (!/^\d{4}$/.test(opin) || !/^\d{4}$/.test(kpin) || !/^\d{4}$/.test(spin)) return toast('Owner, Kitchen and Staff PIN must each be 4 digits.', 'err');
+    if (opin === spin || opin === kpin || kpin === spin) return toast('Owner, Kitchen and Staff PIN must all be different.', 'err');
+    if (script && !/^https:\/\/script\.google(usercontent)?\.com\//.test(script)) return toast('The Apps Script URL must start with https://script.google.com/', 'err');
+    if (tier === 'Mega Menu' && category !== 'restaurant') return toast('Mega Menu is only for restaurants.', 'err');
+    if (!editingSlug && leads.some((l) => l.slug === slug)) return toast('That slug already exists. Edit the existing client instead.', 'err');
+
+    const existing = leads.find((l) => l.slug === slug);
+    let hasBrand = !!(existing && existing.brand_screenshot);
+    const nowIso = new Date().toISOString();
+    const redesign = !!$('#f-redesign').checked;
+    setFormBusy(true, '');
+    try {
+      if (pickedFile) {
+        setFormBusy(true, 'Uploading screenshot…');
+        const b64 = await fileToJpegB64(pickedFile, 1280, 0.82);
+        await putFile('brand_refs/' + slug + '.jpg', b64, 'admin: brand reference for ' + slug);
+        hasBrand = true;
+      }
+      setFormBusy(true, 'Saving to leads.json…');
+      const pay = $('#f-pay').value;
+      const status = $('#f-status').value === 'active' ? 'active' : 'demo';
+      const entry = {
+        business_name: name, slug, owner_name: $('#f-owner').value.trim(), whatsapp: wa, location: $('#f-loc').value.trim(),
+        tagline: $('#f-tagline').value.trim(), category, package_tier: tier, services,
+        google_script_url: script, owner_pin: opin, kitchen_pin: kpin, staff_pin: spin, default_lang: dlang, status, payment_status: pay, price_rm: price,
+        notes: $('#f-notes').value.trim(), brand_screenshot: hasBrand, updated: nowIso,
+      };
+      await mutateLeads((arr) => {
+        const i = arr.findIndex((x) => x && x.slug === slug);
+        const prev = i >= 0 ? arr[i] : { created_date: myt().date };
+        const merged = Object.assign({}, prev, entry);
+        merged.next_maintenance_due = due || prev.next_maintenance_due || addDays(merged.created_date, RENEW_DAYS);
+        if (redesign) merged.redesign = nowIso;
+        if (pay !== PAY.unpaid && !merged.paid_at) merged.paid_at = myt().date;
+        if (pay === PAY.unpaid) delete merged.paid_at;
+        if (status === 'active') delete merged.expired_at;
+        if (i >= 0) arr[i] = merged; else arr.push(merged);
+        return arr;
+      }, 'admin: ' + (editingSlug ? 'update ' : 'add ') + slug);
+
+      if (fromProspect) {                                  // lead is now a client: take it off the queue
+        const pid = fromProspect.id;
+        try { await mutateProspects((arr) => arr.filter((p) => p && p.id !== pid), 'admin: move lead to builder ' + slug); }
+        catch (err) { toast('Client saved, but the lead could not be removed from the queue.', 'err'); }
+      }
+      toast(tier === 'Mega Menu' ? 'Saved. Now open the Mega Menu tab to build the photo menu.' : 'Saved. Bot 2 is building. Check Discord in about 60 seconds.', 'ok');
+      resetForm();
+      $('#builder').open = false;
+      renderAll();
+    } catch (err) {
+      toast(friendly(err), 'err');
+    } finally {
+      setFormBusy(false, '');
+    }
+  }
+
+  /* ================================================================== *
+   * Client CRM + live link manager
+   * ================================================================== */
+  const boardUrl = (slug) => siteBase() + 'board-' + encodeURIComponent(slug) + '.html';
+  const hasBoard = (l) => l.package_tier === 'Package B' || l.package_tier === 'Mega Menu';
+  const isExpired = (l) => !!l.expired_at && l.status === 'demo';
+  function isDue(l) {
+    if (l.status !== 'active' || !isPaid(l)) return false;
+    return (l.next_maintenance_due || '9999-12-31') <= addDays(myt().date, 7);
+  }
+  const prettyDate = (d) => { const p = String(d || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : (d || '-'); };
+
+  function filteredLeads() {
+    const q = $('#crm-q').value.trim().toLowerCase();
+    return leads.filter((l) => {
+      if (crmFilter === 'demo' && l.status === 'active') return false;
+      if (crmFilter === 'active' && l.status !== 'active') return false;
+      if (crmFilter === 'unpaid' && isPaid(l)) return false;
+      if (crmFilter === 'paid' && !isPaid(l)) return false;
+      if (crmFilter === 'due' && !isDue(l)) return false;
+      if (crmFilter === 'expired' && !isExpired(l)) return false;
+      if (!q) return true;
+      const hay = [l.business_name, l.owner_name, l.location, l.whatsapp, l.slug, l.notes, l.category, l.package_tier, payOf(l), (l.services || []).join(' ')].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  /* ---- the 1-tap WhatsApp pitch, Bahasa Melayu or English, tailored to the category ---- */
+  const FEATURES = {
+    restaurant: {
+      bm: ['📱 Menu digital: pelanggan tekan + / - dan jumlah RM terus dikira', '🛒 Pilih Makan sini (QR meja) / Ambil sendiri, nota khas setiap item', '💬 Pesanan lengkap dengan nombor #ORD masuk terus ke WhatsApp anda'],
+      en: ['📱 Digital menu: customers tap + / - and the RM total updates live', '🛒 Dine-in (QR table) / Takeaway, with per-item kitchen notes', '💬 The full order with a unique #ORD number lands straight in your WhatsApp'],
+    },
+    workshop: {
+      bm: ['🗓️ Kalendar slot servis: pilih servis, tarikh & masa', '🚗 Pelanggan isi no. plat / kenderaan', '💬 Tempahan dengan nombor #BKG masuk terus ke WhatsApp anda'],
+      en: ['🗓️ Service slot calendar: pick service, date and time', '🚗 Customers enter their plate number / vehicle', '💬 The booking with a unique #BKG number lands straight in your WhatsApp'],
+    },
+    salon_clinic: {
+      bm: ['🗓️ Kalendar janji temu: pilih servis/rawatan, tarikh & masa', '💬 Tempahan dengan nombor #BKG masuk terus ke WhatsApp anda', '📍 Lokasi Google Maps'],
+      en: ['🗓️ Appointment calendar: pick the service/treatment, date and time', '💬 The booking with a unique #BKG number lands straight in your WhatsApp', '📍 Google Maps location'],
+    },
+    property_homestay: {
+      bm: ['🏡 Pilih unit / bilik, tarikh & masa daftar masuk', '👥 Pelanggan nyatakan bilangan tetamu (pax)', '💬 Tempahan dengan nombor #BKG masuk terus ke WhatsApp anda'],
+      en: ['🏡 Pick the unit / room, check-in date and time', '👥 Guests state the number of people (pax)', '💬 The booking with a unique #BKG number lands straight in your WhatsApp'],
+    },
+  };
+
+  function pitchText(l, lang) {
+    const bm = lang === 'bm';
+    const food = l.category === 'restaurant';
+    const site = liveUrl(l.slug);
+    const price = 'RM' + (Number(l.price_rm) > 0 ? Number(l.price_rm) : TIERS[l.package_tier].price);
+    const who = l.owner_name ? ' ' + l.owner_name : '';
+    const feats = (FEATURES[l.category] || FEATURES.workshop)[bm ? 'bm' : 'en'];
+    const out = [];
+    if (bm) {
+      out.push('Salam' + who + ', saya ada siapkan *contoh laman web* untuk ' + l.business_name + ' 👋', '🎥 Cuba sendiri: ' + site, '');
+      out.push('*Apa pelanggan anda boleh buat:*', ...feats);
+      if (hasBoard(l)) {
+        out.push(food
+          ? '📊 *Live Kitchen Board* (papan dapur): pesanan masuk terus, tukar status Menunggu → Dimasak → Sedia → Selesai, ada bunyi loceng. PIN berasingan: Pemilik (nampak jualan RM), Dapur (papan sahaja) & Staf (ambil order + tekan Selesai, tak nampak RM).'
+          : '📊 *Live Board* tempahan: tempahan masuk terus, tukar status Menunggu → Dalam proses → Sedia → Selesai. PIN berasingan: Pemilik (nampak RM) & Staf (tak nampak RM).');
+        out.push('🔗 Papan (demo): ' + boardUrl(l.slug), '🔐 PIN demo: Pemilik ' + l.owner_pin + ' · Dapur ' + (l.kitchen_pin || '2222') + ' · Staf ' + l.staff_pin);
+      }
+      out.push('', '💡 *Harga pasaran:* laman web perniagaan di Malaysia biasanya ' + MARKET_RANGE + '.', '🎉 *Promosi pelancaran (bayar sekali):*',
+        '• *Package A Basic: RM200* - laman web + ' + (food ? 'menu & troli' : 'kalendar tempahan') + ' + alamat web percuma',
+        '• *Package B Pro + Live Board: RM390* - semua Package A + papan operasi langsung (PIN Pemilik & Staf)');
+      if (food) out.push('• *Mega Menu 100+ foto: RM490* - menu bergambar boleh dicari + Live Kitchen Board');
+      out.push('👉 Cadangan untuk ' + l.business_name + ': *' + TIERS[l.package_tier].label.replace(/ RM\d+$/, '') + '* (' + price + ')', '',
+        '🛠️ *Penyelenggaraan (pilihan):* ' + RENEW_FEE + ' setiap 3 bulan - kami semak laman web anda sentiasa online dan bantu masalah teknikal asas.',
+        '🌐 Alamat web percuma: ' + site.replace(/^https?:\/\//, '') + '. Domain sendiri (cth .com / .com.my) boleh ditambah, kos domain berasingan.', '',
+        '📌 *Penting:* ini pakej *standard*. Perubahan selepas siap (teks, gambar, susun atur, menu/servis baharu) dikenakan *caj tambahan* - kami beri sebut harga dahulu. *Warna jenama atau warna pilihan anda: tiada caj.*', '',
+        'Boleh saya aktifkan untuk ' + l.business_name + '? 🙏');
+    } else {
+      out.push('Hi' + who + ', I built a *sample website* for ' + l.business_name + ' 👋', '🎥 Try it yourself: ' + site, '');
+      out.push('*What your customers can do:*', ...feats);
+      if (hasBoard(l)) {
+        out.push(food
+          ? '📊 *Live Kitchen Board*: orders arrive instantly, move them Pending → Cooking → Ready → Completed, with a bell sound. Separate PINs: Owner (sees RM sales), Kitchen (board only) and Staff (order entry + Completed, no RM).'
+          : '📊 *Live Board* for bookings: bookings arrive instantly, move them Pending → In progress → Ready → Completed. Separate PINs: Owner (sees RM) and Staff (no RM).');
+        out.push('🔗 Board (demo): ' + boardUrl(l.slug), '🔐 Demo PINs: Owner ' + l.owner_pin + ' · Kitchen ' + (l.kitchen_pin || '2222') + ' · Staff ' + l.staff_pin);
+      }
+      out.push('', '💡 *Market rate:* a business website in Malaysia typically costs ' + MARKET_RANGE + '.', '🎉 *Launch promo (one-time payment):*',
+        '• *Package A Basic: RM200* - website + ' + (food ? 'menu & cart' : 'booking calendar') + ' + free web address',
+        '• *Package B Pro + Live Board: RM390* - everything in Package A + the live operations board (Owner & Staff PINs)');
+      if (food) out.push('• *Mega Menu 100+ photos: RM490* - searchable photo menu + Live Kitchen Board');
+      out.push('👉 Recommended for ' + l.business_name + ': *' + TIERS[l.package_tier].label.replace(/ RM\d+$/, '') + '* (' + price + ')', '',
+        '🛠️ *Maintenance (optional):* ' + RENEW_FEE + ' every 3 months - we check that your website stays online and help with basic technical problems.',
+        '🌐 Free web address: ' + site.replace(/^https?:\/\//, '') + '. Your own domain (e.g. .com / .com.my) can be added; the domain fee is separate.', '',
+        '📌 *Please note:* this is a *standard* package. Changes after delivery (text, photos, layout, new menu items/services) are charged *separately* - we quote first. *Your brand colours or preferred colours: no charge.*', '',
+        'Shall I activate it for ' + l.business_name + '? 🙏');
+    }
+    return out.join('\n');
+  }
+  const waLink = (l, text) => 'https://wa.me/' + l.whatsapp + '?text=' + encodeURIComponent(text);
+
+  function renderClients() {
+    const box = $('#crm-list');
+    $('#crm-count').textContent = leads.length ? '(' + leads.length + ')' : '';
+    if (!cfgReady()) {
+      box.innerHTML = '<div class="panel p-5 text-sm text-slate-600">Add your GitHub details in <b>Connection and keys</b> above to load your clients.</div>';
+      return;
+    }
+    if (!leads.length) {
+      box.innerHTML = '<div class="panel p-5 text-sm text-slate-600">No clients yet. Open <b>Add a client</b> above, or move one over from the <b>Leads</b> tab.</div>';
+      return;
+    }
+    const list = filteredLeads();
+    if (!list.length) {
+      box.innerHTML = '<div class="panel p-5 text-sm text-slate-600">No clients match that search or filter.</div>';
+      return;
+    }
+    box.innerHTML = list.map((l) => {
+      const active = l.status === 'active';
+      const pay = payOf(l);
+      const payCls = pay === PAY.full ? 'chip-paid' : pay === PAY.monthly ? 'chip-monthly' : 'chip-unpaid';
+      const url = liveUrl(l.slug);
+      const svc = Array.isArray(l.services) ? l.services : [];
+      const shown = svc.slice(0, 3).map((s) => '<li class="break-words">' + esc(s) + '</li>').join('');
+      const more = svc.length > 3 ? '<li class="text-slate-500">+' + (svc.length - 3) + ' more</li>' : '';
+      const done = active && isPaid(l);
+      const due = isDue(l), expired = isExpired(l);
+      const revenue = (Number(l.price_rm) || 0);
+      return '<article class="panel p-4" data-slug="' + esc(l.slug) + '">' +
+        '<div class="flex items-start justify-between gap-3">' +
+          '<div class="min-w-0"><h3 class="font-extrabold text-base leading-snug break-words">' + esc(l.business_name) + '</h3>' +
+          '<p class="text-sm text-slate-500 break-words">' + esc(l.location || '') + '</p></div>' +
+          '<div class="flex flex-col items-end gap-1"><span class="chip ' + (expired ? 'chip-unpaid' : active ? 'chip-active' : 'chip-demo') + '">' + (expired ? 'Expired demo' : active ? 'Active' : 'Demo') + '</span>' +
+          '<span class="chip ' + payCls + '">' + esc(pay) + '</span></div>' +
+        '</div>' +
+        '<div class="flex flex-wrap gap-1.5 mt-2"><span class="chip chip-src">' + esc(CATS[l.category]) + '</span><span class="chip chip-src">' + esc(l.package_tier) + '</span>' +
+          (due ? '<span class="chip chip-demo">Renewal due</span>' : '') + '</div>' +
+        '<div class="text-sm text-slate-700 mt-3 space-y-1">' +
+          (l.owner_name ? '<p>👤 ' + esc(l.owner_name) + '</p>' : '') +
+          '<p>📱 ' + esc(fmtPhone(l.whatsapp)) + (revenue > 0 ? ' · <b>' + esc(money(revenue)) + '</b>' : '') + (l.paid_at ? ' · paid ' + esc(prettyDate(l.paid_at)) : '') + '</p>' +
+          '<p>🔐 Owner PIN <b>' + esc(l.owner_pin) + '</b> · Kitchen PIN <b>' + esc(l.kitchen_pin || '2222') + '</b> · Staff PIN <b>' + esc(l.staff_pin) + '</b>' + (l.google_script_url ? ' · 📄 Sheet linked' : (hasBoard(l) ? ' · board in Demo Mode' : '')) + '</p>' +
+          '<p>🛠️ Maintenance due <b>' + esc(prettyDate(l.next_maintenance_due)) + '</b>' + (l.renewal_count ? ' · renewed ×' + esc(l.renewal_count) : '') + '</p>' +
+          (l.tagline ? '<p class="text-slate-500 italic break-words">' + esc(l.tagline) + '</p>' : '') +
+          (svc.length ? '<ul class="list-disc pl-5 text-slate-600">' + shown + more + '</ul>' : '') +
+        '</div>' +
+        (l.notes ? '<p class="note mt-2">📝 ' + esc(l.notes) + '</p>' : '') +
+        '<p class="text-xs mt-3 break-all"><span class="text-slate-500">Live link:</span> <a class="font-semibold underline" style="color:var(--signal)" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a></p>' +
+        '<div class="grid grid-cols-2 gap-2 mt-3">' +
+          '<a class="btn btn-pri btn-sm" href="' + esc(url) + '" target="_blank" rel="noopener">🔗 Open Site</a>' +
+          (hasBoard(l) ? '<a class="btn btn-pri btn-sm" href="' + esc(boardUrl(l.slug)) + '" target="_blank" rel="noopener">📊 Open Live Board</a>' : '<button type="button" class="btn btn-ghost btn-sm" disabled>📊 No live board</button>') +
+          '<a class="btn btn-wa btn-sm" href="' + esc(waLink(l, pitchText(l, 'bm'))) + '" target="_blank" rel="noopener">💬 Pitch WhatsApp (BM)</a>' +
+          '<a class="btn btn-wa btn-sm" href="' + esc(waLink(l, pitchText(l, 'en'))) + '" target="_blank" rel="noopener">💬 Pitch WhatsApp (EN)</a>' +
+          (done
+            ? '<button type="button" class="btn btn-ghost btn-sm" disabled>✅ Paid and active</button>'
+            : '<button type="button" data-act="paid" class="btn btn-ok btn-sm">✅ Mark Paid &amp; Activate</button>') +
+          (expired
+            ? '<button type="button" data-act="revive" class="btn btn-ghost btn-sm">♻️ Revive demo (+30 days)</button>'
+            : '<button type="button" data-act="renew" class="btn ' + (due ? 'btn-pri' : 'btn-ghost') + ' btn-sm">🔄 Renew ' + RENEW_FEE + ' (+90 Days)</button>') +
+          '<button type="button" data-act="edit" class="btn btn-ghost btn-sm">✏️ Edit</button>' +
+          '<button type="button" data-act="delete" class="btn btn-danger btn-sm">Delete</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  async function onMarkPaid(slug, btn) {
+    const cur = leads.find((l) => l.slug === slug);
+    if (!cur) return;
+    let price = parsePrice(cur.price_rm);
+    if (price === null) {
+      const ans = window.prompt('Amount collected from ' + cur.business_name + ' (RM)?', String(TIERS[cur.package_tier].price));
+      if (ans === null) return;
+      price = parsePrice(ans);
+      if (ans.trim() && price === null) { toast('Enter the amount as a number, for example 200.', 'err'); return; }
+    }
+    if (!window.confirm('Mark "' + cur.business_name + '" as paid and activate it?\nThe demo banner will be removed in about a minute and maintenance starts for 90 days.')) return;
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      const today = myt().date;
+      await mutateLeads((arr) => {
+        const i = arr.findIndex((x) => x && x.slug === slug);
+        if (i < 0) throw new Error('That client no longer exists. Refresh the list.');
+        const prev = arr[i];
+        const next = Object.assign({}, prev, {
+          status: 'active',
+          payment_status: prev.payment_status === PAY.monthly ? PAY.monthly : PAY.full,
+          price_rm: price !== null ? price : prev.price_rm,
+          paid_at: prev.paid_at || today,
+          next_maintenance_due: addDays(today, RENEW_DAYS),
+          updated: new Date().toISOString(),
+        });
+        delete next.expired_at;
+        arr[i] = next;
+        return arr;
+      }, 'admin: mark paid and activate ' + slug);
+      toast('Activated. The demo banner goes in about a minute. Next maintenance in 90 days.', 'ok');
+    } catch (e) {
+      toast(friendly(e), 'err');
+    }
+    renderAll();
+  }
+
+  async function onRenew(slug, btn) {
+    const cur = leads.find((l) => l.slug === slug);
+    if (!cur) return;
+    const today = myt().date;
+    const base = (cur.next_maintenance_due || today) > today ? cur.next_maintenance_due : today;
+    const newDue = addDays(base, RENEW_DAYS);
+    if (!window.confirm('Confirm ' + RENEW_FEE + ' received from ' + cur.business_name + '?\nMaintenance will run until ' + prettyDate(newDue) + '.')) return;
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      await mutateLeads((arr) => {
+        const i = arr.findIndex((x) => x && x.slug === slug);
+        if (i < 0) throw new Error('That client no longer exists. Refresh the list.');
+        arr[i] = Object.assign({}, arr[i], { next_maintenance_due: newDue, renewal_count: (Number(arr[i].renewal_count) || 0) + 1, last_renewed: today, updated: new Date().toISOString() });
+        return arr;
+      }, 'admin: renew maintenance ' + slug);
+      toast('Renewed. Next due ' + prettyDate(newDue) + '.', 'ok');
+    } catch (e) {
+      toast(friendly(e), 'err');
+    }
+    renderAll();
+  }
+
+  async function onRevive(slug, btn) {
+    const cur = leads.find((l) => l.slug === slug);
+    if (!cur) return;
+    if (!window.confirm('Revive the demo for "' + cur.business_name + '" for another 30 days? Bot 2 rebuilds it.')) return;
+    btn.disabled = true; btn.textContent = 'Saving…';
+    try {
+      await mutateLeads((arr) => {
+        const i = arr.findIndex((x) => x && x.slug === slug);
+        if (i < 0) throw new Error('That client no longer exists. Refresh the list.');
+        const next = Object.assign({}, arr[i], { created_date: myt().date, redesign: new Date().toISOString(), updated: new Date().toISOString() });
+        delete next.expired_at;
+        arr[i] = next;
+        return arr;
+      }, 'admin: revive demo ' + slug);
+      toast('Demo revived. Bot 2 is rebuilding it.', 'ok');
+    } catch (e) {
+      toast(friendly(e), 'err');
+    }
+    renderAll();
+  }
+
+  async function onDelete(slug, btn) {
+    const cur = leads.find((l) => l.slug === slug);
+    if (!cur) return;
+    if (!window.confirm('Delete "' + cur.business_name + '"?\n\nThe client, its website, live board, demo video and brand screenshot will be removed.')) return;
+    btn.disabled = true; btn.textContent = 'Deleting…';
+    try {
+      await mutateLeads((arr) => arr.filter((x) => x && x.slug !== slug), 'admin: delete ' + slug);
+      try { await deleteFile('brand_refs/' + slug + '.jpg', 'admin: remove brand reference for ' + slug); } catch (e) { /* none saved */ }
+      if (editingSlug === slug) resetForm();
+      toast('Deleted. Bot 2 will remove the site shortly.', 'ok');
+    } catch (e) {
+      toast(friendly(e), 'err');
+    }
+    renderAll();
+  }
+
+  async function onCopy(slug) {
+    const url = liveUrl(slug);
+    try { await navigator.clipboard.writeText(url); toast('Link copied.', 'ok'); }
+    catch (e) { window.prompt('Copy this link:', url); }
+  }
+
+  /* ================================================================== *
+   * Discovered leads (prospects.json)
+   * ================================================================== */
+  function renderProspects() {
+    const box = $('#leads-list');
+    $('#leads-count').textContent = prospects.length ? '(' + prospects.length + ')' : '';
+    $('#leads-more').classList.add('hidden');
+    if (!cfgReady()) {
+      box.innerHTML = '<div class="panel p-5 text-sm text-slate-600">Add your GitHub details in <b>Connection and keys</b> to load discovered leads.</div>';
+      return;
+    }
+    if (!prospects.length) {
+      box.innerHTML = '<div class="panel p-5 text-sm text-slate-600">No leads in the queue. Tap <b>Pull fresh leads now</b> above.</div>';
+      return;
+    }
+    const q = $('#leads-q').value.trim().toLowerCase();
+    const all = prospects.filter((p) => !q || [p.name, p.category, p.location, p.phone, p.source].join(' ').toLowerCase().includes(q));
+    if (!all.length) { box.innerHTML = '<div class="panel p-5 text-sm text-slate-600">No leads match that search.</div>'; return; }
+    const list = all.slice(0, prospectLimit);
+    box.innerHTML = list.map((p) => {
+      const mobile = p.phone_type !== 'landline' && p.whatsapp;
+      return '<article class="panel p-4" data-id="' + esc(p.id) + '">' +
+        '<div class="flex items-start justify-between gap-3">' +
+          '<div class="min-w-0"><h3 class="font-extrabold text-base leading-snug break-words">' + esc(p.name) + '</h3>' +
+          '<p class="text-sm text-slate-500 break-words">' + esc(p.category || 'Business') + ' · ' + esc(p.location || '') + '</p></div>' +
+          '<span class="chip chip-src">' + (p.source === 'google' ? 'Google' : 'OSM') + '</span>' +
+        '</div>' +
+        '<p class="text-sm text-slate-700 mt-2">' + (mobile ? '📱 ' : '☎️ ') + esc(fmtPhone(mobile ? p.whatsapp : p.phone)) +
+          (mobile ? '' : ' <span class="text-amber-700 font-semibold">landline: ask for their WhatsApp</span>') + '</p>' +
+        '<p class="text-xs text-slate-500 mt-1">Found ' + esc(p.found || '') + '</p>' +
+        '<p class="text-sm mt-2" style="color:#243047"><b>Suggested site:</b> ' + esc(CATS[suggestFor(p).category]) + ' · ' + esc(
