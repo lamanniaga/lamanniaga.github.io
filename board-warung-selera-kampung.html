@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0f17">
 <title>Papan Operasi - Warung Selera Kampung</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#b45309;--on-accent:#ffffff;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#a55b4c;--on-accent:#ffffff;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
@@ -539,7 +539,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     if (dine) tl.appendChild(el('span', 'tbadge', '(' + t('dine') + ' ' + (o.table || '-') + ')'));
     else if (take) tl.appendChild(el('span', 'tbadge tk', '(' + t('take') + ')'));
     top.appendChild(tl);
-    top.appendChild(role !== 'kitchen' ? el('span', 'tot', money(o.total)) : el('span', 'tot mask', 'RM ••••'));
+    top.appendChild(role === 'owner' ? el('span', 'tot', money(o.total)) : el('span', 'tot mask', 'RM ••••'));
     c.appendChild(top);
     c.appendChild(el('div', 'meta', (o.customer || '-') + ' · ' + ago(o.created_at) + ' - ' + hhmm(o.created_at) + (o.staff_id ? ' · ' + o.staff_id : '')));
     c.appendChild(summaryNode(o));
@@ -584,7 +584,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     });
     pane.appendChild(cols);
     if (liveMsg) pane.appendChild(el('div', 'msg err', liveMsg));
-    if (owner) {
+    if (role !== 'kitchen') {
       var hd = document.createElement('details'); hd.className = 'col'; hd.style.marginTop = '14px'; hd.open = !collapsed.hist;
       var hs = document.createElement('summary'); hs.appendChild(el('span', '', t('hist'))); hs.appendChild(el('span', 'cnt', String(D.length))); hd.appendChild(hs);
       var wrap = el('div', 'hist'); D.slice().reverse().forEach(function (o) { wrap.appendChild(card(o, false)); });
