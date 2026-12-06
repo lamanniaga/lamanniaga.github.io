@@ -11,6 +11,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
+/* 5 Distinct F&B Templates (Fixed Structures, Customized Colors & Photos) */
+body.tpl-T1 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:860px){body.tpl-T1 .tp-menu .wrap{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}body.tpl-T1 #services .wrap{display:block}}
+body.tpl-T2{--bg:#0b0f17;--surface:#131a26;--text:#f1f5f9;--muted:#94a3b8;--border:#243044}
+body.tpl-T2 .card{background:#131a26;border-color:#243044;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+body.tpl-T2 .menu-row{border-radius:18px}
+body.tpl-T3 .menu-list{grid-template-columns:1fr;gap:8px}
+body.tpl-T3 .menu-row{flex-direction:row;align-items:center;padding:10px 12px}
+body.tpl-T3 .menu-row .pr-left{flex-direction:row;align-items:center;flex:1}
+body.tpl-T3 .menu-row .m-img{width:56px;height:56px;border-radius:10px}
+body.tpl-T3 .menu-row .pr-side{width:auto;flex-direction:row;align-items:center;gap:10px;margin-top:0}
+body.tpl-T4{--bg:#faf7f2;--surface:#f2ece1;--text:#292524;--muted:#78716c;--border:#e7e0d2}
+body.tpl-T4 h1,body.tpl-T4 h2,body.tpl-T4 h3{font-family:'Playfair Display',Georgia,serif}
+body.tpl-T4 .menu-row{border-radius:24px;border-width:1.5px}
+body.tpl-T5{--bg:#0f172a;--surface:#1e293b;--text:#f8fafc;--muted:#cbd5e1;--border:#334155}
+body.tpl-T5 .menu-sec{background:var(--primary);color:var(--on-primary);padding:6px 12px;border-radius:10px;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+body.tpl-T5 .menu-row{border:2px solid var(--border);border-radius:16px}
 :root{--primary:#d32f2f;--secondary:#ff8f00;--accent:#388e3c;--bg:#fff8e1;--surface:#ffffff;--text:#212121;--muted:#75736a;--border:#e0dac6;--on-primary:#ffffff;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#d32f2f;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -135,11 +152,11 @@ body.tabbed section{scroll-margin-top:112px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "D'HANEE THAI KITCHEN 5", "telephone": "+60176697739", "address": "46G, Jalan KLS 2, Taman Lavender Heights, 70400 Seremban, Negeri Sembilan", "description": "Menu bergambar penuh menanti anda. Pilih hidangan kegemaran dan pesan terus melalui WhatsApp dengan mudah dan pantas."}</script>
 </head>
-<body class="vibe-friendly tabbed" data-tab="info">
+<body class="vibe-friendly tabbed tpl-T1" data-tab="info">
 <div id="demo-banner" hidden>🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk D&#x27;HANEE THAI KITCHEN 5 (belum diaktifkan)</div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="#top">D&#x27;HANEE THAI KITCHEN 5</a>
-  <div class="navr"><span id="tbl-badge" class="tbl-badge" hidden></span><select id="lang" class="lang-sel" aria-label="Language"><option value="ms">BM</option><option value="en">EN</option><option value="th">TH</option><option value="zh">ZH</option><option value="id">ID</option></select><a class="btn btn-sm" href="#order" data-go="order" data-i="nav_order">Pesan</a></div>
+  <div class="navr"><span id="tbl-badge" class="tbl-badge" hidden></span><a class="btn btn-sm btn-line" href="board-d-hanee-thai-kitchen-5.html" style="border-color:var(--border);color:var(--text);padding:7px 10px" title="Cashier / Staff Login">🔐</a><select id="lang" class="lang-sel" aria-label="Language"><option value="ms">BM</option><option value="en">EN</option><option value="th">TH</option><option value="zh">ZH</option><option value="id">ID</option></select><a class="btn btn-sm" href="#order" data-go="order" data-i="nav_order">Pesan</a></div>
 </div></header>
 <nav class="tabbar" role="tablist"><div class="wrap"><button type="button" role="tab" data-tab="info" aria-selected="true" data-i="tab_info">Info Restoran</button><button type="button" role="tab" data-tab="menu" aria-selected="false" data-i="tab_menu">Menu &amp; Order</button></div></nav>
 <main id="top">
@@ -166,8 +183,8 @@ body.tabbed section{scroll-margin-top:112px}
 
 <section id="why" class="alt about tp-info"><div class="wrap">
   <h2 class="sec-title">Mengenai D&#x27;Hanee Thai Kitchen 5</h2>
-  <p class="lead">Nikmati pelbagai hidangan masakan panas ala Thai yang sedap dan memikat selera. Kami menyediakan pelbagai pilihan menu yang lengkap untuk dinikmati bersama keluarga dan rakan-rakan.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">🍲</div><h3>Menu Bergambar Penuh</h3><p>Mudah buat pilihan dengan gambar yang jelas untuk setiap hidangan.</p></div><div class="card"><div class="ico" aria-hidden="true">📱</div><h3>Pesan Terus WhatsApp</h3><p>Pilih menu, masukkan dalam troli, dan hantar pesanan anda dengan pantas.</p></div><div class="card"><div class="ico" aria-hidden="true">🚗</div><h3>Ambil Sendiri &amp; Delivery</h3><p>Nikmati makanan panas di rumah atau ambil terus di kedai kami.</p></div></div>
+  <p class="lead">Nikmati pelbagai hidangan Thai yang memikat selera di Seremban. Dari Tomyam yang memukau hingga Nasi Goreng istimewa, semuanya disediakan segar untuk anda.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">🍲</div><h3>Menu Bergambar Penuh</h3><p>Lihat gambar sebenar setiap hidangan sebelum anda membuat pesanan untuk kepuasan anda.</p></div><div class="card"><div class="ico" aria-hidden="true">📱</div><h3>Pesan Terus WhatsApp</h3><p>Proses pesanan yang sangat mudah dan pantas terus ke aplikasi WhatsApp restoran kami.</p></div><div class="card"><div class="ico" aria-hidden="true">🚗</div><h3>Ambil Sendiri &amp; Penghantaran</h3><p>Pilih sama mahu ambil di kedai atau nikmati hidangan panas ini di rumah anda.</p></div></div>
 </div></section>
 
 <section id="order" class="alt tp-menu"><div class="wrap">
@@ -198,7 +215,7 @@ body.tabbed section{scroll-margin-top:112px}
 <section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
     <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
-    <p class="sec-sub">Jom rasa masakan Thai hari ini! Klik butang WhatsApp untuk mula memesan.</p>
+    <p class="sec-sub">Jom pesan sekarang! Makanan panas dan sedap menanti anda.</p>
   </div>
   <div>
     <p>📍 46G, Jalan KLS 2, Taman Lavender Heights, 70400 Seremban, Negeri Sembilan<br><a href="https://www.google.com/maps/search/?api=1&amp;query=D%27HANEE%20THAI%20KITCHEN%205%2046G%2C%20Jalan%20KLS%202%2C%20Taman%20Lavender%20Heights%2C%2070400%20Seremban%2C%20Negeri%20Sembilan" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>

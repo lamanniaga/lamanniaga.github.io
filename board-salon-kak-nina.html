@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
+<script src="https://jsdelivr.net"></script>
+<style>
+.modal-bg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;padding:18px}
+.qr-box{background:#fff;color:#111;border-radius:14px;padding:14px;text-align:center;margin:12px 0}
+.qr-box img{width:210px;height:210px;object-fit:contain;margin:0 auto;display:block}
+.rc-paper{background:#fff;color:#111827;border-radius:12px;padding:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.5;margin:10px 0}
+.share-row{display:flex;gap:8px;margin-top:8px}
+.share-row input{flex:1;padding:10px 12px;font-size:14px}
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0f17">
 <title>Papan Operasi - Salon Kak Nina</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#d4a373;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#918084;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
@@ -148,11 +158,50 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     <section id="pane-settings" hidden></section>
   </main>
 </div>
+<div id="pay-modal" class="modal-bg" hidden>
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 id="pm-title" style="font-size:18px">Semakan Bayaran</h2>
+      <button type="button" class="btn ghost sm" onclick="document.getElementById('pay-modal').hidden=true">✕</button>
+    </div>
+    <div id="pm-items" style="margin-top:10px;font-size:14px;color:var(--muted)"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:20px;font-weight:900">
+      <span>Jumlah Perlu Dibayar</span>
+      <span id="pm-total" style="color:var(--ready)">RM0.00</span>
+    </div>
+    <div class="qr-box">
+      <div style="font-weight:800;font-size:13px;color:#be123c;margin-bottom:6px">IMBAS DUITNOW QR UNTUK BAYAR</div>
+      <img id="pm-qr" alt="DuitNow QR Code">
+      <div style="font-size:12px;color:#4b5563;margin-top:6px">Tunjukkan skrin ini kepada pelanggan</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+      <button type="button" id="pm-cash" class="btn" style="background:#16a34a;color:#fff">💵 Cash</button>
+      <button type="button" id="pm-cashless" class="btn" style="background:#2563eb;color:#fff">📱 Cashless</button>
+    </div>
+  </div>
+</div>
 
+<div id="rc-modal" class="modal-bg" hidden>
+  <div class="modal-box">
+    <h2 style="font-size:18px">✅ Resit Pembayaran</h2>
+    <div id="rc-preview" class="rc-paper"></div>
+    <div class="share-row">
+      <input id="rc-wa-num" type="tel" inputmode="tel" placeholder="No. WhatsApp (cth: 0123456789)">
+      <button type="button" id="rc-btn-wa" class="btn sm" style="background:#15803d;color:#fff;white-space:nowrap">💬 WhatsApp PDF</button>
+    </div>
+    <div class="share-row">
+      <input id="rc-email-addr" type="email" placeholder="Emel pelanggan (cth: ali@gmail.com)">
+      <button type="button" id="rc-btn-email" class="btn sm" style="background:#1d4ed8;color:#fff;white-space:nowrap">✉️ Email PDF</button>
+    </div>
+    <button type="button" id="rc-btn-done" class="btn ghost" style="width:100%;margin-top:12px">✔ Done</button>
+  </div>
+</div>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function () {
   'use strict';
-  var CFG = {"slug": "salon-kak-nina", "name": "Salon Kak Nina", "category": "salon_clinic", "script": "", "defaultLang": "ms", "ownerHash": "51a8e4a5137cff619b38d22250f1c2e552a39aef828cc270810b977f229da231", "kitchenHash": "9921cf13c33fb08347a2e3eb8c2e57253d6f61fc295e4b9090b06605b60eb1f7", "staffHash": "696346766e1246ea83dc76782f5d5643f7973bb817a8c55fbe88cb110e5ff62c", "pinBlob": "66cf47be2df76bd141", "menu": []};
+  var CFG = {"slug": "salon-kak-nina", "name": "Salon Kak Nina", "category": "salon_clinic", "script": "", "defaultLang": "ms", "ownerHash": "51a8e4a5137cff619b38d22250f1c2e552a39aef828cc270810b977f229da231", "kitchenHash": "9921cf13c33fb08347a2e3eb8c2e57253d6f61fc295e4b9090b06605b60eb1f7", "staffHash": "696346766e1246ea83dc76782f5d5643f7973bb817a8c55fbe88cb110e5ff62c", "pinBlob": "66cf47be2df76bd141", "menu": [], "qrUrl": ""};
 
   /* ---------- SHA-256 (PIN hashes are stored, never the PINs themselves) ---------- */
   function sha256(s) {
@@ -549,6 +598,11 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       if (NEXT[o.status]) { var nb = btn('btn sm go', t(ACT[o.status]), function () { setStatus(o.id, NEXT[o.status]); }); nb.disabled = !allowed(o.status, NEXT[o.status]); row.appendChild(nb); }
       c.appendChild(row);
     }
+    if (role !== 'kitchen' && o.type === 'order') {          /* Owner + Staff: payment QR / receipt, also on completed cards */
+      var rowPay = el('div', 'acts');
+      rowPay.appendChild(btn('btn ghost sm', '💳 Bayar / QR', function () { openPaymentModal(o); }));
+      c.appendChild(rowPay);
+    }
     return c;
   }
   function kpi(label, value) { var k = el('div', 'kpi'); k.appendChild(el('small', '', label)); k.appendChild(el('b', '', String(value))); return k; }
@@ -859,6 +913,110 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     clearInterval(timer);
     timer = setInterval(function () { if (isLive()) refresh(); else render(); }, isLive() ? 8000 : 30000);   /* only the board is redrawn: forms are never wiped */
   }
+  /* ---------- payment: QR popup, receipt, PDF (jsPDF is loaded from cdnjs; without it the WhatsApp text receipt still works) ---------- */
+  var activePayOrder = null, activePayMethod = 'CASH';
+  function escH(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+  function openPaymentModal(o) {
+    activePayOrder = o;
+    $('#pm-title').textContent = 'Bayaran ' + o.id + (o.table ? ' · Meja ' + o.table : '');
+    $('#pm-items').innerHTML = (o.items || []).map(function (it) {      /* names come from customers: always escaped */
+      return '<div style="display:flex;justify-content:space-between;padding:3px 0">' +
+        '<span>' + escH(it.qty) + 'x ' + escH(it.name) + '</span>' +
+        '<span>' + escH(money((it.price || 0) * it.qty)) + '</span></div>';
+    }).join('');
+    $('#pm-total').textContent = money(o.total);
+    var qr = $('#pm-qr'), box = qr.parentNode;
+    if (CFG.qrUrl) { qr.src = CFG.qrUrl; qr.hidden = false; }
+    else { qr.removeAttribute('src'); qr.hidden = true; }              /* no QR configured: never show a fake, unpayable code */
+    var hint = box.querySelector('.qr-none');
+    if (!hint) { hint = el('div', 'qr-none'); hint.style.cssText = 'font-size:13px;color:#4b5563;padding:10px'; box.appendChild(hint); }
+    hint.textContent = CFG.qrUrl ? '' : 'DuitNow QR belum ditetapkan. Masukkan URL imej QR di admin (medan DuitNow QR Image URL).';
+    $('#pay-modal').hidden = false;
+  }
+
+  function buildReceiptPdf(o, method) {
+    var jsPDF = window.jspdf && window.jspdf.jsPDF;
+    if (!jsPDF) return null;
+    var doc = new jsPDF({ unit: 'mm', format: [80, 150] });
+    var y = 10;
+    doc.setFontSize(12); doc.text(CFG.name, 40, y, { align: 'center' }); y += 6;
+    doc.setFontSize(8); doc.text('Resit Rasmi · ' + new Date().toLocaleString('ms-MY'), 40, y, { align: 'center' }); y += 6;
+    doc.text('No. Order: ' + o.id + ' (' + method + ')', 6, y); y += 5;
+    doc.text('Pelanggan: ' + (o.customer || 'Pelanggan') + (o.table ? ' | Meja ' + o.table : ''), 6, y); y += 6;
+    doc.line(6, y, 74, y); y += 5;
+    (o.items || []).forEach(function (it) {
+      doc.text(it.qty + 'x ' + String(it.name).slice(0, 26), 6, y);
+      doc.text(money((it.price || 0) * it.qty), 74, y, { align: 'right' });
+      y += 5;
+    });
+    doc.line(6, y, 74, y); y += 6;
+    doc.setFontSize(10); doc.text('JUMLAH DIBAYAR: ' + money(o.total), 74, y, { align: 'right' }); y += 8;
+    doc.setFontSize(8); doc.text('Terima kasih kerana menjamu selera!', 40, y, { align: 'center' });
+    return doc;
+  }
+
+  function completePayment(method) {
+    if (!activePayOrder) return;
+    activePayMethod = method;
+    var o = activePayOrder;
+    $('#pay-modal').hidden = true;
+    /* paying only hands the order over when it is READY; an order still in the kitchen must stay on the board */
+    if (o.status === 'READY') setStatus(o.id, 'COMPLETED');
+
+    var lines = [
+      '<strong>' + escH(CFG.name) + '</strong>',
+      'No: ' + escH(o.id) + ' · Bayaran: <strong>' + escH(method) + '</strong>',
+      'Pelanggan: ' + escH(o.customer || 'Pelanggan') + (o.table ? ' (Meja ' + escH(o.table) + ')' : ''),
+      '--------------------------------'
+    ].concat((o.items || []).map(function (it) {
+      return escH(it.qty) + 'x ' + escH(it.name) + ' — ' + escH(money((it.price || 0) * it.qty));
+    })).concat([
+      '--------------------------------',
+      '<strong>JUMLAH: ' + escH(money(o.total)) + '</strong>'
+    ]);
+    $('#rc-preview').innerHTML = lines.join('<br>');
+    $('#rc-wa-num').value = '';
+    $('#rc-email-addr').value = '';
+    $('#rc-modal').hidden = false;
+  }
+
+  $('#pm-cash').addEventListener('click', function () { completePayment('CASH'); });
+  $('#pm-cashless').addEventListener('click', function () { completePayment('CASHLESS / QR'); });
+  $('#rc-btn-done').addEventListener('click', function () { $('#rc-modal').hidden = true; activePayOrder = null; });
+
+  function shareReceipt(o, method, title) {            /* returns true when the native share sheet took the PDF */
+    var doc = buildReceiptPdf(o, method), fname = 'Resit-' + String(o.id).replace('#', '') + '.pdf';
+    if (!doc) return Promise.resolve(false);
+    var file = new File([doc.output('blob')], fname, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      return navigator.share({ files: [file], title: fname, text: title }).then(function () { return true; }, function () { doc.save(fname); return false; });
+    }
+    doc.save(fname);
+    return Promise.resolve(false);
+  }
+  $('#rc-btn-wa').addEventListener('click', function () {
+    if (!activePayOrder) return;
+    var o = activePayOrder, m = activePayMethod, raw = $('#rc-wa-num').value.replace(/\D/g, '');
+    if (raw.indexOf('0') === 0) raw = '6' + raw;
+    if (!/^601\d{7,9}$/.test(raw)) { alert('Masukkan nombor WhatsApp yang sah (cth: 0123456789)'); return; }
+    shareReceipt(o, m, 'Resit ' + CFG.name).then(function (shared) {
+      if (shared) return;
+      var msg = 'Terima kasih dari *' + CFG.name + '*!\nResit *' + o.id + '* (' + m + ')\nJumlah: *' + money(o.total) + '*';
+      window.open('https://wa.me/' + raw + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    });
+  });
+  $('#rc-btn-email').addEventListener('click', function () {
+    if (!activePayOrder) return;
+    var o = activePayOrder, m = activePayMethod, em = $('#rc-email-addr').value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { alert('Masukkan alamat emel yang sah.'); return; }
+    shareReceipt(o, m, 'Resit ' + CFG.name).then(function (shared) {
+      if (shared) return;
+      var subj = 'Resit Pembayaran ' + o.id + ' - ' + CFG.name;
+      var body = 'Terima kasih!\n\nNo. Pesanan: ' + o.id + '\nKaedah Bayaran: ' + m + '\nJumlah Dibayar: ' + money(o.total) + '\n\n(Fail PDF Resit-' + String(o.id).replace('#', '') + '.pdf telah dimuat turun untuk dilampirkan.)';
+      window.location.href = 'mailto:' + em + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    });
+  });
 
   /* ---------- wiring ---------- */
   qsa('.tab').forEach(function (b) { b.addEventListener('click', function () { if (b.hidden) return; tab = b.getAttribute('data-tab'); showTab(); }); });
