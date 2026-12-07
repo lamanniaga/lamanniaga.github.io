@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<script src="https://jsdelivr.net"></script>
+<script defer src="https://jsdelivr.net"></script>
 <style>
 .modal-bg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;padding:18px}
@@ -246,6 +246,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       sheet_title: 'Google Sheets (Apps Script)', live_msg: 'Mod LIVE: papan ini membaca & menulis ke Google Sheet anda.', demo_msg: 'Mod DEMO: data contoh sahaja, disimpan dalam pelayar ini.',
       save_url: 'Simpan URL', test_url: 'Uji sambungan', demo_title: 'Data demo', demo_txt: 'Padam semua data contoh dan mulakan semula.', demo_reset: 'Reset data demo',
       sec_title: 'Keselamatan PIN', sec_txt: 'Dalam mod DEMO, PIN hanya mengunci paparan ini (disimpan sebagai cincang). Dalam mod LIVE, Google Sheet mengesahkan PIN di pelayan: Dapur hanya boleh ubah status Menunggu/Dimasak/Sedia, Staf hanya Selesai, dan RM tidak dihantar kepada mereka.',
+      btn_pay: '💳 Bayar / QR', btn_paid: '✅ Dibayar', btn_reprint: '🖨️ Cetak Semula Resit', yesterday: 'Semalam',
       saved: 'Disimpan.', sent_unknown: 'Dihantar (balasan tidak dapat disahkan).', no_conn: 'Tiada sambungan ke Google Sheet. Cuba lagi...', rejected: 'Sheet menolak PIN / ralat: ' },
     en: { lock_desc: 'Enter your 4-digit PIN. Owner, Kitchen and Staff each have their own PIN.', sid_label: 'Staff ID (optional, for Staff PIN)', sid_ph: 'Pick / type Staff ID', pin_wrong: 'Wrong PIN',
       role_owner: 'OWNER', role_kitchen: 'KITCHEN', role_staff: 'STAFF', role_ops: 'OPERATIONS', sound: '🔔 Sound', lock: '🔒 Lock / Switch role',
@@ -264,6 +265,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       sheet_title: 'Google Sheets (Apps Script)', live_msg: 'LIVE mode: this board reads and writes your Google Sheet.', demo_msg: 'DEMO mode: sample data only, stored in this browser.',
       save_url: 'Save URL', test_url: 'Test connection', demo_title: 'Demo data', demo_txt: 'Delete all sample data and start over.', demo_reset: 'Reset demo data',
       sec_title: 'PIN security', sec_txt: 'In DEMO mode the PINs only lock this screen (stored hashed). In LIVE mode the Google Sheet verifies the PIN on the server: Kitchen can only move Waiting/Cooking/Ready, Staff can only press Complete, and RM figures are never sent to Kitchen (Owner and Staff see RM).',
+      btn_pay: '💳 Pay / QR', btn_paid: '✅ Paid', btn_reprint: '🖨️ Reprint Receipt', yesterday: 'Yesterday',
       saved: 'Saved.', sent_unknown: 'Sent (reply could not be confirmed).', no_conn: 'No connection to the Google Sheet. Retrying...', rejected: 'Sheet rejected the PIN / error: ' },
     th: { lock_desc: 'ใส่ PIN 4 หลัก เจ้าของ ครัว และพนักงานมี PIN แยกกัน', sid_label: 'Staff ID (ไม่บังคับ สำหรับ PIN พนักงาน)', sid_ph: 'เลือก / พิมพ์ Staff ID', pin_wrong: 'PIN ไม่ถูกต้อง',
       role_owner: 'เจ้าของ', role_kitchen: 'ครัว', role_staff: 'พนักงาน', role_ops: 'ปฏิบัติการ', sound: '🔔 เสียง', lock: '🔒 ล็อก / เปลี่ยนบทบาท',
@@ -278,6 +280,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       menu_title: 'จัดการเมนู', menu_cat: 'หมวดหมู่', menu_name: 'ชื่อรายการ', menu_price: 'ราคา (RM)', menu_img: 'URL รูปภาพ (ไม่บังคับ)', menu_save: 'บันทึกรายการ', menu_update: 'อัปเดตรายการ',
       menu_cancel: 'ยกเลิก', menu_edit: 'แก้ไข', menu_del: 'ลบ', menu_list: 'รายการที่เจ้าของเพิ่ม', menu_static: 'รายการเดิมของเว็บไซต์: {n} (แก้ไขผ่านแอดมิน)', menu_empty: 'ยังไม่มีรายการเพิ่ม', menu_err: 'ใส่ชื่อรายการ', confirm_del: 'ลบรายการนี้?',
       staff_title: 'จัดการพนักงาน (Staff ID)', staff_id: 'Staff ID', staff_name: 'ชื่อ', staff_save: 'บันทึกพนักงาน', staff_empty: 'ยังไม่มี Staff ID', staff_err: 'ใส่ Staff ID และชื่อ',
+      btn_pay: '💳 ชำระเงิน / QR', btn_paid: '✅ ชำระแล้ว', btn_reprint: '🖨️ พิมพ์ใบเสร็จซ้ำ', yesterday: 'เมื่อวาน',
       pins_title: 'PIN ที่ตั้งไว้', pin_owner: 'เจ้าของ', pin_kitchen: 'ครัว', pin_staff: 'พนักงาน' },
     zh: { lock_desc: '请输入 4 位 PIN。老板、厨房和员工各有独立 PIN。', sid_label: '员工编号（选填，员工 PIN 使用）', sid_ph: '选择 / 输入员工编号', pin_wrong: 'PIN 错误',
       role_owner: '老板', role_kitchen: '厨房', role_staff: '员工', role_ops: '营运', sound: '🔔 声音', lock: '🔒 锁定 / 切换角色',
@@ -292,6 +295,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       menu_title: '管理菜单', menu_cat: '分类', menu_name: '项目名称', menu_price: '价格 (RM)', menu_img: '图片网址（选填）', menu_save: '保存项目', menu_update: '更新项目',
       menu_cancel: '取消', menu_edit: '编辑', menu_del: '删除', menu_list: '老板新增的项目', menu_static: '网站原有项目：{n}（请通过后台修改）', menu_empty: '尚无新增项目。', menu_err: '请输入项目名称。', confirm_del: '删除此项目？',
       staff_title: '管理员工（员工编号）', staff_id: '员工编号', staff_name: '姓名', staff_save: '保存员工', staff_empty: '尚无员工编号。', staff_err: '请输入员工编号和姓名。',
+      btn_pay: '💳 付款 / QR', btn_paid: '✅ 已付款', btn_reprint: '🖨️ 重印收据', yesterday: '昨天',
       pins_title: '已设置的 PIN', pin_owner: '老板', pin_kitchen: '厨房', pin_staff: '员工' },
     id: { lock_desc: 'Masukkan PIN 4 digit. Pemilik, Dapur, dan Staf punya PIN masing-masing.', sid_label: 'Staff ID (opsional, untuk PIN Staf)', sid_ph: 'Pilih / ketik Staff ID', pin_wrong: 'PIN salah',
       role_owner: 'PEMILIK', role_kitchen: 'DAPUR', role_staff: 'STAF', role_ops: 'OPERASIONAL', sound: '🔔 Suara', lock: '🔒 Kunci / Ganti peran',
@@ -306,6 +310,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       menu_title: 'Kelola Menu', menu_cat: 'Kategori', menu_name: 'Nama item', menu_price: 'Harga (RM)', menu_img: 'URL gambar (opsional)', menu_save: 'Simpan item', menu_update: 'Perbarui item',
       menu_cancel: 'Batal', menu_edit: 'Ubah', menu_del: 'Hapus', menu_list: 'Item tambahan pemilik', menu_static: 'Item asli situs: {n} (ubah lewat admin).', menu_empty: 'Belum ada item tambahan.', menu_err: 'Isi nama item.', confirm_del: 'Hapus item ini?',
       staff_title: 'Kelola Staf (Staff ID)', staff_id: 'Staff ID', staff_name: 'Nama', staff_save: 'Simpan staf', staff_empty: 'Belum ada Staff ID.', staff_err: 'Isi Staff ID dan nama.',
+      btn_pay: '💳 Bayar / QR', btn_paid: '✅ Lunas', btn_reprint: '🖨️ Cetak Ulang Struk', yesterday: 'Kemarin',
       pins_title: 'PIN yang ditetapkan', pin_owner: 'Pemilik', pin_kitchen: 'Dapur', pin_staff: 'Staf' }
   };
   var FALLBACK = { ms: 'ms', en: 'ms', th: 'en', zh: 'en', id: 'ms' };
@@ -372,6 +377,16 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     return m < 1 ? t('ago_now') : m < 60 ? tf('ago_min', { n: m }) : tf('ago_hr', { n: Math.floor(m / 60) });
   }
   function hhmm(iso) { var d = new Date(iso); return isNaN(d.getTime()) ? '' : pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function fmtOrderTime(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var now = new Date(), diffMs = now.getTime() - d.getTime(), timeStr = hhmm(iso);
+    if (d.toDateString() === now.toDateString() && diffMs < 86400000) return ago(iso) + ' - ' + timeStr;
+    var yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+    if (d.toDateString() === yest.toDateString() || (diffMs >= 86400000 && diffMs < 172800000)) return t('yesterday') + ' · ' + timeStr;
+    return pad2(d.getDate()) + '/' + pad2(d.getMonth() + 1) + '/' + d.getFullYear() + ' · ' + timeStr;
+  }
   function rid() { return (Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).toUpperCase().slice(-6); }
 
   /* ---------- network ---------- */
@@ -590,7 +605,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     top.appendChild(tl);
     top.appendChild(role !== 'kitchen' ? el('span', 'tot', money(o.total)) : el('span', 'tot mask', 'RM ••••'));
     c.appendChild(top);
-    c.appendChild(el('div', 'meta', (o.customer || '-') + ' · ' + ago(o.created_at) + ' - ' + hhmm(o.created_at) + (o.staff_id ? ' · ' + o.staff_id : '')));
+    c.appendChild(el('div', 'meta', (o.customer || '-') + ' · ' + fmtOrderTime(o.created_at) + (o.staff_id ? ' · ' + o.staff_id : '')));
     c.appendChild(summaryNode(o));
     if (withActions && (NEXT[o.status] || PREV[o.status])) {
       var row = el('div', 'acts');
@@ -598,9 +613,20 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       if (NEXT[o.status]) { var nb = btn('btn sm go', t(ACT[o.status]), function () { setStatus(o.id, NEXT[o.status]); }); nb.disabled = !allowed(o.status, NEXT[o.status]); row.appendChild(nb); }
       c.appendChild(row);
     }
-    if (role !== 'kitchen' && o.type === 'order') {          /* Owner + Staff: payment QR / receipt, also on completed cards */
+    if (role !== 'kitchen' && o.type === 'order') {
       var rowPay = el('div', 'acts');
-      rowPay.appendChild(btn('btn ghost sm', '💳 Bayar / QR', function () { openPaymentModal(o); }));
+      var isPaid = Boolean(paidMap[o.id]) || o.status === 'COMPLETED';
+      if (isPaid) {
+        var paidBtn = btn('btn sm', t('btn_paid'), null);
+        paidBtn.disabled = true;
+        paidBtn.style.cssText = 'background:#16a34a;color:#fff;opacity:1';
+        rowPay.appendChild(paidBtn);
+        rowPay.appendChild(btn('btn ghost sm', t('btn_reprint'), function () {
+          openReceiptPreview(o, paidMap[o.id] || 'PAID');
+        }));
+      } else {
+        rowPay.appendChild(btn('btn ghost sm', t('btn_pay'), function () { openPaymentModal(o); }));
+      }
       c.appendChild(rowPay);
     }
     return c;
@@ -956,17 +982,19 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     return doc;
   }
 
-  function completePayment(method) {
-    if (!activePayOrder) return;
-    activePayMethod = method;
-    var o = activePayOrder;
-    $('#pay-modal').hidden = true;
-    /* paying only hands the order over when it is READY; an order still in the kitchen must stay on the board */
-    if (o.status === 'READY') setStatus(o.id, 'COMPLETED');
+  var paidMap = {};
+  try { paidMap = JSON.parse(localStorage.getItem('paid_' + CFG.slug) || '{}'); } catch (e) {}
+  function markPaidLocal(id, method) {
+    paidMap[id] = method || 'PAID';
+    try { localStorage.setItem('paid_' + CFG.slug, JSON.stringify(paidMap)); } catch (e) {}
+  }
 
+  function openReceiptPreview(o, method) {
+    activePayOrder = o;
+    activePayMethod = method || paidMap[o.id] || 'PAID';
     var lines = [
       '<strong>' + escH(CFG.name) + '</strong>',
-      'No: ' + escH(o.id) + ' · Bayaran: <strong>' + escH(method) + '</strong>',
+      'No: ' + escH(o.id) + ' · Bayaran: <strong>' + escH(activePayMethod) + '</strong>',
       'Pelanggan: ' + escH(o.customer || 'Pelanggan') + (o.table ? ' (Meja ' + escH(o.table) + ')' : ''),
       '--------------------------------'
     ].concat((o.items || []).map(function (it) {
@@ -979,6 +1007,16 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     $('#rc-wa-num').value = '';
     $('#rc-email-addr').value = '';
     $('#rc-modal').hidden = false;
+  }
+
+  function completePayment(method) {
+    if (!activePayOrder) return;
+    var o = activePayOrder;
+    $('#pay-modal').hidden = true;
+    markPaidLocal(o.id, method);
+    if (o.status === 'READY') setStatus(o.id, 'COMPLETED');
+    render();
+    openReceiptPreview(o, method);
   }
 
   $('#pm-cash').addEventListener('click', function () { completePayment('CASH'); });
