@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Homestay Anjung Melaka - Bandar Hilir, Melaka</title>
-<meta name="description" content="Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Nikmati percutian yang tenang dan menyeronokkan bersama yang tersayang.">
+<meta name="description" content="Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Nikmati percutian yang tenang dan menyeronokkan.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#1a365d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,9 +12,65 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
- * 5 DISTINCT RESTAURANT & CAFE LAYOUT TEMPLATES (T1 - T5)
- * Structure and neutrals are fixed per template; accents stay brand-driven (var(--primary) / var(--cta)).
+ * UNIFIED ZESTBITE STOREFRONT + 5 DISTINCT F&B TEMPLATES (T1 - T5)
+ * Customers land straight on Menu + live Order. Accents stay brand-driven (var(--primary)).
  * ===================================================================== */
+
+/* ---- storefront shell: no landing hero, menu left, sticky order panel right ---- */
+body.zb-storefront .hero,body.zb-storefront #why{display:none!important}
+body.zb-storefront section{scroll-margin-top:72px}
+body.zb-storefront #services{padding:14px 0 28px;background:transparent}
+body.zb-storefront #services>.wrap{max-width:1280px}
+body.zb-storefront .brand{max-width:none;flex:1;min-width:0}
+body.zb-storefront .nav .wrap{max-width:1280px}
+body.zb-storefront .zb-left{min-width:0}
+body.zb-storefront .zb-right{margin-top:20px}
+body.zb-storefront #order{padding:0;background:transparent}
+body.zb-storefront #order>.wrap{padding:0;max-width:none}
+body.zb-storefront #order .sec-title{font-size:20px;margin:0 0 10px}
+body.zb-storefront #order .sec-sub{display:none}
+@media(min-width:860px){
+  body.zb-storefront .zb-wrap{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;align-items:start}
+  body.zb-storefront .zb-right{margin-top:0;position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(15,23,42,.06)}
+  body.zb-storefront #order .book-card{border:0;padding:0;background:transparent;box-shadow:none;max-width:100%}
+  body.zb-storefront #cartbar{display:none!important}
+}
+
+/* ---- compact brand header: info chip, table badge, language, cashier, board ---- */
+.navr{display:flex;align-items:center;gap:6px;flex:none}
+.hdr-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.hdr-btn .ic{font-size:15px;line-height:1}
+.hdr-btn .tx{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.hdr-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.lang-sel{width:auto;padding:7px 8px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body)}
+.tbl-badge{display:inline-block;background:var(--cta);color:var(--on-cta);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:760px){.hdr-btn .tx{display:none}.hdr-btn{padding:7px 9px}#info-chip .tx{display:none}}
+@media(max-width:480px){#info-chip{display:none}}
+
+/* ---- compact promo banner (replaces the tall hero) ---- */
+.promo{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-radius:20px;margin-bottom:14px;overflow:hidden;background:var(--primary);color:var(--on-primary)}
+@supports(background:color-mix(in srgb,red 10%,white)){.promo{background:linear-gradient(120deg,var(--primary),color-mix(in srgb,var(--primary) 58%,#000))}}
+.promo h2{font-size:clamp(18px,3.2vw,26px);margin:0 0 4px;color:inherit;line-height:1.15}
+.promo p{margin:0;opacity:.92;font-size:14px}
+.promo .pe{font-size:52px;line-height:1;flex:none}
+
+/* ---- cashier box, segmented payment choice, popups ---- */
+.seg2{display:flex;gap:8px;margin-bottom:10px}
+.seg-b{flex:1;padding:12px 8px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:700 14px var(--font-body);cursor:pointer}
+.seg-b.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.modal-bg{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
+.modal-bg[hidden]{display:none}
+.modal-box{width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:20px;border-radius:20px;background:var(--bg);color:var(--text);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal-box h3{margin:0 0 8px;font-size:20px}
+.modal-box input{margin:8px 0}
+.qr-box{text-align:center;margin:12px 0}
+.qr-box img{width:230px;height:230px;max-width:100%;object-fit:contain;background:#fff;padding:8px;border-radius:14px}
+.pm-line{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
+.pm-line small{display:block;color:var(--muted);font-style:italic}
+.btn-block{width:100%}
+.row2{display:flex;gap:8px;align-items:center}
+.row2 input{flex:1;margin:0}
+body.cashier .promo{opacity:.95}
 
 /* ---- shared: photo placeholder, category icons, "Add" button states ---- */
 .m-img.ph{display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;background:linear-gradient(135deg,var(--surface),var(--border));user-select:none}
@@ -22,12 +78,11 @@
 .pill .pi,.pill .cnt{display:none}
 .menu-row .q-plus{display:inline-flex;align-items:center;justify-content:center}
 
-/* T1: ZestBite Dashboard Split (Left Menu + Sticky Right Order Summary on Tablet/Desktop) */
+/* T1: ZestBite Clean Light Dashboard */
 body.tpl-T1{--bg:#f4f6fa;--surface:#ffffff;--border:#e6e9f0;--muted:#6b7280;background:#f4f6fa}
-body.tpl-T1 .nav,body.tpl-T1 .tabbar{background:#fff}
-body.tpl-T1 .hero{border-radius:0 0 28px 28px;padding:38px 0 44px}
-body.tpl-T1 section.alt{background:transparent}
+body.tpl-T1 .nav{background:#fff}
 body.tpl-T1 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:1100px){body.tpl-T1 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 body.tpl-T1 .menu-row{border-radius:18px;box-shadow:0 4px 14px rgba(15,23,42,.05);border:0;background:#fff;padding:10px}
 body.tpl-T1 .menu-row .m-img{height:112px;border-radius:14px}
 body.tpl-T1 .menu-row .m-img.ph{font-size:40px}
@@ -43,26 +98,14 @@ body.tpl-T1 .pill{display:flex;flex-direction:column;align-items:center;justify-
 body.tpl-T1 .pill .pi{display:block;font-size:26px;line-height:1}
 body.tpl-T1 .pill[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);box-shadow:0 8px 18px rgba(0,0,0,.18)}
 body.tpl-T1 .menu-sec{font-size:18px}
-@media(min-width:860px){
-  body.tpl-T1 main,body.tpl-T3 main,body.tpl-T5 main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;max-width:1200px;margin:0 auto;padding:20px;align-items:start}
-  body.tpl-T1 .hero,body.tpl-T1 #why,body.tpl-T1 #contact,
-  body.tpl-T3 .hero,body.tpl-T3 #why,body.tpl-T3 #contact,
-  body.tpl-T5 .hero,body.tpl-T5 #why,body.tpl-T5 #contact{grid-column:1/-1;border-radius:24px}
-  body.tpl-T1 #services,body.tpl-T1 #order,body.tpl-T3 #services,body.tpl-T3 #order,body.tpl-T5 #services,body.tpl-T5 #order{padding:12px 0;background:transparent}
-  body.tpl-T1 #services .wrap,body.tpl-T1 #order .wrap,body.tpl-T3 #services .wrap,body.tpl-T3 #order .wrap,body.tpl-T5 #services .wrap,body.tpl-T5 #order .wrap{padding:0;max-width:none}
-  body.tpl-T1 #order .book-card,body.tpl-T3 #order .book-card,body.tpl-T5 #order .book-card{position:sticky;top:116px;max-width:none;max-height:calc(100vh - 132px);overflow:auto;border-radius:22px;box-shadow:0 10px 30px rgba(15,23,42,.08)}
-  body.tpl-T1 #order .sec-sub,body.tpl-T3 #order .sec-sub,body.tpl-T5 #order .sec-sub{display:none}
-  body.tpl-T1 #order .sec-title,body.tpl-T3 #order .sec-title,body.tpl-T5 #order .sec-title{font-size:20px;margin-bottom:12px}
-  body.tpl-T1 #cartbar,body.tpl-T3 #cartbar,body.tpl-T5 #cartbar{display:none!important}
-  body.tpl-T1 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
 
-/* T2: EMBER Editorial Café (Warm Cream, Serif Headings, Full-Bleed Top Image Cards) */
+/* T2: EMBER Editorial Café (Warm Cream + Serif + Full-Bleed Top Photo) */
 body.tpl-T2{--bg:#f7f3eb;--surface:#efe9dd;--text:#1c1917;--muted:#78716c;--border:#e2d9c8}
 body.tpl-T2 h1,body.tpl-T2 h2,body.tpl-T2 h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:0}
-body.tpl-T2 .hero{background:#1c2b24;color:#f7f3eb}
-body.tpl-T2 .hero .btn-line{color:#f7f3eb;border-color:#f7f3eb}
+body.tpl-T2 .promo{background:#1c2b24;color:#f7f3eb}
+body.tpl-T2 .zb-right{background:#fffdf9}
 body.tpl-T2 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(min-width:1100px){body.tpl-T2 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 body.tpl-T2 .menu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"img img" "name price" "qty qty";align-items:start;padding:0;gap:0;overflow:hidden;border-radius:20px;background:#fffdf9;box-shadow:0 2px 10px rgba(28,25,23,.05)}
 body.tpl-T2 .menu-row .pr-left,body.tpl-T2 .menu-row .pr-side{display:contents}
 body.tpl-T2 .menu-row .m-img{grid-area:img;width:100%;height:150px;border-radius:0}
@@ -76,19 +119,10 @@ body.tpl-T2 .menu-row:not(.in) .q-minus,body.tpl-T2 .menu-row:not(.in) .q-n{disp
 body.tpl-T2 .menu-row:not(.in) .q-plus{width:100%;height:38px;border-radius:10px;background:#1c2b24;border-color:#1c2b24;color:#fff;font-size:0}
 body.tpl-T2 .menu-row:not(.in) .q-plus::before{content:attr(data-add2);font:600 13.5px var(--font-body);white-space:nowrap}
 body.tpl-T2 .pill[aria-pressed="true"]{background:#1c2b24;border-color:#1c2b24;color:#fff}
-body.tpl-T2 .tabbar button[aria-selected="true"]{border-bottom-color:#1c2b24}
-@media(min-width:900px){body.tpl-T2 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* T3: BiteNova Interactive Feature Card (Pill Tabs + Clean Horizontal Split Cards) */
+/* T3: BiteNova Circular Thumbnail Horizontal Cards */
 body.tpl-T3{--bg:#ffffff;--surface:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
 body.tpl-T3 .nav{box-shadow:0 2px 14px rgba(15,23,42,.06);border-bottom:0}
-body.tpl-T3 .tabbar{border-bottom:0;padding:8px 0}
-body.tpl-T3 .tabbar .wrap{gap:8px}
-body.tpl-T3 .tabbar button{border:0;border-radius:999px;padding:10px 8px;background:transparent}
-body.tpl-T3 .tabbar button[aria-selected="true"]{background:var(--surface);color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
-body.tpl-T3 .hero{background:var(--bg);color:var(--text);border-bottom:1px solid var(--border);padding:32px 0}
-body.tpl-T3 .hero p.sub,body.tpl-T3 .hero .loc{color:var(--muted)}
-body.tpl-T3 .hero .btn-line{color:var(--text);border-color:var(--border)}
 body.tpl-T3 .menu-list{grid-template-columns:1fr;gap:12px}
 body.tpl-T3 .menu-row{flex-direction:row;align-items:center;padding:12px 14px;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
 body.tpl-T3 .menu-row .pr-left{flex-direction:row;align-items:center;flex:1;gap:14px}
@@ -97,16 +131,13 @@ body.tpl-T3 .menu-row .m-img.ph{font-size:36px}
 body.tpl-T3 .menu-row .pr-side{width:auto;flex-direction:column;align-items:flex-end;gap:8px;margin-top:0}
 body.tpl-T3 .menu-row .price{color:var(--primary);font-weight:800;font-size:16px;white-space:nowrap}
 body.tpl-T3 .menu-row .q-minus{background:var(--surface)}
-body.tpl-T3 .menu-row .pr-side{width:auto;flex-direction:column;align-items:flex-end;margin-top:0}
 body.tpl-T3 #mn-q{border-radius:999px;background:var(--surface);padding-left:18px}
 body.tpl-T3 .pill{background:#fff;font-weight:600}
 body.tpl-T3 .pill[aria-pressed="true"]{background:#0f172a;border-color:#0f172a;color:#fff}
 
-/* T4: Mobile App Delivery Feed (Compact App Banner, Sticky Search & High-Speed Stepper) */
+/* T4: Mobile Delivery High-Speed Feed (Sticky Search/Pills + Compact Grid) */
 body.tpl-T4{--bg:#f8f9fb;--surface:#ffffff;--text:#111827;--muted:#6b7280;--border:#eceef2}
-body.tpl-T4 .hero{padding:26px 0 30px;border-radius:0 0 24px 24px}
-body.tpl-T4 .hero h1{font-size:clamp(24px,6vw,34px);margin-bottom:6px}
-body.tpl-T4 .menu-tools{position:sticky;top:106px;z-index:40;background:var(--bg);padding:8px 0}
+body.tpl-T4 .menu-tools{position:sticky;top:58px;z-index:40;background:var(--bg);padding:8px 0}
 body.tpl-T4 #mn-q{border:0;border-radius:999px;background:#fff;padding:14px 20px;box-shadow:0 2px 10px rgba(17,24,39,.06)}
 body.tpl-T4 .pills{gap:10px}
 body.tpl-T4 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(17,24,39,.06);font-weight:600}
@@ -114,6 +145,7 @@ body.tpl-T4 .pill .pi{display:inline-flex;align-items:center;justify-content:cen
 body.tpl-T4 .pill[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
 body.tpl-T4 .pill[aria-pressed="true"] .pi{background:rgba(255,255,255,.28)}
 body.tpl-T4 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:1100px){body.tpl-T4 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 body.tpl-T4 .menu-row{border-radius:20px;padding:10px;background:#fff;border:1px solid var(--border);box-shadow:0 4px 16px rgba(17,24,39,.04)}
 body.tpl-T4 .menu-row .m-img{height:110px;border-radius:14px}
 body.tpl-T4 .menu-row .m-img.ph{font-size:38px}
@@ -125,12 +157,11 @@ body.tpl-T4 .menu-row .q-plus{width:34px;height:34px}
 body.tpl-T4 #cartbar{left:14px;right:14px;bottom:14px;border-radius:999px;background:#111827;color:#fff;padding:9px 9px 9px 22px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 body.tpl-T4 #cartbar .btn{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 body.tpl-T4.has-cart .wa-float{bottom:88px}
-@media(min-width:900px){body.tpl-T4 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-/* T5: Dark Gastro POS Tablet (Obsidian Dark Mode, Glowing Borders, Split POS Layout) */
+/* T5: Dark Gastro POS Slate (Obsidian Dark Mode + Bold Category Headers) */
 body.tpl-T5{--bg:#0b0f17;--surface:#131a26;--text:#f1f5f9;--muted:#94a3b8;--border:#243044;--link:#93c5fd;color-scheme:dark}
-body.tpl-T5 .nav,body.tpl-T5 .tabbar{background:#0b0f17}
-body.tpl-T5 .card{background:#131a26;border-color:#243044;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+body.tpl-T5 .nav{background:#0b0f17}
+body.tpl-T5 .card,body.tpl-T5 .zb-right{background:#131a26;border-color:#243044;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 body.tpl-T5 .menu-sec{background:var(--primary);color:var(--on-primary);padding:7px 14px;border-radius:12px;font-size:15px;text-transform:uppercase;letter-spacing:.05em}
 body.tpl-T5 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 body.tpl-T5 .menu-row{border-radius:18px;border:1.5px solid #2b3852}
@@ -140,26 +171,27 @@ body.tpl-T5 .menu-row .price{color:var(--text);font-weight:800;font-size:17px}
 body.tpl-T5 #mn-q{background:#131a26;border-color:#243044}
 body.tpl-T5 .pill{background:#131a26;border-color:#243044;font-weight:600}
 body.tpl-T5 .pill[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+body.tpl-T5 .modal-box{background:#131a26}
 @media(min-width:860px){
-  body.tpl-T5 #services .wrap{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:18px;row-gap:14px;align-items:start}
-  body.tpl-T5 #services .sec-title,body.tpl-T5 #services .sec-sub{grid-column:1/-1;margin-bottom:0}
-  body.tpl-T5 #services .menu-tools{display:contents}
-  body.tpl-T5 #mn-q{grid-column:2;grid-row:3}
-  body.tpl-T5 #mn-pills{grid-column:1;grid-row:3/span 2;flex-direction:column;overflow:visible;position:sticky;top:124px;gap:10px;padding:0}
-  body.tpl-T5 #services .menu-list{grid-column:2;grid-row:4}
+  body.tpl-T5 .zb-left{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:18px;row-gap:14px;align-items:start}
+  body.tpl-T5 .zb-left .promo{grid-column:1/-1;margin-bottom:0}
+  body.tpl-T5 .zb-left .menu-tools{display:contents}
+  body.tpl-T5 #mn-q{grid-column:2;grid-row:2}
+  body.tpl-T5 #mn-pills{grid-column:1;grid-row:2/span 2;flex-direction:column;overflow:visible;position:sticky;top:74px;gap:10px;padding:0}
+  body.tpl-T5 .zb-left .menu-list{grid-column:2;grid-row:3}
   body.tpl-T5 #mn-empty{grid-column:2}
   body.tpl-T5 #mn-pills .pill{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;border:0;border-radius:16px;text-align:left;font-size:16px}
   body.tpl-T5 #mn-pills .pill .cnt{display:block;font-weight:500;font-size:13px;opacity:.7}
   body.tpl-T5 #mn-pills .pill:not([aria-pressed="true"]){background:#1a2230}
 }
-/* ---- refinements: card layout, compact stepper, phone header ---- */
+
+/* ---- refinements: card layout + compact stepper on narrow cards ---- */
 body.tpl-T1 .menu-row,body.tpl-T4 .menu-row,body.tpl-T5 .menu-row{align-items:stretch;justify-content:flex-start}
 body.tpl-T1 .menu-row .pr-main,body.tpl-T4 .menu-row .pr-main,body.tpl-T5 .menu-row .pr-main{width:100%}
 body.tpl-T1 .menu-row .price,body.tpl-T4 .menu-row .price,body.tpl-T5 .menu-row .price,body.tpl-T3 .menu-row .price{white-space:nowrap}
 body.tpl-T1 .menu-row.in .qty,body.tpl-T4 .menu-row.in .qty,body.tpl-T5 .menu-row .qty{gap:4px}
 body.tpl-T1 .menu-row .qty button,body.tpl-T4 .menu-row .qty button,body.tpl-T5 .menu-row .qty button{width:28px;height:28px;font-size:16px}
 body.tpl-T4 .menu-row .q-plus{width:34px;height:34px}
-@media(max-width:560px){body.tabbed .navr>a[data-go="order"]{display:none}body.tabbed .brand{max-width:none;flex:1}.navr{gap:6px}}
 :root{--primary:#1a365d;--secondary:#2b6cb0;--accent:#d69e2e;--bg:#f7fafc;--surface:#ffffff;--text:#2d3748;--muted:#7a818c;--border:#dbdfe3;--on-primary:#ffffff;--on-hero:#ffffff;--cta:#d69e2e;--on-cta:#111827;--link:#1a365d;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -253,6 +285,9 @@ body.has-cart footer{padding-bottom:110px}
 .price-row .pr-main{min-width:0}
 .price-row h3{margin-bottom:2px}
 .price-row p{margin:0;font-size:14px}
+.menu-row .pr-main h3{overflow-wrap:anywhere;text-align:left}
+.menu-row .pr-main p{margin:3px 0 0;font-size:12.5px;line-height:1.4;font-weight:400;text-transform:none;letter-spacing:0;text-align:left;color:var(--muted);white-space:normal;overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.menu-row .pr-main p.open{display:block;-webkit-line-clamp:unset;overflow:visible}
 .price-row .pr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .price{font-family:var(--font-head);font-weight:700;font-size:18px;white-space:nowrap}
 .price.ask{font-size:14px;color:var(--muted);font-weight:600}
@@ -281,12 +316,8 @@ body.tabbed section{scroll-margin-top:112px}
 .rc-item{padding:6px 0;border-bottom:1px solid var(--border)}
 .rc-note{color:var(--muted);font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-/* Fix long price/description overflow across all templates (T1 - T5) */
-.menu-row .pr-side{flex-direction:column;align-items:stretch;gap:8px;width:100%;margin-top:auto}
-.menu-row .price,.price{font-size:15px;line-height:1.35;white-space:normal;word-break:break-word}
-.menu-row .qty{justify-content:flex-end}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Homestay Anjung Melaka", "telephone": "+60123456704", "address": "Bandar Hilir, Melaka", "description": "Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Nikmati percutian yang tenang dan menyeronokkan bersama yang tersayang."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Homestay Anjung Melaka", "telephone": "+60123456704", "address": "Bandar Hilir, Melaka", "description": "Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Nikmati percutian yang tenang dan menyeronokkan."}</script>
 </head>
 <body class="vibe-friendly " >
 <div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Homestay Anjung Melaka (belum diaktifkan)</div>
@@ -298,7 +329,7 @@ body.tabbed section{scroll-margin-top:112px}
 <main id="top">
 <section class="hero center tp-info"><div class="wrap">
   <h1>Homestay Anjung Melaka</h1>
-  <p class="sub">Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Nikmati percutian yang tenang dan menyeronokkan bersama yang tersayang.</p>
+  <p class="sub">Penginapan selesa untuk keluarga di lokasi strategik Bandar Hilir, Melaka. Nikmati percutian yang tenang dan menyeronokkan.</p>
   <div class="cta-row">
     <a class="btn btn-cta" href="#book" data-go="book">Tempah Sekarang</a>
     <a class="btn btn-line" href="https://wa.me/60123456704" target="_blank" rel="noopener">WhatsApp kami</a>
@@ -314,8 +345,8 @@ body.tabbed section{scroll-margin-top:112px}
 
 <section id="why" class="alt about tp-info"><div class="wrap">
   <h2 class="sec-title">Tentang Kami</h2>
-  <p class="lead">Homestay Anjung Melaka menyediakan pelbagai pilihan penginapan yang luas, selesa, dan bersih khas untuk keluarga yang ingin melawat Bandar Hilir, Melaka. Lokasi kami memudahkan anda meneroka pelbagai tempat menarik sekitar bandar.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Strategik</h3><p>Terletak di tengah-tengah Bandar Hilir, dekat dengan pelbagai tarikan pelancongan popular di Melaka.</p></div><div class="card"><div class="ico" aria-hidden="true">🛏️</div><h3>Ruang Selesa</h3><p>Pilihan unit penginapan berbilang bilik yang luas, bersih, dan sesuai untuk keluarga besar mahupun kecil.</p></div><div class="card"><div class="ico" aria-hidden="true">💬</div><h3>Tempahan Mudah</h3><p>Proses booking yang pantas dan mesra pelanggan untuk memastikan percutian anda lebih lancar.</p></div></div>
+  <p class="lead">Kami menyediakan ruang penginapan yang selesa, bersih, dan strategik untuk keluarga anda berehat semasa melawati bandar bersejarah Melaka.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">📍</div><h3>Lokasi Strategik</h3><p>Terletak di tengah Bandar Hilir, memudahkan anda melawat tempat menarik di Melaka.</p></div><div class="card"><div class="ico" aria-hidden="true">👨‍👩‍</div><h3>Mesra Keluarga</h3><p>Ruang yang luas dan selesa, sangat sesuai untuk percutian bersama keluarga tercinta.</p></div><div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Selesa &amp; Bersih</h3><p>Kemudahan yang sentiasa dijaga rapi demi keselesaan penginapan anda.</p></div></div>
 </div></section>
 
 <section id="book"><div class="wrap">
@@ -340,7 +371,7 @@ body.tabbed section{scroll-margin-top:112px}
 <section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
     <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
-    <p class="sec-sub">Hubungi kami hari ini untuk semak kekosongan dan buat tempahan!</p>
+    <p class="sec-sub">Hubungi kami hari ini untuk membuat tempahan penginapan keluarga anda di Melaka.</p>
   </div>
   <div>
     <p>📍 Bandar Hilir, Melaka<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Homestay%20Anjung%20Melaka%20Bandar%20Hilir%2C%20Melaka" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>

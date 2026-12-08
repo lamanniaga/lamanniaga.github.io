@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-<script defer src="https://jsdelivr.net"></script>
+<script src="https://jsdelivr.net"></script>
 <style>
 .modal-bg{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;width:100%;max-width:440px;max-height:92vh;overflow-y:auto;padding:18px}
@@ -15,9 +15,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0f17">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <title>Papan Operasi - D&#x27;HANEE THAI KITCHEN 5</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#d9534f;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#d9531e;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
@@ -87,6 +88,14 @@ main{padding:16px;max-width:1240px;margin:0 auto}
 .card .tot{font-weight:800}
 .card .tot.mask{color:var(--muted)}
 .acts{display:flex;gap:8px;margin-top:6px}
+.acts.pay{flex-wrap:wrap}
+.acts.pay .btn{flex:1 1 auto}
+.btn.paid{background:#16a34a;color:#fff;opacity:1}
+.btn.warn{color:#fca5a5;border-color:#7f1d1d}
+.card.cancelled{opacity:.55}
+.card.cancelled .oid{text-decoration:line-through}
+.newtag{display:inline-block;background:#f59e0b;color:#1a1204;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:6px;font-style:normal}
+.am-list{max-height:34vh;overflow:auto;margin-top:4px}
 .acts .go{flex:1}
 .empty{color:var(--muted);font-size:14px;padding:6px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
@@ -197,11 +206,22 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   </div>
 </div>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<div id="add-modal" class="modal-bg" hidden>
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 id="am-title" style="font-size:17px"></h2><button type="button" class="btn ghost sm" onclick="document.getElementById('add-modal').hidden=true">✕</button></div>
+    <input id="am-q" type="search" autocomplete="off" style="margin-top:10px">
+    <div id="am-pills" class="pos-pills"></div>
+    <div id="am-list" class="am-list"></div>
+    <h3 id="am-cart-h" style="font-size:15px;margin:12px 0 4px"></h3>
+    <div id="am-cart"></div>
+    <p id="am-msg" class="msg err"></p>
+    <div style="display:flex;gap:8px;margin-top:10px"><button type="button" id="am-confirm" class="btn" style="flex:1"></button><button type="button" id="am-close" class="btn ghost"></button></div>
+  </div>
+</div>
 <script>
 (function () {
   'use strict';
-  var CFG = {"slug": "d-hanee-thai-kitchen-5", "name": "D'HANEE THAI KITCHEN 5", "category": "restaurant", "script": "https://script.google.com/macros/s/AKfycbztkRRXdAYPpI6JcB7ssd8dxB_0A72iklkeDMdZ9cofmhcQ5ny-_yb_mcqvUA0536bp5A/exec", "defaultLang": "en", "ownerHash": "8f17a7a75f24b091309fe45fb014f66e1ef243c7930dd4005c13460d746f633e", "kitchenHash": "562eb20eaa5b0742a5c3e01a69ac83e4d388db497028fdac97c7fceb38fd8a88", "staffHash": "0735ec164a6165c330cf4d8ca806dea0aaf99286490614924b46be974668cf00", "pinBlob": "d759b15e1d8f0c3317", "menu": [{"id": "i0", "name": "Nasi Goreng Seafood", "price": 8.0, "section": "Nasi"}, {"id": "i1", "name": "Nasi Kerabu", "price": 22.0, "section": "Nasi"}, {"id": "i2", "name": "Nasi Goreng USA", "price": null, "section": "Nasi"}, {"id": "i3", "name": "Tom Yam Gung", "price": null, "section": "Mee & Sup"}, {"id": "i4", "name": "Tom Yum Goong", "price": null, "section": "Mee & Sup"}, {"id": "i5", "name": "Tom Yum Udang", "price": null, "section": "Mee & Sup"}, {"id": "i6", "name": "Ikan Siakap Goreng", "price": null, "section": "Lauk Pauk"}, {"id": "i7", "name": "Set Dulang Seafood & Ikan", "price": null, "section": "Lauk Pauk"}, {"id": "i8", "name": "Ayam Masak Sos Thai", "price": null, "section": "Lauk Pauk"}, {"id": "i9", "name": "Gulai Hijau Ayam", "price": null, "section": "Lauk Pauk"}, {"id": "i10", "name": "Otak-Otak Kelapa", "price": null, "section": "Lauk Pauk"}, {"id": "i11", "name": "Daging Bakar", "price": null, "section": "Lauk Pauk"}, {"id": "i12", "name": "Udang Goreng", "price": null, "section": "Lauk Pauk"}, {"id": "i13", "name": "Kerabu Buah-Buahan", "price": null, "section": "Lauk Pauk"}, {"id": "i14", "name": "Kari Thai Seafood", "price": 22.0, "section": "Lauk Pauk"}, {"id": "i15", "name": "Ais Blended Mango", "price": 8.0, "section": "Minuman"}, {"id": "i16", "name": "Pulut Mango", "price": null, "section": "Snek & Pencuci Mulut"}, {"id": "i17", "name": "Pulut Mango (2)", "price": null, "section": "Snek & Pencuci Mulut"}, {"id": "i18", "name": "Fries Cheesy", "price": null, "section": "Snek & Pencuci Mulut"}, {"id": "i19", "name": "Pulut Mangga", "price": null, "section": "Snek & Pencuci Mulut"}, {"id": "i20", "name": "Cucur Udang", "price": null, "section": "Snek & Pencuci Mulut"}, {"id": "i21", "name": "DuitNow QR", "price": null, "section": "Snek & Pencuci Mulut"}], "qrUrl": "https://drive.google.com/file/d/1lHUOeumqRHsqjFZDyo8Yr0VJ_e9CX--t/view?usp=drivesdk"};
+  var CFG = {"slug": "d-hanee-thai-kitchen-5", "name": "D'HANEE THAI KITCHEN 5", "category": "restaurant", "script": "https://script.google.com/macros/s/AKfycbztkRRXdAYPpI6JcB7ssd8dxB_0A72iklkeDMdZ9cofmhcQ5ny-_yb_mcqvUA0536bp5A/exec", "defaultLang": "en", "ownerHash": "8f17a7a75f24b091309fe45fb014f66e1ef243c7930dd4005c13460d746f633e", "kitchenHash": "562eb20eaa5b0742a5c3e01a69ac83e4d388db497028fdac97c7fceb38fd8a88", "staffHash": "0735ec164a6165c330cf4d8ca806dea0aaf99286490614924b46be974668cf00", "pinBlob": "d759b15e1d8f0c3317", "menu": [{"id": "i0", "name": "Nasi Goreng Biasa", "price": 8.0, "section": "NASI GORENG"}, {"id": "i1", "name": "Nasi Goreng Cina", "price": 8.0, "section": "NASI GORENG"}, {"id": "i2", "name": "Nasi Goreng Ayam", "price": 8.0, "section": "NASI GORENG"}, {"id": "i3", "name": "Nasi Goreng Ayam Kunyit", "price": 8.0, "section": "NASI GORENG"}, {"id": "i4", "name": "Nasi Goreng Daging", "price": 9.0, "section": "NASI GORENG"}, {"id": "i5", "name": "Nasi Goreng Daging Kunyit", "price": 9.0, "section": "NASI GORENG"}, {"id": "i6", "name": "Nasi Goreng Kampung", "price": 8.0, "section": "NASI GORENG"}, {"id": "i7", "name": "Nasi Goreng Kampung Pataya", "price": 10.0, "section": "NASI GORENG"}, {"id": "i8", "name": "Nasi Goreng Cendawan", "price": 8.0, "section": "NASI GORENG"}, {"id": "i9", "name": "Nasi Goreng Kerabu", "price": 8.0, "section": "NASI GORENG"}, {"id": "i10", "name": "Nasi Goreng Ayam Merah", "price": 9.0, "section": "NASI GORENG"}, {"id": "i11", "name": "Nasi Goreng Daging Merah", "price": 9.0, "section": "NASI GORENG"}, {"id": "i12", "name": "Nasi Goreng Paprik", "price": 8.0, "section": "NASI GORENG"}, {"id": "i13", "name": "Nasi Goreng Paprik Campur", "price": 10.0, "section": "NASI GORENG"}, {"id": "i14", "name": "Nasi Goreng Paprik Seafood", "price": 10.0, "section": "NASI GORENG"}, {"id": "i15", "name": "Nasi Goreng Ikan Masin", "price": 8.0, "section": "NASI GORENG"}, {"id": "i16", "name": "Nasi Goreng Pataya", "price": 8.0, "section": "NASI GORENG"}, {"id": "i17", "name": "Nasi Goreng Sardin", "price": 8.0, "section": "NASI GORENG"}, {"id": "i18", "name": "Nasi Goreng Belacan", "price": 10.0, "section": "NASI GORENG"}, {"id": "i19", "name": "Nasi Goreng Seafood", "price": 11.0, "section": "NASI GORENG"}, {"id": "i20", "name": "Nasi Goreng U.S.A", "price": 12.0, "section": "NASI GORENG"}, {"id": "i21", "name": "Nasi Goreng Ayam Spicy", "price": 10.0, "section": "NASI GORENG"}, {"id": "i22", "name": "Nasi Goreng Pataya Seafood", "price": 10.0, "section": "NASI GORENG"}, {"id": "i23", "name": "Nasi Goreng Ayam Samseng", "price": 12.0, "section": "NASI GORENG"}, {"id": "i24", "name": "Nasi Goreng Daging Samseng", "price": 13.0, "section": "NASI GORENG"}, {"id": "i25", "name": "Nasi Goreng Ketam", "price": 18.0, "section": "NASI GORENG"}, {"id": "i26", "name": "Nasi Goreng Ikan Goreng", "price": 15.0, "section": "NASI GORENG"}, {"id": "i27", "name": "Goreng Biasa", "price": 8.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i28", "name": "Ladna", "price": 8.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i29", "name": "Hailam", "price": 8.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i30", "name": "Bandung", "price": 9.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i31", "name": "Tomyam", "price": 9.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i32", "name": "Sup", "price": 8.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i33", "name": "Pataya", "price": 10.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i34", "name": "Hong Kong", "price": 10.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i35", "name": "Kungfu", "price": 10.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i36", "name": "Boat Noodle Thai", "price": 10.0, "section": "MEE / BIHUN / K.TEOW"}, {"id": "i37", "name": "Sup Sayur", "price": 8.0, "section": "SUP"}, {"id": "i38", "name": "Sup Ayam", "price": 8.0, "section": "SUP"}, {"id": "i39", "name": "Sup Daging", "price": 9.0, "section": "SUP"}, {"id": "i40", "name": "Sup Cendawan", "price": 8.0, "section": "SUP"}, {"id": "i41", "name": "Sup Campur", "price": 10.0, "section": "SUP"}, {"id": "i42", "name": "Sup Ketam", "price": 18.0, "section": "SUP"}, {"id": "i43", "name": "Sup Tulang", "price": 15.0, "section": "SUP"}, {"id": "i44", "name": "Sup Ekor", "price": 18.0, "section": "SUP"}, {"id": "i45", "name": "Tomyam Poktek", "price": 28.0, "section": "TOMYAM"}, {"id": "i46", "name": "Tomyam Sayur", "price": 8.0, "section": "TOMYAM"}, {"id": "i47", "name": "Tomyam Ayam", "price": 8.0, "section": "TOMYAM"}, {"id": "i48", "name": "Tomyam Daging", "price": 9.0, "section": "TOMYAM"}, {"id": "i49", "name": "Tomyam Sotong", "price": 9.0, "section": "TOMYAM"}, {"id": "i50", "name": "Tomyam Udang", "price": 9.0, "section": "TOMYAM"}, {"id": "i51", "name": "Tomyam Seafood", "price": 9.0, "section": "TOMYAM"}, {"id": "i52", "name": "Tomyam Campur", "price": 10.0, "section": "TOMYAM"}, {"id": "i53", "name": "Tomyam Siakap", "price": 45.0, "section": "TOMYAM"}, {"id": "i54", "name": "Kailan Ikan Masin", "price": 7.0, "section": "SAYUR"}, {"id": "i55", "name": "Kangkung Belacan", "price": 7.0, "section": "SAYUR"}, {"id": "i56", "name": "Goreng Biasa", "price": 7.0, "section": "SAYUR"}, {"id": "i57", "name": "Campur", "price": 7.0, "section": "SAYUR"}, {"id": "i58", "name": "Taugeh", "price": 7.0, "section": "SAYUR"}, {"id": "i59", "name": "Kacang Panjang", "price": 7.0, "section": "SAYUR"}, {"id": "i60", "name": "Brokoli Udang", "price": 12.0, "section": "SAYUR"}, {"id": "i61", "name": "Pedas", "price": 9.0, "section": "UDANG / SOTONG"}, {"id": "i62", "name": "Merah", "price": 9.0, "section": "UDANG / SOTONG"}, {"id": "i63", "name": "Halia", "price": 9.0, "section": "UDANG / SOTONG"}, {"id": "i64", "name": "Kicap", "price": 9.0, "section": "UDANG / SOTONG"}, {"id": "i65", "name": "Paprik", "price": 9.0, "section": "UDANG / SOTONG"}, {"id": "i66", "name": "Phat Phet Thai", "price": 9.0, "section": "UDANG / SOTONG"}, {"id": "i67", "name": "Masam Manis", "price": 9.0, "section": "UDANG / SOTONG"}, {"id": "i68", "name": "Goreng Tepung", "price": 9.0, "section": "UDANG / SOTONG"}, {"id": "i69", "name": "Petai", "price": 10.0, "section": "UDANG / SOTONG"}, {"id": "i70", "name": "Stim Limau", "price": 18.0, "section": "UDANG / SOTONG"}, {"id": "i71", "name": "Udang Bakar", "price": 18.0, "section": "UDANG / SOTONG"}, {"id": "i72", "name": "Pedas", "price": 8.0, "section": "AYAM / DAGING"}, {"id": "i73", "name": "Merah", "price": 8.0, "section": "AYAM / DAGING"}, {"id": "i74", "name": "Halia", "price": 8.0, "section": "AYAM / DAGING"}, {"id": "i75", "name": "Kicap", "price": 8.0, "section": "AYAM / DAGING"}, {"id": "i76", "name": "Paprik", "price": 8.0, "section": "AYAM / DAGING"}, {"id": "i77", "name": "Goreng Kunyit", "price": 8.0, "section": "AYAM / DAGING"}, {"id": "i78", "name": "Phat Phet Thai", "price": 8.0, "section": "AYAM / DAGING"}, {"id": "i79", "name": "Petai", "price": 9.0, "section": "AYAM / DAGING"}, {"id": "i80", "name": "Gajus", "price": 14.0, "section": "AYAM / DAGING"}, {"id": "i81", "name": "Sup", "price": 18.0, "section": "KETAM"}, {"id": "i82", "name": "Pedas", "price": 18.0, "section": "KETAM"}, {"id": "i83", "name": "Merah", "price": 18.0, "section": "KETAM"}, {"id": "i84", "name": "Halia", "price": 18.0, "section": "KETAM"}, {"id": "i85", "name": "Kicap", "price": 18.0, "section": "KETAM"}, {"id": "i86", "name": "Paprik", "price": 18.0, "section": "KETAM"}, {"id": "i87", "name": "Masam Manis", "price": 18.0, "section": "KETAM"}, {"id": "i88", "name": "Petai", "price": 19.0, "section": "KETAM"}, {"id": "i89", "name": "Kari Thai", "price": 20.0, "section": "KETAM"}, {"id": "i90", "name": "Sup", "price": 12.0, "section": "LALA"}, {"id": "i91", "name": "Pedas", "price": 12.0, "section": "LALA"}, {"id": "i92", "name": "Merah", "price": 12.0, "section": "LALA"}, {"id": "i93", "name": "Halia", "price": 12.0, "section": "LALA"}, {"id": "i94", "name": "Kicap", "price": 12.0, "section": "LALA"}, {"id": "i95", "name": "Paprik", "price": 12.0, "section": "LALA"}, {"id": "i96", "name": "Masam Manis", "price": 12.0, "section": "LALA"}, {"id": "i97", "name": "Petai", "price": 13.0, "section": "LALA"}, {"id": "i98", "name": "Siakap", "price": 45.0, "section": "IKAN"}, {"id": "i99", "name": "Talapia", "price": 25.0, "section": "IKAN"}, {"id": "i100", "name": "Kembong", "price": 15.0, "section": "IKAN"}, {"id": "i101", "name": "Kerabu Nasi Kerabu", "price": 8.0, "section": "KERABU"}, {"id": "i102", "name": "Kerabu Ikan Bilis", "price": 8.0, "section": "KERABU"}, {"id": "i103", "name": "Kerabu Ayam", "price": 8.0, "section": "KERABU"}, {"id": "i104", "name": "Kerabu Daging", "price": 9.0, "section": "KERABU"}, {"id": "i105", "name": "Kerabu Mangga", "price": 10.0, "section": "KERABU"}, {"id": "i106", "name": "Kerabu Ayam Spicy", "price": 10.0, "section": "KERABU"}, {"id": "i107", "name": "Kerabu Maggi", "price": 10.0, "section": "KERABU"}, {"id": "i108", "name": "Kerabu Seafood", "price": 12.0, "section": "KERABU"}, {"id": "i109", "name": "Kerabu Sosej", "price": 8.0, "section": "KERABU"}, {"id": "i110", "name": "Kerabu Campur", "price": 12.0, "section": "KERABU"}, {"id": "i111", "name": "Kerabu Sotong", "price": 10.0, "section": "KERABU"}, {"id": "i112", "name": "Kerabu Kaki Ayam", "price": 14.0, "section": "KERABU"}, {"id": "i113", "name": "Kerabu Telur Ikan", "price": 14.0, "section": "KERABU"}, {"id": "i114", "name": "Kengsom Ayam", "price": 9.0, "section": "KENGSOM"}, {"id": "i115", "name": "Kengsom Daging", "price": 10.0, "section": "KENGSOM"}, {"id": "i116", "name": "Kengsom Udang", "price": 9.0, "section": "KENGSOM"}, {"id": "i117", "name": "Kengsom Ikan Kembong", "price": 15.0, "section": "KENGSOM"}, {"id": "i118", "name": "Kengsom Ikan Siakap", "price": 45.0, "section": "KENGSOM"}, {"id": "i119", "name": "Kengsom Ketam", "price": 18.0, "section": "KENGSOM"}, {"id": "i120", "name": "Tauhu Pad Kra Pau", "price": 15.0, "section": "PAD KRA PAU"}, {"id": "i121", "name": "Tauhu Sos Sizzling", "price": 15.0, "section": "PAD KRA PAU"}, {"id": "i122", "name": "Ayam", "price": 9.0, "section": "MASAK SAMSENG"}, {"id": "i123", "name": "Daging", "price": 10.0, "section": "MASAK SAMSENG"}, {"id": "i124", "name": "Puyuh", "price": 12.0, "section": "MASAK SAMSENG"}, {"id": "i125", "name": "Seafood", "price": 13.0, "section": "MASAK SAMSENG"}, {"id": "i126", "name": "Somtam Thai", "price": 10.0, "section": "SET SOMTAM"}, {"id": "i127", "name": "Somtam Mangga", "price": 10.0, "section": "SET SOMTAM"}, {"id": "i128", "name": "Somtam Buah", "price": 10.0, "section": "SET SOMTAM"}, {"id": "i129", "name": "Somtam Telur Masin", "price": 12.0, "section": "SET SOMTAM"}, {"id": "i130", "name": "Somtam Jagung", "price": 10.0, "section": "SET SOMTAM"}, {"id": "i131", "name": "Somtam Kerang", "price": 15.0, "section": "SET SOMTAM"}, {"id": "i132", "name": "Somtam Seafood", "price": 15.0, "section": "SET SOMTAM"}, {"id": "i133", "name": "Somtam Goreng", "price": 15.0, "section": "SET SOMTAM"}, {"id": "i134", "name": "Set Somtam Talam", "price": 110.0, "section": "SET SOMTAM TALAM"}, {"id": "i135", "name": "Keropok Keping", "price": 5.0, "section": "SNACK"}, {"id": "i136", "name": "Keropok Lekor", "price": 7.0, "section": "SNACK"}, {"id": "i137", "name": "Rojak Buah", "price": 7.0, "section": "SNACK"}, {"id": "i138", "name": "French Fries", "price": 7.0, "section": "SNACK"}, {"id": "i139", "name": "Roti Stim Sangkaya", "price": 8.0, "section": "SNACK"}, {"id": "i140", "name": "Cendawan Tepung", "price": 8.0, "section": "SNACK"}, {"id": "i141", "name": "Sotong Tepung", "price": 10.0, "section": "SNACK"}, {"id": "i142", "name": "Udang Tepung", "price": 10.0, "section": "SNACK"}, {"id": "i143", "name": "Donut Udang", "price": 12.0, "section": "SNACK"}, {"id": "i144", "name": "Tauhu Pad Kra Paw", "price": 12.0, "section": "SNACK"}, {"id": "i145", "name": "Nasi Bubur", "price": 7.0, "section": "SPECIAL"}, {"id": "i146", "name": "Chicken Chop", "price": 15.0, "section": "SPECIAL"}, {"id": "i147", "name": "Chicken Grill", "price": 15.0, "section": "SPECIAL"}, {"id": "i148", "name": "Lamb Chop", "price": 20.0, "section": "SPECIAL"}, {"id": "i149", "name": "Tomsep Campur", "price": 15.0, "section": "SPECIAL"}, {"id": "i150", "name": "Daging Harimau Menangis", "price": 15.0, "section": "SPECIAL"}, {"id": "i151", "name": "Sizzling Seafood Turbo", "price": 22.0, "section": "SPECIAL"}, {"id": "i152", "name": "Nasi Goreng CKE", "price": 18.0, "section": "SPECIAL"}, {"id": "i153", "name": "Pulut Mangga", "price": 10.0, "section": "SPECIAL"}, {"id": "i154", "name": "Maggi Celup", "price": 10.0, "section": "SPECIAL"}, {"id": "i155", "name": "Mee / Bihun / K.Teow Celup", "price": 10.0, "section": "SPECIAL"}, {"id": "i156", "name": "Shellout", "price": 49.0, "section": "SPECIAL"}, {"id": "i157", "name": "Set Nasi Shaw-wang", "price": 15.0, "section": "SPECIAL"}, {"id": "i158", "name": "Ikan Miang Pla Pau", "price": 45.0, "section": "SPECIAL"}, {"id": "i159", "name": "Pulut Ayam Goreng", "price": 12.0, "section": "SPECIAL"}, {"id": "i160", "name": "Kerang Turbo", "price": 19.0, "section": "SPECIAL"}, {"id": "i161", "name": "Seafood Turbo", "price": 25.0, "section": "SPECIAL"}, {"id": "i162", "name": "Pulut Ayam", "price": 12.0, "section": "MENU BERGAMBAR"}, {"id": "i163", "name": "Nasi Kaumok", "price": 12.0, "section": "MENU BERGAMBAR"}, {"id": "i164", "name": "Hormok Seafood", "price": 18.0, "section": "MENU BERGAMBAR"}, {"id": "i165", "name": "Telur Kuali", "price": 7.0, "section": "MENU BERGAMBAR"}, {"id": "i166", "name": "Roti Sangkaya", "price": 9.0, "section": "MENU BERGAMBAR"}, {"id": "i167", "name": "Seafood Kari Thai", "price": 22.0, "section": "MENU BERGAMBAR"}, {"id": "i168", "name": "Kari Ketam", "price": 20.0, "section": "MENU BERGAMBAR"}, {"id": "i169", "name": "Siakap Luyson", "price": 50.0, "section": "MENU BERGAMBAR"}, {"id": "i170", "name": "Nasi Ayam Spicy", "price": 12.0, "section": "MENU BERGAMBAR"}, {"id": "i171", "name": "SET A", "price": 75.0, "section": "MAKANAN SET"}, {"id": "i172", "name": "SET B", "price": 95.0, "section": "MAKANAN SET"}, {"id": "i173", "name": "SET C", "price": 125.0, "section": "MAKANAN SET"}, {"id": "i174", "name": "SET D", "price": 195.0, "section": "MAKANAN SET"}, {"id": "i175", "name": "SET PAD KRA PAW", "price": 13.0, "section": "MAKANAN SET"}, {"id": "i176", "name": "SET NASI SHAW-WANG", "price": 15.0, "section": "MAKANAN SET"}, {"id": "i177", "name": "SET NASI BUDU", "price": 15.0, "section": "MAKANAN SET"}, {"id": "i178", "name": "Milo Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i179", "name": "Milo Panas", "price": 3.5, "section": "MINUMAN"}, {"id": "i180", "name": "Milo Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i181", "name": "Nescafe Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i182", "name": "Nescafe Panas", "price": 3.5, "section": "MINUMAN"}, {"id": "i183", "name": "Nescafe Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i184", "name": "Neslo Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i185", "name": "Neslo Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i186", "name": "Neslo Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i187", "name": "Teh O Limau Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i188", "name": "Teh O Limau Panas", "price": 3.0, "section": "MINUMAN"}, {"id": "i189", "name": "Teh O Limau Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i190", "name": "Teh O Sejuk", "price": 3.0, "section": "MINUMAN"}, {"id": "i191", "name": "Teh O Panas", "price": 2.5, "section": "MINUMAN"}, {"id": "i192", "name": "Teh O Bungkus", "price": 3.5, "section": "MINUMAN"}, {"id": "i193", "name": "Teh O Laici Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i194", "name": "Teh O Laici Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i195", "name": "Teh O Laici Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i196", "name": "Teh O Lemon Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i197", "name": "Teh O Lemon Panas", "price": 3.5, "section": "MINUMAN"}, {"id": "i198", "name": "Teh O Lemon Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i199", "name": "Teh Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i200", "name": "Teh Panas", "price": 3.0, "section": "MINUMAN"}, {"id": "i201", "name": "Teh Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i202", "name": "Kopi Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i203", "name": "Kopi Panas", "price": 3.0, "section": "MINUMAN"}, {"id": "i204", "name": "Kopi Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i205", "name": "Kopi O Sejuk", "price": 3.0, "section": "MINUMAN"}, {"id": "i206", "name": "Kopi O Panas", "price": 2.5, "section": "MINUMAN"}, {"id": "i207", "name": "Kopi O Bungkus", "price": 3.5, "section": "MINUMAN"}, {"id": "i208", "name": "Barli Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i209", "name": "Barli Panas", "price": 2.5, "section": "MINUMAN"}, {"id": "i210", "name": "Barli Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i211", "name": "Sirap Sejuk", "price": 3.0, "section": "MINUMAN"}, {"id": "i212", "name": "Sirap Panas", "price": 2.5, "section": "MINUMAN"}, {"id": "i213", "name": "Sirap Bungkus", "price": 3.5, "section": "MINUMAN"}, {"id": "i214", "name": "Sirap Bandung Sejuk", "price": 3.0, "section": "MINUMAN"}, {"id": "i215", "name": "Sirap Bandung Panas", "price": 3.0, "section": "MINUMAN"}, {"id": "i216", "name": "Sirap Bandung Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i217", "name": "Sirap Laici Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i218", "name": "Sirap Laici Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i219", "name": "Sirap Laici Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i220", "name": "Sunquick Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i221", "name": "Sunquick Panas", "price": 3.0, "section": "MINUMAN"}, {"id": "i222", "name": "Sunquick Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i223", "name": "Limau Sejuk", "price": 3.0, "section": "MINUMAN"}, {"id": "i224", "name": "Limau Panas", "price": 2.5, "section": "MINUMAN"}, {"id": "i225", "name": "Limau Bungkus", "price": 3.5, "section": "MINUMAN"}, {"id": "i226", "name": "Limau Asam Boi Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i227", "name": "Limau Asam Boi Panas", "price": 2.5, "section": "MINUMAN"}, {"id": "i228", "name": "Limau Asam Boi Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i229", "name": "Tembikai Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i230", "name": "Tembikai Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i231", "name": "Tembikai Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i232", "name": "Tembikai Laici Sejuk", "price": 6.0, "section": "MINUMAN"}, {"id": "i233", "name": "Tembikai Laici Panas", "price": 5.0, "section": "MINUMAN"}, {"id": "i234", "name": "Tembikai Laici Bungkus", "price": 6.0, "section": "MINUMAN"}, {"id": "i235", "name": "Oren Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i236", "name": "Oren Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i237", "name": "Oren Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i238", "name": "Oren Susu Sejuk", "price": 6.0, "section": "MINUMAN"}, {"id": "i239", "name": "Oren Susu Panas", "price": 5.0, "section": "MINUMAN"}, {"id": "i240", "name": "Oren Susu Bungkus", "price": 6.0, "section": "MINUMAN"}, {"id": "i241", "name": "Carrot Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i242", "name": "Carrot Panas", "price": 3.5, "section": "MINUMAN"}, {"id": "i243", "name": "Carrot Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i244", "name": "Carrot Susu Sejuk", "price": 6.0, "section": "MINUMAN"}, {"id": "i245", "name": "Carrot Susu Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i246", "name": "Carrot Susu Bungkus", "price": 6.0, "section": "MINUMAN"}, {"id": "i247", "name": "Tomato Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i248", "name": "Tomato Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i249", "name": "Tomato Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i250", "name": "Tomato Susu Sejuk", "price": 6.0, "section": "MINUMAN"}, {"id": "i251", "name": "Tomato Susu Panas", "price": 5.0, "section": "MINUMAN"}, {"id": "i252", "name": "Tomato Susu Bungkus", "price": 6.0, "section": "MINUMAN"}, {"id": "i253", "name": "Nenas Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i254", "name": "Nenas Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i255", "name": "Nenas Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i256", "name": "Lemon Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i257", "name": "Lemon Panas", "price": 3.0, "section": "MINUMAN"}, {"id": "i258", "name": "Lemon Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i259", "name": "Epal Sejuk", "price": 5.0, "section": "MINUMAN"}, {"id": "i260", "name": "Epal Panas", "price": 4.0, "section": "MINUMAN"}, {"id": "i261", "name": "Epal Bungkus", "price": 5.0, "section": "MINUMAN"}, {"id": "i262", "name": "Epal Asam Boi Sejuk", "price": 6.0, "section": "MINUMAN"}, {"id": "i263", "name": "Epal Asam Boi Panas", "price": 5.0, "section": "MINUMAN"}, {"id": "i264", "name": "Epal Asam Boi Bungkus", "price": 6.0, "section": "MINUMAN"}, {"id": "i265", "name": "Extra Joss Anggur Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i266", "name": "Extra Joss Anggur Panas", "price": 3.0, "section": "MINUMAN"}, {"id": "i267", "name": "Extra Joss Anggur Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i268", "name": "Extra Joss Mangga Sejuk", "price": 4.0, "section": "MINUMAN"}, {"id": "i269", "name": "Extra Joss Mangga Panas", "price": 3.0, "section": "MINUMAN"}, {"id": "i270", "name": "Extra Joss Mangga Bungkus", "price": 4.5, "section": "MINUMAN"}, {"id": "i271", "name": "Greentea Sejuk", "price": 6.0, "section": "MINUMAN"}, {"id": "i272", "name": "Greentea Panas", "price": 5.0, "section": "MINUMAN"}, {"id": "i273", "name": "Greentea Bungkus", "price": 6.5, "section": "MINUMAN"}, {"id": "i274", "name": "Cappuccino", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i275", "name": "Mocha", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i276", "name": "Vanila", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i277", "name": "Keladi", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i278", "name": "Coklat", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i279", "name": "Coco", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i280", "name": "Mangga", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i281", "name": "Epal", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i282", "name": "Laici", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i283", "name": "Strawberi", "price": 8.0, "section": "AIS BLENDED"}, {"id": "i284", "name": "Mango Float", "price": 8.0, "section": "AIS BLENDED"}], "qrUrl": "https://drive.google.com/file/d/1lHUOeumqRHsqjFZDyo8Yr0VJ_e9CX--t/view?usp=drivesdk"};
 
   /* ---------- SHA-256 (PIN hashes are stored, never the PINs themselves) ---------- */
   function sha256(s) {
@@ -237,7 +257,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '{one} hari ini', kpi_done: 'Selesai hari ini', kpi_sales: 'Jualan hari ini', none: 'Tiada', hist: 'Sejarah selesai', hist_empty: 'Belum ada rekod selesai.',
       dine: 'MEJA', take: 'AMBIL SENDIRI', ago_now: 'baru sahaja', ago_min: '{n} min lalu', ago_hr: '{n} j lalu', note_lbl: 'Nota',
       pos_title: 'Ambil Order', pos_dine: 'Makan Sini (Meja #)', pos_take: 'Ambil Sendiri', pos_table: 'No. meja', pos_name: 'Nama pelanggan (pilihan)', pos_notes: 'Catatan order',
-      pos_empty: 'Belum ada item', pos_total: 'Jumlah', pos_send: '✅ Hantar Order ke Dapur', pos_sent: 'Order {id} dihantar ke dapur.', pos_e_items: 'Pilih sekurang-kurangnya satu item.', pos_e_table: 'Masukkan nombor meja.', pos_nomenu: 'Tiada menu.', pos_search: '🔍 Cari menu...', pos_all: 'Semua', pos_cart: 'Pesanan semasa', pos_more: 'Menunjukkan {n} item pertama. Guna carian atau pilih kategori.',
+      pos_empty: 'Belum ada item', pos_total: 'Jumlah', pos_send: '✅ Hantar Order ke Dapur', pos_sent: 'Order {id} dihantar ke dapur.', pos_e_items: 'Pilih sekurang-kurangnya satu item.', pos_e_table: 'Masukkan nombor meja.', pos_nomenu: 'Tiada menu.', pos_search: '🔍 Cari menu...', pos_all: 'Semua', pos_cart: 'Pesanan semasa', pos_more: 'Menunjukkan {n} item pertama. Guna carian atau pilih kategori.', btn_pay: '💳 Bayar / QR', btn_paid: '✅ Dibayar', btn_reprint: '🖨️ Cetak Semula Resit', yesterday: 'Semalam', btn_add: '➕ Tambah Menu', btn_cancel: '✖ Batal Order', cancelled: 'DIBATALKAN', tag_new: 'BARU', confirm_cancel: 'Batalkan order ini? Tindakan ini tidak boleh dibuat asal.', add_title: 'Tambah menu ke', add_confirm: '✅ Tambah ke Order', add_close: 'Tutup',
       item_note: '+ Nota item (pilihan)', item_note_ph: 'Nota untuk dapur...', p1: 'Kurang pedas', p2: 'Tanpa sayur', p3: 'Kurang manis',
       menu_title: 'Urus Menu', menu_cat: 'Kategori', menu_name: 'Nama item', menu_price: 'Harga (RM)', menu_img: 'URL gambar (pilihan)', menu_save: 'Simpan item', menu_update: 'Kemas kini item',
       menu_cancel: 'Batal', menu_edit: 'Ubah', menu_del: 'Padam', menu_list: 'Item tambahan pemilik', menu_static: 'Item asal laman web: {n} (diubah melalui admin).', menu_empty: 'Belum ada item tambahan.', menu_err: 'Isi nama item.', confirm_del: 'Padam item ini?',
@@ -246,7 +266,6 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       sheet_title: 'Google Sheets (Apps Script)', live_msg: 'Mod LIVE: papan ini membaca & menulis ke Google Sheet anda.', demo_msg: 'Mod DEMO: data contoh sahaja, disimpan dalam pelayar ini.',
       save_url: 'Simpan URL', test_url: 'Uji sambungan', demo_title: 'Data demo', demo_txt: 'Padam semua data contoh dan mulakan semula.', demo_reset: 'Reset data demo',
       sec_title: 'Keselamatan PIN', sec_txt: 'Dalam mod DEMO, PIN hanya mengunci paparan ini (disimpan sebagai cincang). Dalam mod LIVE, Google Sheet mengesahkan PIN di pelayan: Dapur hanya boleh ubah status Menunggu/Dimasak/Sedia, Staf hanya Selesai, dan RM tidak dihantar kepada mereka.',
-      btn_pay: '💳 Bayar / QR', btn_paid: '✅ Dibayar', btn_reprint: '🖨️ Cetak Semula Resit', yesterday: 'Semalam',
       saved: 'Disimpan.', sent_unknown: 'Dihantar (balasan tidak dapat disahkan).', no_conn: 'Tiada sambungan ke Google Sheet. Cuba lagi...', rejected: 'Sheet menolak PIN / ralat: ' },
     en: { lock_desc: 'Enter your 4-digit PIN. Owner, Kitchen and Staff each have their own PIN.', sid_label: 'Staff ID (optional, for Staff PIN)', sid_ph: 'Pick / type Staff ID', pin_wrong: 'Wrong PIN',
       role_owner: 'OWNER', role_kitchen: 'KITCHEN', role_staff: 'STAFF', role_ops: 'OPERATIONS', sound: '🔔 Sound', lock: '🔒 Lock / Switch role',
@@ -256,7 +275,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '{one} today', kpi_done: 'Completed today', kpi_sales: 'Sales today', none: 'None', hist: 'Completed history', hist_empty: 'No completed records yet.',
       dine: 'TABLE', take: 'TAKEAWAY', ago_now: 'just now', ago_min: '{n} min ago', ago_hr: '{n} h ago', note_lbl: 'Note',
       pos_title: 'Take Order', pos_dine: 'Dine-in (Table #)', pos_take: 'Takeaway', pos_table: 'Table no.', pos_name: 'Customer name (optional)', pos_notes: 'Order notes',
-      pos_empty: 'No items yet', pos_total: 'Total', pos_send: '✅ Send Order to Kitchen', pos_sent: 'Order {id} sent to the kitchen.', pos_e_items: 'Choose at least one item.', pos_e_table: 'Enter the table number.', pos_nomenu: 'No menu.', pos_search: '🔍 Search menu...', pos_all: 'All', pos_cart: 'Current order', pos_more: 'Showing the first {n} items. Use search or pick a category.',
+      pos_empty: 'No items yet', pos_total: 'Total', pos_send: '✅ Send Order to Kitchen', pos_sent: 'Order {id} sent to the kitchen.', pos_e_items: 'Choose at least one item.', pos_e_table: 'Enter the table number.', pos_nomenu: 'No menu.', pos_search: '🔍 Search menu...', pos_all: 'All', pos_cart: 'Current order', pos_more: 'Showing the first {n} items. Use search or pick a category.', btn_pay: '💳 Pay / QR', btn_paid: '✅ Paid', btn_reprint: '🖨️ Reprint Receipt', yesterday: 'Yesterday', btn_add: '➕ Add Items', btn_cancel: '✖ Cancel Order', cancelled: 'CANCELLED', tag_new: 'NEW', confirm_cancel: 'Cancel this order? This cannot be undone.', add_title: 'Add items to', add_confirm: '✅ Add to Order', add_close: 'Close',
       item_note: '+ Item note (optional)', item_note_ph: 'Note for the kitchen...', p1: 'Less spicy', p2: 'No vegetables', p3: 'Less sweet',
       menu_title: 'Manage Menu', menu_cat: 'Category', menu_name: 'Item name', menu_price: 'Price (RM)', menu_img: 'Image URL (optional)', menu_save: 'Save item', menu_update: 'Update item',
       menu_cancel: 'Cancel', menu_edit: 'Edit', menu_del: 'Delete', menu_list: 'Owner-added items', menu_static: 'Original website items: {n} (changed via admin).', menu_empty: 'No added items yet.', menu_err: 'Enter the item name.', confirm_del: 'Delete this item?',
@@ -265,7 +284,6 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       sheet_title: 'Google Sheets (Apps Script)', live_msg: 'LIVE mode: this board reads and writes your Google Sheet.', demo_msg: 'DEMO mode: sample data only, stored in this browser.',
       save_url: 'Save URL', test_url: 'Test connection', demo_title: 'Demo data', demo_txt: 'Delete all sample data and start over.', demo_reset: 'Reset demo data',
       sec_title: 'PIN security', sec_txt: 'In DEMO mode the PINs only lock this screen (stored hashed). In LIVE mode the Google Sheet verifies the PIN on the server: Kitchen can only move Waiting/Cooking/Ready, Staff can only press Complete, and RM figures are never sent to Kitchen (Owner and Staff see RM).',
-      btn_pay: '💳 Pay / QR', btn_paid: '✅ Paid', btn_reprint: '🖨️ Reprint Receipt', yesterday: 'Yesterday',
       saved: 'Saved.', sent_unknown: 'Sent (reply could not be confirmed).', no_conn: 'No connection to the Google Sheet. Retrying...', rejected: 'Sheet rejected the PIN / error: ' },
     th: { lock_desc: 'ใส่ PIN 4 หลัก เจ้าของ ครัว และพนักงานมี PIN แยกกัน', sid_label: 'Staff ID (ไม่บังคับ สำหรับ PIN พนักงาน)', sid_ph: 'เลือก / พิมพ์ Staff ID', pin_wrong: 'PIN ไม่ถูกต้อง',
       role_owner: 'เจ้าของ', role_kitchen: 'ครัว', role_staff: 'พนักงาน', role_ops: 'ปฏิบัติการ', sound: '🔔 เสียง', lock: '🔒 ล็อก / เปลี่ยนบทบาท',
@@ -275,12 +293,11 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '{one}วันนี้', kpi_done: 'เสร็จสิ้นวันนี้', kpi_sales: 'ยอดขายวันนี้', none: 'ไม่มี', hist: 'ประวัติที่เสร็จสิ้น', hist_empty: 'ยังไม่มีรายการที่เสร็จสิ้น',
       dine: 'โต๊ะ', take: 'รับกลับบ้าน', ago_now: 'เมื่อสักครู่', ago_min: '{n} นาทีที่แล้ว', ago_hr: '{n} ชม.ที่แล้ว', note_lbl: 'หมายเหตุ',
       pos_title: 'รับออเดอร์', pos_dine: 'ทานที่ร้าน (โต๊ะ #)', pos_take: 'รับกลับบ้าน', pos_table: 'หมายเลขโต๊ะ', pos_name: 'ชื่อลูกค้า (ไม่บังคับ)', pos_notes: 'หมายเหตุออเดอร์',
-      pos_empty: 'ยังไม่มีรายการ', pos_total: 'รวม', pos_send: '✅ ส่งออเดอร์เข้าครัว', pos_sent: 'ส่งออเดอร์ {id} เข้าครัวแล้ว', pos_e_items: 'เลือกอย่างน้อยหนึ่งรายการ', pos_e_table: 'ใส่หมายเลขโต๊ะ', pos_nomenu: 'ไม่มีเมนู', pos_search: '🔍 ค้นหาเมนู...', pos_all: 'ทั้งหมด', pos_cart: 'ออเดอร์ปัจจุบัน', pos_more: 'แสดง {n} รายการแรก ใช้ค้นหาหรือเลือกหมวดหมู่',
+      pos_empty: 'ยังไม่มีรายการ', pos_total: 'รวม', pos_send: '✅ ส่งออเดอร์เข้าครัว', pos_sent: 'ส่งออเดอร์ {id} เข้าครัวแล้ว', pos_e_items: 'เลือกอย่างน้อยหนึ่งรายการ', pos_e_table: 'ใส่หมายเลขโต๊ะ', pos_nomenu: 'ไม่มีเมนู', pos_search: '🔍 ค้นหาเมนู...', pos_all: 'ทั้งหมด', pos_cart: 'ออเดอร์ปัจจุบัน', pos_more: 'แสดง {n} รายการแรก ใช้ค้นหาหรือเลือกหมวดหมู่', btn_pay: '💳 ชำระเงิน / QR', btn_paid: '✅ ชำระแล้ว', btn_reprint: '🖨️ พิมพ์ใบเสร็จซ้ำ', yesterday: 'เมื่อวาน', btn_add: '➕ เพิ่มเมนู', btn_cancel: '✖ ยกเลิกออเดอร์', cancelled: 'ยกเลิกแล้ว', tag_new: 'ใหม่', confirm_cancel: 'ยกเลิกออเดอร์นี้? ไม่สามารถย้อนกลับได้', add_title: 'เพิ่มเมนูใน', add_confirm: '✅ เพิ่มในออเดอร์', add_close: 'ปิด',
       item_note: '+ หมายเหตุรายการ (ไม่บังคับ)', item_note_ph: 'หมายเหตุถึงครัว...', p1: 'เผ็ดน้อย', p2: 'ไม่ใส่ผัก', p3: 'หวานน้อย',
       menu_title: 'จัดการเมนู', menu_cat: 'หมวดหมู่', menu_name: 'ชื่อรายการ', menu_price: 'ราคา (RM)', menu_img: 'URL รูปภาพ (ไม่บังคับ)', menu_save: 'บันทึกรายการ', menu_update: 'อัปเดตรายการ',
       menu_cancel: 'ยกเลิก', menu_edit: 'แก้ไข', menu_del: 'ลบ', menu_list: 'รายการที่เจ้าของเพิ่ม', menu_static: 'รายการเดิมของเว็บไซต์: {n} (แก้ไขผ่านแอดมิน)', menu_empty: 'ยังไม่มีรายการเพิ่ม', menu_err: 'ใส่ชื่อรายการ', confirm_del: 'ลบรายการนี้?',
       staff_title: 'จัดการพนักงาน (Staff ID)', staff_id: 'Staff ID', staff_name: 'ชื่อ', staff_save: 'บันทึกพนักงาน', staff_empty: 'ยังไม่มี Staff ID', staff_err: 'ใส่ Staff ID และชื่อ',
-      btn_pay: '💳 ชำระเงิน / QR', btn_paid: '✅ ชำระแล้ว', btn_reprint: '🖨️ พิมพ์ใบเสร็จซ้ำ', yesterday: 'เมื่อวาน',
       pins_title: 'PIN ที่ตั้งไว้', pin_owner: 'เจ้าของ', pin_kitchen: 'ครัว', pin_staff: 'พนักงาน' },
     zh: { lock_desc: '请输入 4 位 PIN。老板、厨房和员工各有独立 PIN。', sid_label: '员工编号（选填，员工 PIN 使用）', sid_ph: '选择 / 输入员工编号', pin_wrong: 'PIN 错误',
       role_owner: '老板', role_kitchen: '厨房', role_staff: '员工', role_ops: '营运', sound: '🔔 声音', lock: '🔒 锁定 / 切换角色',
@@ -290,12 +307,11 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '今日{one}', kpi_done: '今日已完成', kpi_sales: '今日销售额', none: '无', hist: '已完成记录', hist_empty: '暂无已完成记录。',
       dine: '桌', take: '自取', ago_now: '刚刚', ago_min: '{n} 分钟前', ago_hr: '{n} 小时前', note_lbl: '备注',
       pos_title: '下单', pos_dine: '堂食（桌号 #）', pos_take: '自取', pos_table: '桌号', pos_name: '顾客姓名（选填）', pos_notes: '订单备注',
-      pos_empty: '尚无项目', pos_total: '合计', pos_send: '✅ 送单到厨房', pos_sent: '订单 {id} 已送到厨房。', pos_e_items: '请至少选择一个项目。', pos_e_table: '请输入桌号。', pos_nomenu: '没有菜单。', pos_search: '🔍 搜索菜单...', pos_all: '全部', pos_cart: '当前订单', pos_more: '显示前 {n} 项。请使用搜索或选择分类。',
+      pos_empty: '尚无项目', pos_total: '合计', pos_send: '✅ 送单到厨房', pos_sent: '订单 {id} 已送到厨房。', pos_e_items: '请至少选择一个项目。', pos_e_table: '请输入桌号。', pos_nomenu: '没有菜单。', pos_search: '🔍 搜索菜单...', pos_all: '全部', pos_cart: '当前订单', pos_more: '显示前 {n} 项。请使用搜索或选择分类。', btn_pay: '💳 付款 / QR', btn_paid: '✅ 已付款', btn_reprint: '🖨️ 重印收据', yesterday: '昨天', btn_add: '➕ 加菜', btn_cancel: '✖ 取消订单', cancelled: '已取消', tag_new: '新', confirm_cancel: '确定取消此订单？此操作无法撤销。', add_title: '为订单加菜', add_confirm: '✅ 加入订单', add_close: '关闭',
       item_note: '+ 单品备注（选填）', item_note_ph: '给厨房的备注...', p1: '少辣', p2: '不要蔬菜', p3: '少甜',
       menu_title: '管理菜单', menu_cat: '分类', menu_name: '项目名称', menu_price: '价格 (RM)', menu_img: '图片网址（选填）', menu_save: '保存项目', menu_update: '更新项目',
       menu_cancel: '取消', menu_edit: '编辑', menu_del: '删除', menu_list: '老板新增的项目', menu_static: '网站原有项目：{n}（请通过后台修改）', menu_empty: '尚无新增项目。', menu_err: '请输入项目名称。', confirm_del: '删除此项目？',
       staff_title: '管理员工（员工编号）', staff_id: '员工编号', staff_name: '姓名', staff_save: '保存员工', staff_empty: '尚无员工编号。', staff_err: '请输入员工编号和姓名。',
-      btn_pay: '💳 付款 / QR', btn_paid: '✅ 已付款', btn_reprint: '🖨️ 重印收据', yesterday: '昨天',
       pins_title: '已设置的 PIN', pin_owner: '老板', pin_kitchen: '厨房', pin_staff: '员工' },
     id: { lock_desc: 'Masukkan PIN 4 digit. Pemilik, Dapur, dan Staf punya PIN masing-masing.', sid_label: 'Staff ID (opsional, untuk PIN Staf)', sid_ph: 'Pilih / ketik Staff ID', pin_wrong: 'PIN salah',
       role_owner: 'PEMILIK', role_kitchen: 'DAPUR', role_staff: 'STAF', role_ops: 'OPERASIONAL', sound: '🔔 Suara', lock: '🔒 Kunci / Ganti peran',
@@ -305,12 +321,11 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       kpi_today: '{one} hari ini', kpi_done: 'Selesai hari ini', kpi_sales: 'Penjualan hari ini', none: 'Kosong', hist: 'Riwayat selesai', hist_empty: 'Belum ada catatan selesai.',
       dine: 'MEJA', take: 'BAWA PULANG', ago_now: 'baru saja', ago_min: '{n} mnt lalu', ago_hr: '{n} jam lalu', note_lbl: 'Catatan',
       pos_title: 'Ambil Pesanan', pos_dine: 'Makan di Sini (Meja #)', pos_take: 'Bawa Pulang', pos_table: 'No. meja', pos_name: 'Nama pelanggan (opsional)', pos_notes: 'Catatan pesanan',
-      pos_empty: 'Belum ada item', pos_total: 'Total', pos_send: '✅ Kirim Pesanan ke Dapur', pos_sent: 'Pesanan {id} dikirim ke dapur.', pos_e_items: 'Pilih setidaknya satu item.', pos_e_table: 'Masukkan nomor meja.', pos_nomenu: 'Tidak ada menu.', pos_search: '🔍 Cari menu...', pos_all: 'Semua', pos_cart: 'Pesanan saat ini', pos_more: 'Menampilkan {n} item pertama. Gunakan pencarian atau pilih kategori.',
+      pos_empty: 'Belum ada item', pos_total: 'Total', pos_send: '✅ Kirim Pesanan ke Dapur', pos_sent: 'Pesanan {id} dikirim ke dapur.', pos_e_items: 'Pilih setidaknya satu item.', pos_e_table: 'Masukkan nomor meja.', pos_nomenu: 'Tidak ada menu.', pos_search: '🔍 Cari menu...', pos_all: 'Semua', pos_cart: 'Pesanan saat ini', pos_more: 'Menampilkan {n} item pertama. Gunakan pencarian atau pilih kategori.', btn_pay: '💳 Bayar / QR', btn_paid: '✅ Lunas', btn_reprint: '🖨️ Cetak Ulang Struk', yesterday: 'Kemarin', btn_add: '➕ Tambah Menu', btn_cancel: '✖ Batalkan Order', cancelled: 'DIBATALKAN', tag_new: 'BARU', confirm_cancel: 'Batalkan pesanan ini? Tindakan ini tidak dapat dibatalkan.', add_title: 'Tambah menu ke', add_confirm: '✅ Tambah ke Pesanan', add_close: 'Tutup',
       item_note: '+ Catatan item (opsional)', item_note_ph: 'Catatan untuk dapur...', p1: 'Kurang pedas', p2: 'Tanpa sayur', p3: 'Kurang manis',
       menu_title: 'Kelola Menu', menu_cat: 'Kategori', menu_name: 'Nama item', menu_price: 'Harga (RM)', menu_img: 'URL gambar (opsional)', menu_save: 'Simpan item', menu_update: 'Perbarui item',
       menu_cancel: 'Batal', menu_edit: 'Ubah', menu_del: 'Hapus', menu_list: 'Item tambahan pemilik', menu_static: 'Item asli situs: {n} (ubah lewat admin).', menu_empty: 'Belum ada item tambahan.', menu_err: 'Isi nama item.', confirm_del: 'Hapus item ini?',
       staff_title: 'Kelola Staf (Staff ID)', staff_id: 'Staff ID', staff_name: 'Nama', staff_save: 'Simpan staf', staff_empty: 'Belum ada Staff ID.', staff_err: 'Isi Staff ID dan nama.',
-      btn_pay: '💳 Bayar / QR', btn_paid: '✅ Lunas', btn_reprint: '🖨️ Cetak Ulang Struk', yesterday: 'Kemarin',
       pins_title: 'PIN yang ditetapkan', pin_owner: 'Pemilik', pin_kitchen: 'Dapur', pin_staff: 'Staf' }
   };
   var FALLBACK = { ms: 'ms', en: 'ms', th: 'en', zh: 'en', id: 'ms' };
@@ -362,11 +377,20 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     } catch (e) { return { owner: ownerPin, kitchen: '', staff: '' }; }
   }
   function allowed(from, to) {
+    if (from === 'CANCELLED' || (from === 'COMPLETED' && to === 'CANCELLED')) return false;
     if (role === 'owner') return true;
-    if (role === 'kitchen') return from !== 'COMPLETED' && to !== 'COMPLETED';
-    if (role === 'staff') return from === 'READY' && to === 'COMPLETED';
+    if (role === 'kitchen') return from !== 'COMPLETED' && to !== 'COMPLETED' && to !== 'CANCELLED';
+    if (role === 'staff') return (from === 'READY' && to === 'COMPLETED') || to === 'CANCELLED';
     return false;
   }
+  var paidMap = {};
+  try { paidMap = JSON.parse(localStorage.getItem('paid_' + CFG.slug) || '{}'); } catch (e) { paidMap = {}; }
+  function markPaidLocal(id, method) {
+    paidMap[id] = method || 'PAID';
+    try { localStorage.setItem('paid_' + CFG.slug, JSON.stringify(paidMap)); } catch (e) { /* ignore */ }
+  }
+  function isPaid(o) { return Boolean(o.paid || paidMap[o.id] || o.status === 'COMPLETED'); }     /* server flag, this device, or handed over */
+  function payMethodOf(o) { return o.payment_method || paidMap[o.id] || 'PAID'; }
   function money(n) { return 'RM' + Number(n || 0).toFixed(2); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function btn(cls, text, fn) { var b = el('button', cls, text); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; }
@@ -582,7 +606,9 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     if (o.type === 'order') {
       var ul = el('ul');
       (o.items || []).forEach(function (it) {
-        var li = el('li', '', it.qty + 'x ' + it.name);
+        var li = el('li');
+        if (it.added) li.appendChild(el('span', 'newtag', t('tag_new')));
+        li.appendChild(document.createTextNode(it.qty + 'x ' + it.name));
         if (it.note) { li.appendChild(el('br')); li.appendChild(el('span', 'inote', '↳ ' + t('note_lbl') + ': ' + it.note)); }
         ul.appendChild(li);
       });
@@ -596,12 +622,14 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     return box;
   }
   function card(o, withActions) {
+    var cancelled = o.status === 'CANCELLED';
     var dine = o.type === 'order' && o.how === 'dinein', take = o.type === 'order' && o.how !== 'dinein';
-    var c = el('div', 'card' + (dine ? ' dine' : take ? ' take' : ''));
+    var c = el('div', 'card' + (dine ? ' dine' : take ? ' take' : '') + (cancelled ? ' cancelled' : ''));
     var top = el('div', 'top'), tl = el('div', 'tl');
     tl.appendChild(el('span', 'oid', o.id));
     if (dine) tl.appendChild(el('span', 'tbadge', '(' + t('dine') + ' ' + (o.table || '-') + ')'));
     else if (take) tl.appendChild(el('span', 'tbadge tk', '(' + t('take') + ')'));
+    if (cancelled) tl.appendChild(el('span', 'tbadge tk', '✖ ' + t('cancelled')));
     top.appendChild(tl);
     top.appendChild(role !== 'kitchen' ? el('span', 'tot', money(o.total)) : el('span', 'tot mask', 'RM ••••'));
     c.appendChild(top);
@@ -613,19 +641,15 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       if (NEXT[o.status]) { var nb = btn('btn sm go', t(ACT[o.status]), function () { setStatus(o.id, NEXT[o.status]); }); nb.disabled = !allowed(o.status, NEXT[o.status]); row.appendChild(nb); }
       c.appendChild(row);
     }
-    if (role !== 'kitchen' && o.type === 'order') {
-      var rowPay = el('div', 'acts');
-      var isPaid = Boolean(paidMap[o.id]) || o.status === 'COMPLETED';
-      if (isPaid) {
-        var paidBtn = btn('btn sm', t('btn_paid'), null);
-        paidBtn.disabled = true;
-        paidBtn.style.cssText = 'background:#16a34a;color:#fff;opacity:1';
-        rowPay.appendChild(paidBtn);
-        rowPay.appendChild(btn('btn ghost sm', t('btn_reprint'), function () {
-          openReceiptPreview(o, paidMap[o.id] || 'PAID');
-        }));
+    if (role !== 'kitchen' && o.type === 'order' && !cancelled) {        /* Owner + Staff */
+      var rowPay = el('div', 'acts pay');
+      if (isPaid(o)) {
+        var paidBtn = btn('btn sm paid', t('btn_paid'), null); paidBtn.disabled = true; rowPay.appendChild(paidBtn);
+        rowPay.appendChild(btn('btn ghost sm', t('btn_reprint'), function () { openReceiptPreview(o, payMethodOf(o)); }));
       } else {
         rowPay.appendChild(btn('btn ghost sm', t('btn_pay'), function () { openPaymentModal(o); }));
+        if (withActions && isFood) rowPay.appendChild(btn('btn ghost sm', t('btn_add'), function () { openAddModal(o); }));
+        if (withActions) rowPay.appendChild(btn('btn ghost sm warn', t('btn_cancel'), function () { cancelOrder(o); }));
       }
       c.appendChild(rowPay);
     }
@@ -636,9 +660,9 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   function render() {
     if (!role) return;
     var owner = role === 'owner';
-    var today = orders.filter(function (o) { return sameDay(o.created_at); });
+    var today = orders.filter(function (o) { return sameDay(o.created_at) && o.status !== 'CANCELLED'; });
     var by = function (s) { return orders.filter(function (o) { return o.status === s; }).sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); }); };
-    var P = by('PENDING_PAYMENT'), G = by('IN_PROGRESS'), R = by('READY'), D = by('COMPLETED');
+    var P = by('PENDING_PAYMENT'), G = by('IN_PROGRESS'), R = by('READY'), D = by('COMPLETED'), X = by('CANCELLED');
     var ids = {}; orders.forEach(function (o) { ids[o.id] = 1; });
     if (knownIds) { var fresh = P.some(function (o) { return !knownIds[o.id]; }); if (fresh) chime(); }
     knownIds = ids;
@@ -667,10 +691,11 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     pane.appendChild(cols);
     if (liveMsg) pane.appendChild(el('div', 'msg err', liveMsg));
     if (role !== 'kitchen') {
+      var H = D.concat(X).sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
       var hd = document.createElement('details'); hd.className = 'col'; hd.style.marginTop = '14px'; hd.open = !collapsed.hist;
-      var hs = document.createElement('summary'); hs.appendChild(el('span', '', t('hist'))); hs.appendChild(el('span', 'cnt', String(D.length))); hd.appendChild(hs);
-      var wrap = el('div', 'hist'); D.slice().reverse().forEach(function (o) { wrap.appendChild(card(o, false)); });
-      if (!D.length) wrap.appendChild(el('div', 'empty', t('hist_empty')));
+      var hs = document.createElement('summary'); hs.appendChild(el('span', '', t('hist'))); hs.appendChild(el('span', 'cnt', String(H.length))); hd.appendChild(hs);
+      var wrap = el('div', 'hist'); H.forEach(function (o) { wrap.appendChild(card(o, false)); });
+      if (!H.length) wrap.appendChild(el('div', 'empty', t('hist_empty')));
       hd.appendChild(wrap);
       hd.addEventListener('toggle', function () { collapsed.hist = !hd.open; });
       pane.appendChild(hd);
@@ -943,6 +968,93 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   var activePayOrder = null, activePayMethod = 'CASH';
   function escH(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
+  /* ---------- Tambah Menu: add dishes to an order that is already on the board ---------- */
+  var addOrder = null, addCart = {}, addNotes = {}, addOpen = {}, addSec = '', addQ = '';
+  function openAddModal(o) {
+    if (!isFood || isPaid(o) || o.status === 'COMPLETED' || o.status === 'CANCELLED') return;
+    addOrder = o; addCart = {}; addNotes = {}; addOpen = {}; addQ = '';
+    $('#am-msg').textContent = '';
+    loadMenu(function () { buildAddModal(); $('#add-modal').hidden = false; });
+  }
+  function buildAddModal() {
+    var o = addOrder, menu = allMenu(), secs = [], pills = [], AM_CAP = 100;
+    $('#am-title').textContent = t('add_title') + ' ' + o.id + (o.how === 'dinein' && o.table ? ' · ' + t('dine') + ' ' + o.table : '');
+    menu.forEach(function (it) { if (secs.indexOf(it.section) < 0) secs.push(it.section); });
+    if (addSec !== 'ALL' && secs.indexOf(addSec) < 0) addSec = secs[0] || 'ALL';
+    var q = $('#am-q'), bar = $('#am-pills'), list = $('#am-list'), cartBox = $('#am-cart');
+    q.value = ''; q.placeholder = t('pos_search'); bar.innerHTML = '';
+    $('#am-cart-h').textContent = t('pos_cart');
+    $('#am-confirm').textContent = t('add_confirm'); $('#am-close').textContent = t('add_close');
+    [['ALL', t('pos_all') + ' (' + menu.length + ')']].concat(secs.map(function (s) { return [s, s]; })).forEach(function (pair) {
+      var pb = btn('pos-pill', pair[1], function () { addSec = pair[0]; addQ = ''; q.value = ''; drawList(); });
+      pills.push({ key: pair[0], b: pb }); bar.appendChild(pb);
+    });
+    function setQty(id, v) {
+      if (v > 0) addCart[id] = Math.min(99, v); else { delete addCart[id]; delete addNotes[id]; delete addOpen[id]; }
+      drawList(); drawCart();
+    }
+    function qtyBox(it) {
+      var qt = el('div', 'qty');
+      qt.appendChild(btn('', '−', function () { setQty(it.id, (addCart[it.id] || 0) - 1); }));
+      qt.appendChild(el('b', '', String(addCart[it.id] || 0)));
+      qt.appendChild(btn('plus', '+', function () { setQty(it.id, (addCart[it.id] || 0) + 1); }));
+      return qt;
+    }
+    function drawList() {
+      var qL = (addQ || '').trim().toLowerCase();
+      pills.forEach(function (pb) { pb.b.setAttribute('aria-pressed', (!qL && addSec === pb.key) ? 'true' : 'false'); });
+      var vis = menu.filter(function (it) {
+        if (qL) return it.name.toLowerCase().indexOf(qL) > -1 || it.section.toLowerCase().indexOf(qL) > -1;
+        return addSec === 'ALL' || it.section === addSec;
+      });
+      list.innerHTML = '';
+      vis.slice(0, AM_CAP).forEach(function (it) {
+        var row = el('div', 'prow'), nm = el('div', 'pn', it.name);
+        nm.appendChild(el('small', '', it.price == null ? '' : money(it.price)));
+        row.appendChild(nm); row.appendChild(qtyBox(it)); list.appendChild(row);
+      });
+      if (!vis.length) list.appendChild(el('div', 'empty', t('none')));
+      if (vis.length > AM_CAP) list.appendChild(el('div', 'msg', tf('pos_more', { n: AM_CAP })));
+    }
+    function drawCart() {
+      cartBox.innerHTML = ''; var n = 0, total = 0;
+      menu.forEach(function (it) {
+        var qn = addCart[it.id] || 0; if (!qn) return; n += qn; total += qn * (it.price || 0);
+        var row = el('div', 'prow'), nm = el('div', 'pn', it.name);
+        nm.appendChild(el('small', '', it.price == null ? '' : money(it.price) + ' × ' + qn + ' = ' + money(it.price * qn)));
+        row.appendChild(nm); row.appendChild(qtyBox(it)); cartBox.appendChild(row);
+        cartBox.appendChild(btn('ntg', addNotes[it.id] ? '📝 ' + addNotes[it.id] : t('item_note'), function () { addOpen[it.id] = !addOpen[it.id]; drawCart(); }));
+        if (addOpen[it.id]) cartBox.appendChild(noteBox(addNotes, it.id));
+      });
+      if (!n) cartBox.appendChild(el('div', 'empty', t('pos_empty')));
+      else cartBox.appendChild(el('div', 'msg', t('pos_total') + ': ' + money(total)));
+    }
+    q.oninput = function () { addQ = q.value; drawList(); };
+    $('#am-close').onclick = function () { $('#add-modal').hidden = true; addOrder = null; };
+    $('#am-confirm').onclick = function () {
+      var items = [];
+      menu.forEach(function (it) {
+        var qn = addCart[it.id]; if (!qn) return;
+        items.push({ name: it.name, qty: qn, price: it.price, note: (addNotes[it.id] || '').trim().slice(0, 150), added: true });
+      });
+      if (!items.length) { $('#am-msg').textContent = t('pos_e_items'); return; }
+      o.items = (o.items || []).concat(items);
+      o.total = Math.round(o.items.reduce(function (s, it) { return s + (it.price || 0) * it.qty; }, 0) * 100) / 100;
+      if (o.status === 'READY') o.status = 'IN_PROGRESS';          /* back to the kitchen: they must see the new dishes */
+      $('#add-modal').hidden = true; addOrder = null;
+      if (isLive()) post({ action: 'update_order', pin: pin, id: o.id, add_items: items }, function (d) { if (d && d.ok === false) liveMsg = t('rejected') + (d.error || '?'); refresh(); });
+      else saveDemo();
+      render();
+    };
+    drawList(); drawCart();
+  }
+
+  function cancelOrder(o) {
+    if (isPaid(o) || !allowed(o.status, 'CANCELLED')) return;
+    if (!window.confirm(t('confirm_cancel'))) return;
+    setStatus(o.id, 'CANCELLED');
+  }
+
   function openPaymentModal(o) {
     activePayOrder = o;
     $('#pm-title').textContent = 'Bayaran ' + o.id + (o.table ? ' · Meja ' + o.table : '');
@@ -982,16 +1094,9 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     return doc;
   }
 
-  var paidMap = {};
-  try { paidMap = JSON.parse(localStorage.getItem('paid_' + CFG.slug) || '{}'); } catch (e) {}
-  function markPaidLocal(id, method) {
-    paidMap[id] = method || 'PAID';
-    try { localStorage.setItem('paid_' + CFG.slug, JSON.stringify(paidMap)); } catch (e) {}
-  }
-
   function openReceiptPreview(o, method) {
     activePayOrder = o;
-    activePayMethod = method || paidMap[o.id] || 'PAID';
+    activePayMethod = method || payMethodOf(o);
     var lines = [
       '<strong>' + escH(CFG.name) + '</strong>',
       'No: ' + escH(o.id) + ' · Bayaran: <strong>' + escH(activePayMethod) + '</strong>',
@@ -1014,7 +1119,10 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     var o = activePayOrder;
     $('#pay-modal').hidden = true;
     markPaidLocal(o.id, method);
-    if (o.status === 'READY') setStatus(o.id, 'COMPLETED');
+    o.paid = true; o.payment_method = method;
+    if (isLive()) post({ action: 'pay', id: o.id, method: method, pin: pin }, function () { /* older scripts ignore it: this device still remembers */ });
+    /* paying only hands the order over when it is READY; an order still in the kitchen must stay on the board */
+    if (o.status === 'READY') setStatus(o.id, 'COMPLETED'); else if (!isLive()) saveDemo();
     render();
     openReceiptPreview(o, method);
   }
