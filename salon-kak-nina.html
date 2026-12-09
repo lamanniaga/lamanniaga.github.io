@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Salon Kak Nina - Taman Molek, Johor Bahru, Johor</title>
-<meta name="description" content="Potong, warna dan rawat rambut dengan penuh perhatian dalam suasana santai dan selesa di Taman Molek, Johor Bahru.">
+<meta name="description" content="Salon Kak Nina di Taman Molek sedia menyerlahkan gaya anda dengan khidmat dandanan serta rawatan rambut yang teliti dan selesa.">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#8c4a60">
+<meta name="theme-color" content="#9e476a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
@@ -72,88 +72,6 @@ body.zb-storefront #order .sec-sub{display:none}
 .row2 input{flex:1;margin:0}
 body.cashier .promo{opacity:.95}
 
-/* ---- shared: photo placeholder, category icons, "Add" button states ---- */
-.m-img.ph{display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;background:linear-gradient(135deg,var(--surface),var(--border));user-select:none}
-@supports(background:color-mix(in srgb,red 10%,white)){.m-img.ph{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 18%,var(--surface)),color-mix(in srgb,var(--primary) 6%,var(--surface)))}}
-.pill .pi,.pill .cnt{display:none}
-.menu-row .q-plus{display:inline-flex;align-items:center;justify-content:center}
-
-/* T1: ZestBite Clean Light Dashboard */
-body.tpl-T1{--bg:#f4f6fa;--surface:#ffffff;--border:#e6e9f0;--muted:#6b7280;background:#f4f6fa}
-body.tpl-T1 .nav{background:#fff}
-body.tpl-T1 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(min-width:1100px){body.tpl-T1 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-body.tpl-T1 .menu-row{border-radius:18px;box-shadow:0 4px 14px rgba(15,23,42,.05);border:0;background:#fff;padding:10px}
-body.tpl-T1 .menu-row .m-img{height:112px;border-radius:14px}
-body.tpl-T1 .menu-row .m-img.ph{font-size:40px}
-body.tpl-T1 .menu-row h3{font-size:15px;margin:2px 0 0}
-body.tpl-T1 .menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
-body.tpl-T1 .menu-row .price{color:var(--primary);font-weight:800;font-size:15px}
-body.tpl-T1 .menu-row:not(.in) .q-minus,body.tpl-T1 .menu-row:not(.in) .q-n{display:none}
-body.tpl-T1 .menu-row:not(.in) .q-plus{width:auto;height:30px;padding:0 14px;border-radius:9px;font-size:0}
-body.tpl-T1 .menu-row:not(.in) .q-plus::before{content:attr(data-add);font:700 13px var(--font-body)}
-body.tpl-T1 #mn-q{border:0;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.05)}
-body.tpl-T1 .pills{gap:10px;padding:4px 2px 10px}
-body.tpl-T1 .pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:78px;min-height:82px;padding:10px 12px;border:0;border-radius:14px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.04);font-size:12.5px}
-body.tpl-T1 .pill .pi{display:block;font-size:26px;line-height:1}
-body.tpl-T1 .pill[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);box-shadow:0 8px 18px rgba(0,0,0,.18)}
-body.tpl-T1 .menu-sec{font-size:18px}
-
-/* T2: EMBER Editorial Café (Warm Cream + Serif + Full-Bleed Top Photo) */
-body.tpl-T2{--bg:#f7f3eb;--surface:#efe9dd;--text:#1c1917;--muted:#78716c;--border:#e2d9c8}
-body.tpl-T2 h1,body.tpl-T2 h2,body.tpl-T2 h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:0}
-body.tpl-T2 .promo{background:#1c2b24;color:#f7f3eb}
-body.tpl-T2 .zb-right{background:#fffdf9}
-body.tpl-T2 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media(min-width:1100px){body.tpl-T2 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-body.tpl-T2 .menu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"img img" "name price" "qty qty";align-items:start;padding:0;gap:0;overflow:hidden;border-radius:20px;background:#fffdf9;box-shadow:0 2px 10px rgba(28,25,23,.05)}
-body.tpl-T2 .menu-row .pr-left,body.tpl-T2 .menu-row .pr-side{display:contents}
-body.tpl-T2 .menu-row .m-img{grid-area:img;width:100%;height:150px;border-radius:0}
-body.tpl-T2 .menu-row .m-img.ph{font-size:48px}
-body.tpl-T2 .menu-row .pr-main{grid-area:name;padding:12px 6px 6px 14px;min-width:0}
-body.tpl-T2 .menu-row h3{font-size:15.5px;line-height:1.25}
-body.tpl-T2 .menu-row .price{grid-area:price;padding:13px 14px 6px 0;color:var(--primary);font-weight:700;font-size:15px;text-align:right}
-body.tpl-T2 .menu-row .qty{grid-area:qty;padding:8px 14px 14px;justify-content:space-between}
-body.tpl-T2 .menu-row:not(.in) .qty{display:block}
-body.tpl-T2 .menu-row:not(.in) .q-minus,body.tpl-T2 .menu-row:not(.in) .q-n{display:none}
-body.tpl-T2 .menu-row:not(.in) .q-plus{width:100%;height:38px;border-radius:10px;background:#1c2b24;border-color:#1c2b24;color:#fff;font-size:0}
-body.tpl-T2 .menu-row:not(.in) .q-plus::before{content:attr(data-add2);font:600 13.5px var(--font-body);white-space:nowrap}
-body.tpl-T2 .pill[aria-pressed="true"]{background:#1c2b24;border-color:#1c2b24;color:#fff}
-
-/* T3: BiteNova Circular Thumbnail Horizontal Cards */
-body.tpl-T3{--bg:#ffffff;--surface:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
-body.tpl-T3 .nav{box-shadow:0 2px 14px rgba(15,23,42,.06);border-bottom:0}
-body.tpl-T3 .menu-list{grid-template-columns:1fr;gap:12px}
-body.tpl-T3 .menu-row{flex-direction:row;align-items:center;padding:12px 14px;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
-body.tpl-T3 .menu-row .pr-left{flex-direction:row;align-items:center;flex:1;gap:14px}
-body.tpl-T3 .menu-row .m-img{width:84px;height:84px;border-radius:50%;flex:none}
-body.tpl-T3 .menu-row .m-img.ph{font-size:36px}
-body.tpl-T3 .menu-row .pr-side{width:auto;flex-direction:column;align-items:flex-end;gap:8px;margin-top:0}
-body.tpl-T3 .menu-row .price{color:var(--primary);font-weight:800;font-size:16px;white-space:nowrap}
-body.tpl-T3 .menu-row .q-minus{background:var(--surface)}
-body.tpl-T3 #mn-q{border-radius:999px;background:var(--surface);padding-left:18px}
-body.tpl-T3 .pill{background:#fff;font-weight:600}
-body.tpl-T3 .pill[aria-pressed="true"]{background:#0f172a;border-color:#0f172a;color:#fff}
-
-/* T4: Mobile Delivery High-Speed Feed (Sticky Search/Pills + Compact Grid) */
-body.tpl-T4{--bg:#f8f9fb;--surface:#ffffff;--text:#111827;--muted:#6b7280;--border:#eceef2}
-body.tpl-T4 .menu-tools{position:sticky;top:58px;z-index:40;background:var(--bg);padding:8px 0}
-body.tpl-T4 #mn-q{border:0;border-radius:999px;background:#fff;padding:14px 20px;box-shadow:0 2px 10px rgba(17,24,39,.06)}
-body.tpl-T4 .pills{gap:10px}
-body.tpl-T4 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(17,24,39,.06);font-weight:600}
-body.tpl-T4 .pill .pi{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--bg);font-size:17px}
-body.tpl-T4 .pill[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
-body.tpl-T4 .pill[aria-pressed="true"] .pi{background:rgba(255,255,255,.28)}
-body.tpl-T4 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media(min-width:1100px){body.tpl-T4 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
-body.tpl-T4 .menu-row{border-radius:20px;padding:10px;background:#fff;border:1px solid var(--border);box-shadow:0 4px 16px rgba(17,24,39,.04)}
-body.tpl-T4 .menu-row .m-img{height:110px;border-radius:14px}
-body.tpl-T4 .menu-row .m-img.ph{font-size:38px}
-body.tpl-T4 .menu-row h3{font-size:15px;margin:2px 0 0}
-body.tpl-T4 .menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between}
-body.tpl-T4 .menu-row .price{color:var(--primary);font-weight:800;font-size:16px}
-body.tpl-T4 .menu-row:not(.in) .q-minus,body.tpl-T4 .menu-row:not(.in) .q-n{display:none}
-body.tpl-T4 .menu-row .q-plus{width:34px;height:34px}
 body.tpl-T4 #cartbar{left:14px;right:14px;bottom:14px;border-radius:999px;background:#111827;color:#fff;padding:9px 9px 9px 22px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
 body.tpl-T4 #cartbar .btn{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 body.tpl-T4.has-cart .wa-float{bottom:88px}
@@ -192,7 +110,7 @@ body.tpl-T1 .menu-row .price,body.tpl-T4 .menu-row .price,body.tpl-T5 .menu-row 
 body.tpl-T1 .menu-row.in .qty,body.tpl-T4 .menu-row.in .qty,body.tpl-T5 .menu-row .qty{gap:4px}
 body.tpl-T1 .menu-row .qty button,body.tpl-T4 .menu-row .qty button,body.tpl-T5 .menu-row .qty button{width:28px;height:28px;font-size:16px}
 body.tpl-T4 .menu-row .q-plus{width:34px;height:34px}
-:root{--primary:#8c4a60;--secondary:#e5b9c4;--accent:#c98a58;--bg:#fdf8f9;--surface:#ffffff;--text:#2b1e23;--muted:#7b7174;--border:#e0d9db;--on-primary:#ffffff;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#8c4a60;--r:12px;--rb:10px;--font-head:'Playfair Display',Georgia,'Times New Roman',serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+:root{--primary:#9e476a;--secondary:#cdb4a6;--accent:#d49b55;--bg:#faf7f5;--surface:#ffffff;--text:#2d2426;--muted:#7b7475;--border:#ddd9d8;--on-primary:#ffffff;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#9e476a;--r:12px;--rb:10px;--font-head:'Playfair Display',Georgia,'Times New Roman',serif;--font-body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -316,8 +234,105 @@ body.tabbed section{scroll-margin-top:112px}
 .rc-item{padding:6px 0;border-bottom:1px solid var(--border)}
 .rc-note{color:var(--muted);font-style:italic;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* ---- shared: photo placeholder, category icons, "Add" button states ---- */
+.m-img.ph{display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;background:linear-gradient(135deg,var(--surface),var(--border));user-select:none}
+@supports(background:color-mix(in srgb,red 10%,white)){.m-img.ph{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 18%,var(--surface)),color-mix(in srgb,var(--primary) 6%,var(--surface)))}}
+.pill .pi,.pill .cnt{display:none}
+.menu-row .q-plus{display:inline-flex;align-items:center;justify-content:center}
+
+/* T1: ZestBite Clean Light Dashboard */
+body.tpl-T1{--bg:#f4f6fa;--surface:#ffffff;--border:#e6e9f0;--muted:#6b7280;background:#f4f6fa}
+body.tpl-T1 .nav{background:#fff}
+body.tpl-T1 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:1100px){body.tpl-T1 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.tpl-T1 .menu-row{border-radius:18px;box-shadow:0 4px 14px rgba(15,23,42,.05);border:0;background:#fff;padding:10px}
+body.tpl-T1 .menu-row .m-img{height:112px;border-radius:14px}
+body.tpl-T1 .menu-row .m-img.ph{font-size:40px}
+body.tpl-T1 .menu-row h3{font-size:15px;margin:2px 0 0}
+body.tpl-T1 .menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+body.tpl-T1 .menu-row .price{color:var(--primary);font-weight:800;font-size:15px}
+body.tpl-T1 .menu-row:not(.in) .q-minus,body.tpl-T1 .menu-row:not(.in) .q-n{display:none}
+body.tpl-T1 .menu-row:not(.in) .q-plus{width:auto;height:30px;padding:0 14px;border-radius:9px;font-size:0}
+body.tpl-T1 .menu-row:not(.in) .q-plus::before{content:attr(data-add);font:700 13px var(--font-body)}
+body.tpl-T1 #mn-q{border:0;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+body.tpl-T1 .pills{gap:10px;padding:4px 2px 10px}
+body.tpl-T1 .pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:78px;min-height:82px;padding:10px 12px;border:0;border-radius:14px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.04);font-size:12.5px}
+body.tpl-T1 .pill .pi{display:block;font-size:26px;line-height:1}
+body.tpl-T1 .pill[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+body.tpl-T1 .menu-sec{font-size:18px}
+
+/* T2: EMBER Editorial Café (Warm Cream + Serif + Full-Bleed Top Photo) */
+body.tpl-T2{--bg:#f7f3eb;--surface:#efe9dd;--text:#1c1917;--muted:#78716c;--border:#e2d9c8}
+body.tpl-T2 h1,body.tpl-T2 h2,body.tpl-T2 h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:0}
+body.tpl-T2 .promo{background:#1c2b24;color:#f7f3eb}
+body.tpl-T2 .zb-right{background:#fffdf9}
+body.tpl-T2 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(min-width:1100px){body.tpl-T2 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.tpl-T2 .menu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"img img" "name price" "qty qty";align-items:start;padding:0;gap:0;overflow:hidden;border-radius:20px;background:#fffdf9;box-shadow:0 2px 10px rgba(28,25,23,.05)}
+body.tpl-T2 .menu-row .pr-left,body.tpl-T2 .menu-row .pr-side{display:contents}
+body.tpl-T2 .menu-row .m-img{grid-area:img;width:100%;height:150px;border-radius:0}
+body.tpl-T2 .menu-row .m-img.ph{font-size:48px}
+body.tpl-T2 .menu-row .pr-main{grid-area:name;padding:12px 6px 6px 14px;min-width:0}
+body.tpl-T2 .menu-row h3{font-size:15.5px;line-height:1.25}
+body.tpl-T2 .menu-row .price{grid-area:price;padding:13px 14px 6px 0;color:var(--primary);font-weight:700;font-size:15px;text-align:right}
+body.tpl-T2 .menu-row .qty{grid-area:qty;padding:8px 14px 14px;justify-content:space-between}
+body.tpl-T2 .menu-row:not(.in) .qty{display:block}
+body.tpl-T2 .menu-row:not(.in) .q-minus,body.tpl-T2 .menu-row:not(.in) .q-n{display:none}
+body.tpl-T2 .menu-row:not(.in) .q-plus{width:100%;height:38px;border-radius:10px;background:#1c2b24;border-color:#1c2b24;color:#fff;font-size:0}
+body.tpl-T2 .menu-row:not(.in) .q-plus::before{content:attr(data-add2);font:600 13.5px var(--font-body);white-space:nowrap}
+body.tpl-T2 .pill[aria-pressed="true"]{background:#1c2b24;border-color:#1c2b24;color:#fff}
+
+/* T3: BiteNova Circular Thumbnail Horizontal Cards */
+body.tpl-T3{--bg:#ffffff;--surface:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
+body.tpl-T3 .nav{box-shadow:0 2px 14px rgba(15,23,42,.06);border-bottom:0}
+body.tpl-T3 .menu-list{grid-template-columns:1fr;gap:12px}
+body.tpl-T3 .menu-row{flex-direction:row;align-items:center;padding:12px 14px;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
+body.tpl-T3 .menu-row .pr-left{flex-direction:row;align-items:center;flex:1;gap:14px}
+body.tpl-T3 .menu-row .m-img{width:84px;height:84px;border-radius:50%;flex:none}
+body.tpl-T3 .menu-row .m-img.ph{font-size:36px}
+body.tpl-T3 .menu-row .pr-side{width:auto;flex-direction:column;align-items:flex-end;gap:8px;margin-top:0}
+body.tpl-T3 .menu-row .price{color:var(--primary);font-weight:800;font-size:16px;white-space:nowrap}
+body.tpl-T3 .menu-row .q-minus{background:var(--surface)}
+body.tpl-T3 #mn-q{border-radius:999px;background:var(--surface);padding-left:18px}
+body.tpl-T3 .pill{background:#fff;font-weight:600}
+body.tpl-T3 .pill[aria-pressed="true"]{background:#0f172a;border-color:#0f172a;color:#fff}
+
+/* T4: Mobile Delivery High-Speed Feed (Sticky Search/Pills + Compact Grid) */
+body.tpl-T4{--bg:#f8f9fb;--surface:#ffffff;--text:#111827;--muted:#6b7280;--border:#eceef2}
+body.tpl-T4 .menu-tools{position:sticky;top:58px;z-index:40;background:var(--bg);padding:8px 0}
+body.tpl-T4 #mn-q{border:0;border-radius:999px;background:#fff;padding:14px 20px;box-shadow:0 2px 10px rgba(17,24,39,.06)}
+body.tpl-T4 .pills{gap:10px}
+body.tpl-T4 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(17,24,39,.06);font-weight:600}
+body.tpl-T4 .pill .pi{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--bg);font-size:17px}
+body.tpl-T4 .pill[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+body.tpl-T4 .pill[aria-pressed="true"] .pi{background:rgba(255,255,255,.28)}
+body.tpl-T4 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:1100px){body.tpl-T4 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.tpl-T4 .menu-row{border-radius:20px;padding:10px;background:#fff;border:1px solid var(--border);box-shadow:0 4px 16px rgba(17,24,39,.04)}
+body.tpl-T4 .menu-row .m-img{height:110px;border-radius:14px}
+body.tpl-T4 .menu-row .m-img.ph{font-size:38px}
+body.tpl-T4 .menu-row h3{font-size:15px;margin:2px 0 0}
+body.tpl-T4 .menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between}
+body.tpl-T4 .menu-row .price{color:var(--primary);font-weight:800;font-size:16px}
+body.tpl-T4 .menu-row:not(.in) .q-minus,body.tpl-T4 .menu-row:not(.in) .q-n{display:none}
+body.tpl-T4 .menu-row .q-plus{width:34px;height:34px}
+/* ---- Sign In dashboard (cashier / owner) ---- */
+.dash-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.dash-tabs button{padding:10px 16px;border:1.5px solid var(--border);border-radius:999px;background:var(--bg);color:var(--text);font:700 14px var(--font-body);cursor:pointer}
+.dash-tabs button[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.dash-top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.bill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.bill{background:var(--surface);border:1.5px solid var(--border);border-left:8px solid var(--bc,var(--primary));border-radius:16px;padding:14px}
+.bill.ch-dinein{--bc:#2563eb}.bill.ch-takeaway{--bc:#f59e0b}.bill.ch-grab{--bc:#10b981}.bill.ch-shopee{--bc:#ff6a4d}
+.bill-badge{display:inline-block;background:var(--bc);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:4px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:12px}.kpi small{display:block;color:var(--muted)}.kpi b{font-size:21px}
+#dash{padding-top:6px}
+#signin-btn .tx{display:inline!important;max-width:96px}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salon Kak Nina", "telephone": "+60123456703", "address": "Taman Molek, Johor Bahru, Johor", "description": "Potong, warna dan rawat rambut dengan penuh perhatian dalam suasana santai dan selesa di Taman Molek, Johor Bahru."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Salon Kak Nina", "telephone": "+60123456703", "address": "Taman Molek, Johor Bahru, Johor", "description": "Salon Kak Nina di Taman Molek sedia menyerlahkan gaya anda dengan khidmat dandanan serta rawatan rambut yang teliti dan selesa."}</script>
 </head>
 <body class="vibe-elegant " >
 <div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Salon Kak Nina (belum diaktifkan)</div>
@@ -328,8 +343,8 @@ body.tabbed section{scroll-margin-top:112px}
 
 <main id="top">
 <section class="hero center tp-info"><div class="wrap">
-  <h1>Sentuhan Teliti Untuk Rambut Anggun Berseri</h1>
-  <p class="sub">Potong, warna dan rawat rambut dengan penuh perhatian dalam suasana santai dan selesa di Taman Molek, Johor Bahru.</p>
+  <h1>Sentuhan Cantik dan Rapi untuk Mahkota Anda</h1>
+  <p class="sub">Salon Kak Nina di Taman Molek sedia menyerlahkan gaya anda dengan khidmat dandanan serta rawatan rambut yang teliti dan selesa.</p>
   <div class="cta-row">
     <a class="btn btn-cta" href="#book" data-go="book">Tempah Slot Anda</a>
     <a class="btn btn-line" href="https://wa.me/60123456703" target="_blank" rel="noopener">WhatsApp kami</a>
@@ -344,9 +359,9 @@ body.tabbed section{scroll-margin-top:112px}
 </div></section>
 
 <section id="why" class="alt about tp-info"><div class="wrap">
-  <h2 class="sec-title">Tentang Salon Kak Nina</h2>
-  <p class="lead">Salon Kak Nina membawakan khidmat dandanan dan rawatan rambut teliti untuk seisi keluarga di Taman Molek. Kami mementingkan keselesaan anda dengan layanan yang mesra dan hasil sentuhan yang rapi.</p>
-  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">✂️</div><h3>Gaya Bersesuaian</h3><p>Potongan dan dandanan rambut yang dipadankan rapi mengikut bentuk wajah serta kehendak anda.</p></div><div class="card"><div class="ico" aria-hidden="true">🌿</div><h3>Rawatan Menyeluruh</h3><p>Penjagaan rapi untuk mengekalkan kelembutan, kesihatan dan kilauan semula jadi rambut anda.</p></div><div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Suasana Tenang</h3><p>Ruang salon yang bersih dan selesa untuk anda berehat sambil memanjakan mahkota diri.</p></div></div>
+  <h2 class="sec-title">Mengenai Salon Kak Nina</h2>
+  <p class="lead">Terletak di Taman Molek, Johor Bahru, kami komited memberikan servis dandanan dan penjagaan rambut yang rapi untuk menyerlahkan pesona serta keyakinan anda setiap hari.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">✂️</div><h3>Dandanan Teliti</h3><p>Setiap potongan dan rawatan dilakukan dengan cermat mengikut kesesuaian wajah serta gaya idaman anda.</p></div><div class="card"><div class="ico" aria-hidden="true">🌿</div><h3>Suasana Selesa</h3><p>Ruang salon yang bersih dan menenangkan untuk pengalaman rehat sambil memanjakan rambut anda.</p></div><div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Khidmat Ramah</h3><p>Layanan mesra dan santun memastikan anda berasa selesa dari awal hingga selesai rawatan.</p></div></div>
 </div></section>
 
 <section id="book"><div class="wrap">
@@ -371,11 +386,11 @@ body.tabbed section{scroll-margin-top:112px}
 <section id="contact" class="alt tp-info"><div class="wrap contact-grid">
   <div>
     <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
-    <p class="sec-sub">Tampil lebih yakin dan anggun bersama sentuhan kemas Salon Kak Nina di Taman Molek.</p>
+    <p class="sec-sub">Langkah yakin bermula dengan rambut yang terurus di Salon Kak Nina.</p>
   </div>
   <div>
     <p>📍 Taman Molek, Johor Bahru, Johor<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Salon%20Kak%20Nina%20Taman%20Molek%2C%20Johor%20Bahru%2C%20Johor" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>
-    <p>🕘 Waktu tempahan: 10:00 &ndash; 19:00</p>
+    <p>🕘 Waktu tempahan: 10:00 &ndash; 20:00</p>
     <p>📱 <a href="https://wa.me/60123456703" target="_blank" rel="noopener">+60 12-345 6703</a> (WhatsApp)</p>
   </div>
 </div></section>
@@ -385,7 +400,7 @@ body.tabbed section{scroll-margin-top:112px}
 
 <script>
 (function () {
-  var B = {"name": "Salon Kak Nina", "whatsapp": "60123456703", "status": "demo", "services": ["Gunting Rambut - RM25", "Syampu & Blow - RM20", "Pewarna Rambut - RM120", "Rawatan Rambut - RM60", "Solekan Majlis - RM150"], "open": "10:00", "close": "19:00", "slot": 60, "slug": "salon-kak-nina", "category": "salon_clinic", "script": "", "labels": {"svc": "Servis / rawatan", "notes": "Catatan (pilihan)"}};
+  var B = {"name": "Salon Kak Nina", "whatsapp": "60123456703", "status": "demo", "services": ["Gunting Rambut - RM25", "Syampu & Blow - RM20", "Pewarna Rambut - RM120", "Rawatan Rambut - RM60", "Solekan Majlis - RM150"], "open": "10:00", "close": "20:00", "slot": 60, "slug": "salon-kak-nina", "category": "salon_clinic", "script": "", "labels": {"svc": "Servis / rawatan", "notes": "Catatan (pilihan)"}};
   function $(s) { return document.querySelector(s); }
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
