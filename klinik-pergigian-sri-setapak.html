@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klinik Pergigian Sri Setapak - 177A Jalan Genting Klang, Kuala Lumpur</title>
+<meta name="description" content="Dapatkan rawatan pergigian yang teliti dan selesa di Klinik Pergigian Sri Setapak.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e7490">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+ * UNIFIED ZESTBITE STOREFRONT + 5 DISTINCT F&B TEMPLATES (T1 - T5)
+ * Customers land straight on Menu + live Order. Accents stay brand-driven (var(--primary)).
+ * ===================================================================== */
+
+/* ---- storefront shell: no landing hero, menu left, sticky order panel right ---- */
+body.zb-storefront .hero,body.zb-storefront #why{display:none!important}
+body.zb-storefront section{scroll-margin-top:72px}
+body.zb-storefront #services{padding:14px 0 28px;background:transparent}
+body.zb-storefront #services>.wrap{max-width:1280px}
+body.zb-storefront .brand{max-width:none;flex:1;min-width:0}
+body.zb-storefront .nav .wrap{max-width:1280px}
+body.zb-storefront .zb-left{min-width:0}
+body.zb-storefront .zb-right{margin-top:20px}
+body.zb-storefront #order{padding:0;background:transparent}
+body.zb-storefront #order>.wrap{padding:0;max-width:none}
+body.zb-storefront #order .sec-title{font-size:20px;margin:0 0 10px}
+body.zb-storefront #order .sec-sub{display:none}
+@media(min-width:860px){
+  body.zb-storefront .zb-wrap{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:22px;align-items:start}
+  body.zb-storefront .zb-right{margin-top:0;position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 10px 28px rgba(15,23,42,.06)}
+  body.zb-storefront #order .book-card{border:0;padding:0;background:transparent;box-shadow:none;max-width:100%}
+  body.zb-storefront #cartbar{display:none!important}
+}
+
+/* ---- compact brand header: info chip, table badge, language, cashier, board ---- */
+.navr{display:flex;align-items:center;gap:6px;flex:none}
+.hdr-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body);cursor:pointer;text-decoration:none;white-space:nowrap}
+.hdr-btn .ic{font-size:15px;line-height:1}
+.hdr-btn .tx{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.hdr-btn[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.lang-sel{width:auto;padding:7px 8px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body)}
+.tbl-badge{display:inline-block;background:var(--cta);color:var(--on-cta);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+@media(max-width:760px){.hdr-btn .tx{display:none}.hdr-btn{padding:7px 9px}#info-chip .tx{display:none}}
+@media(max-width:480px){#info-chip{display:none}}
+
+/* ---- compact promo banner (replaces the tall hero) ---- */
+.promo{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;border-radius:20px;margin-bottom:14px;overflow:hidden;background:var(--primary);color:var(--on-primary)}
+@supports(background:color-mix(in srgb,red 10%,white)){.promo{background:linear-gradient(120deg,var(--primary),color-mix(in srgb,var(--primary) 58%,#000))}}
+.promo h2{font-size:clamp(18px,3.2vw,26px);margin:0 0 4px;color:inherit;line-height:1.15}
+.promo p{margin:0;opacity:.92;font-size:14px}
+.promo .pe{font-size:52px;line-height:1;flex:none}
+
+/* ---- cashier box, segmented payment choice, popups ---- */
+.seg2{display:flex;gap:8px;margin-bottom:10px}
+.seg-b{flex:1;padding:12px 8px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:700 14px var(--font-body);cursor:pointer}
+.seg-b.on{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.modal-bg{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
+.modal-bg[hidden]{display:none}
+.modal-box{width:100%;max-width:420px;max-height:92vh;overflow:auto;padding:20px;border-radius:20px;background:var(--bg);color:var(--text);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.modal-box h3{margin:0 0 8px;font-size:20px}
+.modal-box input{margin:8px 0}
+.qr-box{text-align:center;margin:12px 0}
+.qr-box img{width:230px;height:230px;max-width:100%;object-fit:contain;background:#fff;padding:8px;border-radius:14px}
+.pm-line{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:15px}
+.pm-line small{display:block;color:var(--muted);font-style:italic}
+.btn-block{width:100%}
+.row2{display:flex;gap:8px;align-items:center}
+.row2 input{flex:1;margin:0}
+body.cashier .promo{opacity:.95}
+
+body.tpl-T4 #cartbar{left:14px;right:14px;bottom:14px;border-radius:999px;background:#111827;color:#fff;padding:9px 9px 9px 22px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+body.tpl-T4 #cartbar .btn{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+body.tpl-T4.has-cart .wa-float{bottom:88px}
+
+/* T5: Dark Gastro POS Slate (Obsidian Dark Mode + Bold Category Headers) */
+body.tpl-T5{--bg:#0b0f17;--surface:#131a26;--text:#f1f5f9;--muted:#94a3b8;--border:#243044;--link:#93c5fd;color-scheme:dark}
+body.tpl-T5 .nav{background:#0b0f17}
+body.tpl-T5 .card,body.tpl-T5 .zb-right{background:#131a26;border-color:#243044;box-shadow:0 10px 28px rgba(0,0,0,.45)}
+body.tpl-T5 .menu-sec{background:var(--primary);color:var(--on-primary);padding:7px 14px;border-radius:12px;font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+body.tpl-T5 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+body.tpl-T5 .menu-row{border-radius:18px;border:1.5px solid #2b3852}
+body.tpl-T5 .menu-row .m-img{border-radius:12px}
+body.tpl-T5 .menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between}
+body.tpl-T5 .menu-row .price{color:var(--text);font-weight:800;font-size:17px}
+body.tpl-T5 #mn-q{background:#131a26;border-color:#243044}
+body.tpl-T5 .pill{background:#131a26;border-color:#243044;font-weight:600}
+body.tpl-T5 .pill[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+body.tpl-T5 .modal-box{background:#131a26}
+@media(min-width:860px){
+  body.tpl-T5 .zb-left{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:18px;row-gap:14px;align-items:start}
+  body.tpl-T5 .zb-left .promo{grid-column:1/-1;margin-bottom:0}
+  body.tpl-T5 .zb-left .menu-tools{display:contents}
+  body.tpl-T5 #mn-q{grid-column:2;grid-row:2}
+  body.tpl-T5 #mn-pills{grid-column:1;grid-row:2/span 2;flex-direction:column;overflow:visible;position:sticky;top:74px;gap:10px;padding:0}
+  body.tpl-T5 .zb-left .menu-list{grid-column:2;grid-row:3}
+  body.tpl-T5 #mn-empty{grid-column:2}
+  body.tpl-T5 #mn-pills .pill{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:14px 16px;border:0;border-radius:16px;text-align:left;font-size:16px}
+  body.tpl-T5 #mn-pills .pill .cnt{display:block;font-weight:500;font-size:13px;opacity:.7}
+  body.tpl-T5 #mn-pills .pill:not([aria-pressed="true"]){background:#1a2230}
+}
+
+/* ---- refinements: card layout + compact stepper on narrow cards ---- */
+body.tpl-T1 .menu-row,body.tpl-T4 .menu-row,body.tpl-T5 .menu-row{align-items:stretch;justify-content:flex-start}
+body.tpl-T1 .menu-row .pr-main,body.tpl-T4 .menu-row .pr-main,body.tpl-T5 .menu-row .pr-main{width:100%}
+body.tpl-T1 .menu-row .price,body.tpl-T4 .menu-row .price,body.tpl-T5 .menu-row .price,body.tpl-T3 .menu-row .price{white-space:nowrap}
+body.tpl-T1 .menu-row.in .qty,body.tpl-T4 .menu-row.in .qty,body.tpl-T5 .menu-row .qty{gap:4px}
+body.tpl-T1 .menu-row .qty button,body.tpl-T4 .menu-row .qty button,body.tpl-T5 .menu-row .qty button{width:28px;height:28px;font-size:16px}
+body.tpl-T4 .menu-row .q-plus{width:34px;height:34px}
+:root{--primary:#0e7490;--secondary:#06b6d4;--accent:#0d9488;--bg:#f8fafc;--surface:#ffffff;--text:#0f172a;--muted:#686d7a;--border:#d7dadf;--on-primary:#ffffff;--on-hero:#111827;--cta:#111827;--on-cta:#ffffff;--link:#0e7490;--r:12px;--rb:10px;--font-head:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;--font-body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--link)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.18;letter-spacing:-.015em}
+body.vibe-bold h1,body.vibe-bold h2{text-transform:uppercase;letter-spacing:0}
+body.vibe-elegant h1,body.vibe-elegant h2{font-weight:500;letter-spacing:.005em}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+#demo-banner{background:#111827;color:#fff;text-align:center;font-size:13px;font-weight:600;padding:9px 14px}
+.nav{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+.brand{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--text);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:var(--on-primary);border:2px solid var(--primary);border-radius:var(--rb);padding:13px 24px;font:600 15px var(--font-body);cursor:pointer;text-decoration:none;line-height:1.2}
+.btn:focus-visible,.slot:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn-cta{background:var(--cta);border-color:var(--cta);color:var(--on-cta)}
+.btn-line{background:transparent;color:var(--on-hero);border-color:var(--on-hero)}
+.btn-wa{background:#15803d;border-color:#15803d;color:#fff;width:100%}
+.hero{background:linear-gradient(135deg,var(--primary),var(--secondary));color:var(--on-hero);padding:60px 0 68px}
+.hero h1{font-size:clamp(32px,8.5vw,56px);margin-bottom:16px;max-width:760px}
+.hero p.sub{font-size:clamp(16px,4.2vw,20px);opacity:.93;max-width:600px}
+.hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .loc{margin-top:22px;font-size:15px;opacity:.9}
+.hero.center{text-align:center}
+.hero.center h1,.hero.center p.sub{margin-left:auto;margin-right:auto}
+.hero.center .cta-row{justify-content:center}
+section{padding:58px 0}
+section.alt{background:var(--surface)}
+.sec-title{font-size:clamp(25px,6vw,36px);margin-bottom:8px}
+.sec-sub{color:var(--muted);margin-bottom:28px;max-width:560px}
+.grid{display:grid;gap:16px}
+@media(min-width:640px){.grid.g2,.grid.g3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid.g3{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+section.alt .card{background:var(--bg)}
+.svc{display:flex;flex-direction:column;align-items:flex-start}
+.ico{font-size:28px;margin-bottom:10px;line-height:1}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.card p:last-child{margin-bottom:0}
+.svc .btn{margin-top:auto}
+.about p.lead{max-width:640px;margin-bottom:28px;font-size:17px}
+.book-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;max-width:620px}
+label,.lbl{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+label:first-of-type{margin-top:0}
+input,select,textarea{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);font:16px var(--font-body);background:var(--bg);color:var(--text)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{padding:11px 0;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:calc(var(--r) * .6);font:600 14px var(--font-body);cursor:pointer}
+.slot[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.hint{grid-column:1/-1;color:var(--muted);font-size:14px}
+.msg{color:#e11d48;font-size:14px;min-height:22px;margin:12px 0 4px}
+.contact-grid{display:grid;gap:24px}
+@media(min-width:760px){.contact-grid{grid-template-columns:1fr 1fr}}
+.contact-grid p{margin-bottom:10px}
+footer{padding:28px 0 96px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--border)}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:55;background:#15803d;color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.menu-sec{grid-column:1/-1}
+@media(min-width:900px){.menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.menu-row{flex-direction:column;align-items:stretch;padding:12px;gap:10px}
+.menu-row .pr-left{flex-direction:column;align-items:flex-start;gap:8px}
+.menu-row .m-img{width:100%;height:124px;border-radius:calc(var(--r) * .75)}
+.menu-row .pr-side{flex-direction:column;align-items:stretch;gap:8px;width:100%;margin-top:auto}
+.menu-row .price{white-space:normal;word-break:break-word;font-size:15px;line-height:1.35}
+.menu-row .qty{justify-content:flex-end}
+.menu-row .qty{gap:6px}
+.menu-row .qty button{width:30px;height:30px;font-size:16px}
+.menu-tools{display:grid;gap:10px;margin-bottom:16px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.pill{flex:none;border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 14px;font:600 14px var(--font-body);cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.pr-left{display:flex;align-items:center;gap:12px;min-width:0}
+.m-img{width:72px;height:72px;border-radius:var(--r);object-fit:cover;flex:none;background:var(--surface)}
+.menu-sec{font-family:var(--font-head);font-size:20px;margin:16px 0 0}
+.menu-sec:first-child{margin-top:0}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:38px;height:38px;border-radius:999px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font:700 20px var(--font-body);line-height:1;cursor:pointer}
+.qty .q-plus{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.q-n{min-width:22px;text-align:center;font-weight:700}
+.od-items{margin-bottom:6px}
+.od-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--border);font-size:15px}
+.od-total{font-weight:700;margin:10px 0 6px}
+textarea{resize:vertical;line-height:1.45}
+#cartbar{position:fixed;left:0;right:0;bottom:0;z-index:56;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--primary);color:var(--on-primary);font-weight:700}
+body.has-cart .wa-float{bottom:84px}
+body.has-cart footer{padding-bottom:110px}
+.price-list{display:grid;gap:12px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.price-row .pr-main{min-width:0}
+.price-row h3{margin-bottom:2px}
+.price-row p{margin:0;font-size:14px}
+.menu-row .pr-main h3{overflow-wrap:anywhere;text-align:left}
+.menu-row .pr-main p{margin:3px 0 0;font-size:12.5px;line-height:1.4;font-weight:400;text-transform:none;letter-spacing:0;text-align:left;color:var(--muted);white-space:normal;overflow-wrap:anywhere;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.menu-row .pr-main p.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.price-row .pr-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.price{font-family:var(--font-head);font-weight:700;font-size:18px;white-space:nowrap}
+.price.ask{font-size:14px;color:var(--muted);font-weight:600}
+.navr{display:flex;align-items:center;gap:8px}
+.lang-sel{width:auto;padding:7px 8px;border:1.5px solid var(--border);border-radius:calc(var(--r) * .6);background:var(--bg);color:var(--text);font:600 13px var(--font-body)}
+.tbl-badge{display:inline-block;background:var(--cta);color:var(--on-cta);font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.tabbar{position:sticky;top:58px;z-index:49;background:var(--bg);border-bottom:1px solid var(--border)}
+.tabbar .wrap{display:grid;grid-template-columns:1fr 1fr}
+.tabbar button{padding:13px 8px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);font:700 15px var(--font-body);cursor:pointer}
+.tabbar button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--primary)}
+body.tabbed[data-tab="info"] .tp-menu,body.tabbed[data-tab="menu"] .tp-info{display:none!important}
+body.tabbed .brand{max-width:38%}
+body.tabbed section{scroll-margin-top:112px}
+.od-item{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:4px}
+.od-item .od-line{border-bottom:0}
+.note-toggle{background:none;border:0;color:var(--link);font:600 13px var(--font-body);cursor:pointer;padding:2px 0 6px;text-align:left}
+.note-box{background:var(--surface);border:1px solid var(--border);border-radius:calc(var(--r) * .6);padding:10px;margin-bottom:6px}
+.note-box input{padding:10px 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border:1.5px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:6px 12px;font:600 13px var(--font-body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.btn-block{width:100%}
+.receipt{text-align:center;font-size:15px}
+.rc-id{font:700 28px var(--font-head);margin:6px 0;letter-spacing:.02em}
+.rc-list{text-align:left;margin:14px 0}
+.rc-item{padding:6px 0;border-bottom:1px solid var(--border)}
+.rc-note{color:var(--muted);font-style:italic;font-size:13px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* ---- shared: photo placeholder, category icons, "Add" button states ---- */
+.m-img.ph{display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1;background:linear-gradient(135deg,var(--surface),var(--border));user-select:none}
+@supports(background:color-mix(in srgb,red 10%,white)){.m-img.ph{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 18%,var(--surface)),color-mix(in srgb,var(--primary) 6%,var(--surface)))}}
+.pill .pi,.pill .cnt{display:none}
+.menu-row .q-plus{display:inline-flex;align-items:center;justify-content:center}
+
+/* T1: ZestBite Clean Light Dashboard */
+body.tpl-T1{--bg:#f4f6fa;--surface:#ffffff;--border:#e6e9f0;--muted:#6b7280;background:#f4f6fa}
+body.tpl-T1 .nav{background:#fff}
+body.tpl-T1 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:1100px){body.tpl-T1 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.tpl-T1 .menu-row{border-radius:18px;box-shadow:0 4px 14px rgba(15,23,42,.05);border:0;background:#fff;padding:10px}
+body.tpl-T1 .menu-row .m-img{height:112px;border-radius:14px}
+body.tpl-T1 .menu-row .m-img.ph{font-size:40px}
+body.tpl-T1 .menu-row h3{font-size:15px;margin:2px 0 0}
+body.tpl-T1 .menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between;gap:6px}
+body.tpl-T1 .menu-row .price{color:var(--primary);font-weight:800;font-size:15px}
+body.tpl-T1 .menu-row:not(.in) .q-minus,body.tpl-T1 .menu-row:not(.in) .q-n{display:none}
+body.tpl-T1 .menu-row:not(.in) .q-plus{width:auto;height:30px;padding:0 14px;border-radius:9px;font-size:0}
+body.tpl-T1 .menu-row:not(.in) .q-plus::before{content:attr(data-add);font:700 13px var(--font-body)}
+body.tpl-T1 #mn-q{border:0;border-radius:14px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+body.tpl-T1 .pills{gap:10px;padding:4px 2px 10px}
+body.tpl-T1 .pill{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:78px;min-height:82px;padding:10px 12px;border:0;border-radius:14px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.04);font-size:12.5px}
+body.tpl-T1 .pill .pi{display:block;font-size:26px;line-height:1}
+body.tpl-T1 .pill[aria-pressed="true"]{background:var(--primary);color:var(--on-primary);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+body.tpl-T1 .menu-sec{font-size:18px}
+
+/* T2: EMBER Editorial Café (Warm Cream + Serif + Full-Bleed Top Photo) */
+body.tpl-T2{--bg:#f7f3eb;--surface:#efe9dd;--text:#1c1917;--muted:#78716c;--border:#e2d9c8}
+body.tpl-T2 h1,body.tpl-T2 h2,body.tpl-T2 h3{font-family:'Playfair Display',Georgia,serif;letter-spacing:0}
+body.tpl-T2 .promo{background:#1c2b24;color:#f7f3eb}
+body.tpl-T2 .zb-right{background:#fffdf9}
+body.tpl-T2 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(min-width:1100px){body.tpl-T2 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.tpl-T2 .menu-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"img img" "name price" "qty qty";align-items:start;padding:0;gap:0;overflow:hidden;border-radius:20px;background:#fffdf9;box-shadow:0 2px 10px rgba(28,25,23,.05)}
+body.tpl-T2 .menu-row .pr-left,body.tpl-T2 .menu-row .pr-side{display:contents}
+body.tpl-T2 .menu-row .m-img{grid-area:img;width:100%;height:150px;border-radius:0}
+body.tpl-T2 .menu-row .m-img.ph{font-size:48px}
+body.tpl-T2 .menu-row .pr-main{grid-area:name;padding:12px 6px 6px 14px;min-width:0}
+body.tpl-T2 .menu-row h3{font-size:15.5px;line-height:1.25}
+body.tpl-T2 .menu-row .price{grid-area:price;padding:13px 14px 6px 0;color:var(--primary);font-weight:700;font-size:15px;text-align:right}
+body.tpl-T2 .menu-row .qty{grid-area:qty;padding:8px 14px 14px;justify-content:space-between}
+body.tpl-T2 .menu-row:not(.in) .qty{display:block}
+body.tpl-T2 .menu-row:not(.in) .q-minus,body.tpl-T2 .menu-row:not(.in) .q-n{display:none}
+body.tpl-T2 .menu-row:not(.in) .q-plus{width:100%;height:38px;border-radius:10px;background:#1c2b24;border-color:#1c2b24;color:#fff;font-size:0}
+body.tpl-T2 .menu-row:not(.in) .q-plus::before{content:attr(data-add2);font:600 13.5px var(--font-body);white-space:nowrap}
+body.tpl-T2 .pill[aria-pressed="true"]{background:#1c2b24;border-color:#1c2b24;color:#fff}
+
+/* T3: BiteNova Circular Thumbnail Horizontal Cards */
+body.tpl-T3{--bg:#ffffff;--surface:#f8fafc;--text:#0f172a;--muted:#64748b;--border:#e2e8f0}
+body.tpl-T3 .nav{box-shadow:0 2px 14px rgba(15,23,42,.06);border-bottom:0}
+body.tpl-T3 .menu-list{grid-template-columns:1fr;gap:12px}
+body.tpl-T3 .menu-row{flex-direction:row;align-items:center;padding:12px 14px;border-radius:20px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
+body.tpl-T3 .menu-row .pr-left{flex-direction:row;align-items:center;flex:1;gap:14px}
+body.tpl-T3 .menu-row .m-img{width:84px;height:84px;border-radius:50%;flex:none}
+body.tpl-T3 .menu-row .m-img.ph{font-size:36px}
+body.tpl-T3 .menu-row .pr-side{width:auto;flex-direction:column;align-items:flex-end;gap:8px;margin-top:0}
+body.tpl-T3 .menu-row .price{color:var(--primary);font-weight:800;font-size:16px;white-space:nowrap}
+body.tpl-T3 .menu-row .q-minus{background:var(--surface)}
+body.tpl-T3 #mn-q{border-radius:999px;background:var(--surface);padding-left:18px}
+body.tpl-T3 .pill{background:#fff;font-weight:600}
+body.tpl-T3 .pill[aria-pressed="true"]{background:#0f172a;border-color:#0f172a;color:#fff}
+
+/* T4: Mobile Delivery High-Speed Feed (Sticky Search/Pills + Compact Grid) */
+body.tpl-T4{--bg:#f8f9fb;--surface:#ffffff;--text:#111827;--muted:#6b7280;--border:#eceef2}
+body.tpl-T4 .menu-tools{position:sticky;top:58px;z-index:40;background:var(--bg);padding:8px 0}
+body.tpl-T4 #mn-q{border:0;border-radius:999px;background:#fff;padding:14px 20px;box-shadow:0 2px 10px rgba(17,24,39,.06)}
+body.tpl-T4 .pills{gap:10px}
+body.tpl-T4 .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border:0;border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(17,24,39,.06);font-weight:600}
+body.tpl-T4 .pill .pi{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--bg);font-size:17px}
+body.tpl-T4 .pill[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+body.tpl-T4 .pill[aria-pressed="true"] .pi{background:rgba(255,255,255,.28)}
+body.tpl-T4 .menu-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:1100px){body.tpl-T4 .menu-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+body.tpl-T4 .menu-row{border-radius:20px;padding:10px;background:#fff;border:1px solid var(--border);box-shadow:0 4px 16px rgba(17,24,39,.04)}
+body.tpl-T4 .menu-row .m-img{height:110px;border-radius:14px}
+body.tpl-T4 .menu-row .m-img.ph{font-size:38px}
+body.tpl-T4 .menu-row h3{font-size:15px;margin:2px 0 0}
+body.tpl-T4 .menu-row .pr-side{flex-direction:row;align-items:center;justify-content:space-between}
+body.tpl-T4 .menu-row .price{color:var(--primary);font-weight:800;font-size:16px}
+body.tpl-T4 .menu-row:not(.in) .q-minus,body.tpl-T4 .menu-row:not(.in) .q-n{display:none}
+body.tpl-T4 .menu-row .q-plus{width:34px;height:34px}
+/* ---- Sign In dashboard (cashier / owner) ---- */
+.dash-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.dash-tabs button{padding:10px 16px;border:1.5px solid var(--border);border-radius:999px;background:var(--bg);color:var(--text);font:700 14px var(--font-body);cursor:pointer}
+.dash-tabs button[aria-selected="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.dash-top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.bill-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.bill{background:var(--surface);border:1.5px solid var(--border);border-left:8px solid var(--bc,var(--primary));border-radius:16px;padding:14px}
+.bill.ch-dinein{--bc:#2563eb}.bill.ch-takeaway{--bc:#f59e0b}.bill.ch-grab{--bc:#10b981}.bill.ch-shopee{--bc:#ff6a4d}
+.bill-badge{display:inline-block;background:var(--bc);color:#fff;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px;margin-bottom:4px}
+.hist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:12px}.kpi small{display:block;color:var(--muted)}.kpi b{font-size:21px}
+#dash{padding-top:6px}
+#signin-btn .tx{display:inline!important;max-width:96px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Klinik Pergigian Sri Setapak", "telephone": "+601135881770", "address": "177A Jalan Genting Klang, Kuala Lumpur", "description": "Dapatkan rawatan pergigian yang teliti dan selesa di Klinik Pergigian Sri Setapak."}</script>
+</head>
+<body class="vibe-clean " >
+<div id="demo-banner" >🚧 LAMAN WEB DEMO &mdash; contoh reka bentuk untuk Klinik Pergigian Sri Setapak (belum diaktifkan)</div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Klinik Pergigian Sri Setapak</a>
+  <a class="btn btn-sm" href="#book" data-go="book">Tempah</a>
+</div></header>
+
+<main id="top">
+<section class="hero center tp-info"><div class="wrap">
+  <h1>Senyuman Sihat dan Berseri untuk Anda</h1>
+  <p class="sub">Dapatkan rawatan pergigian yang teliti dan selesa di Klinik Pergigian Sri Setapak.</p>
+  <div class="cta-row">
+    <a class="btn btn-cta" href="#book" data-go="book">Tempah Temujanji</a>
+    <a class="btn btn-line" href="https://wa.me/601135881770" target="_blank" rel="noopener">WhatsApp kami</a>
+  </div>
+  <p class="loc">📍 177A Jalan Genting Klang, Kuala Lumpur</p>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2 class="sec-title">Servis & rawatan</h2>
+  <p class="sec-sub">Pilih servis atau rawatan, kemudian tempah slot anda.</p>
+  <div class="grid g3"><article class="card svc"><div class="ico" aria-hidden="true">🪥</div><h3>Scalling 99</h3><p>Pembersihan karang gigi untuk nafas segar dan penjagaan gusi yang optimum.</p><button type="button" class="btn btn-sm" data-service="Scalling 99">Tempah servis ini</button></article><article class="card svc"><div class="ico" aria-hidden="true">✨</div><h3>Whitening 99</h3><p>Rawatan mencerahkan tona gigi untuk senyuman yang lebih yakin dan berseri.</p><button type="button" class="btn btn-sm" data-service="Whitening 99">Tempah servis ini</button></article></div>
+</div></section>
+
+<section id="why" class="alt about tp-info"><div class="wrap">
+  <h2 class="sec-title">Klinik Pilihan Anda di Setapak</h2>
+  <p class="lead">Klinik Pergigian Sri Setapak komited menyediakan perkhidmatan pergigian yang profesional dalam suasana yang tenang dan mesra untuk keselesaan anda.</p>
+  <div class="grid g3"><div class="card"><div class="ico" aria-hidden="true">🦷</div><h3>Rawatan Lembut</h3><p>Mengutamakan keselesaan anda sepanjang prosedur penjagaan gigi dijalankan.</p></div><div class="card"><div class="ico" aria-hidden="true">✨</div><h3>Ruang Selesa</h3><p>Persekitaran klinik yang bersih dan santai untuk pengalaman rawatan yang tenang.</p></div><div class="card"><div class="ico" aria-hidden="true">📅</div><h3>Mudah Ditempah</h3><p>Urusan booking yang pantas bagi memudahkan perancangan masa anda.</p></div></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <h2 class="sec-title">Tempah janji temu</h2>
+  <p class="sec-sub">Isi butiran di bawah. Mesej tempahan akan dibuka di WhatsApp untuk anda hantar kepada kami.</p>
+  <form id="booking" class="book-card" novalidate>
+    <label for="bk-service">Servis / rawatan</label>
+    <select id="bk-service"><option value="">Pilih</option></select>
+    <label for="bk-date">Tarikh</label>
+    <input id="bk-date" type="date">
+    <span class="lbl">Masa</span>
+    <div id="bk-slots" class="slots" role="group" aria-label="Pilih masa"><p class="hint">Pilih tarikh dahulu untuk lihat slot masa.</p></div>
+    <label for="bk-name">Nama anda</label>
+    <input id="bk-name" type="text" autocomplete="name" placeholder="Contoh: Ahmad Faizal">
+    <label for="bk-notes">Catatan (pilihan)</label>
+    <input id="bk-notes" type="text" placeholder="Contoh: kali pertama datang">
+    <p id="bk-msg" class="msg" role="alert"></p>
+    <button id="bk-send" class="btn btn-wa" type="submit">Hantar tempahan melalui WhatsApp</button>
+  </form>
+</div></section>
+
+<section id="contact" class="alt tp-info"><div class="wrap contact-grid">
+  <div>
+    <h2 class="sec-title" data-i="contact">Hubungi kami</h2>
+    <p class="sec-sub">Miliki senyuman bersih dan cerah bersama kami hari ini.</p>
+  </div>
+  <div>
+    <p>📍 177A Jalan Genting Klang, Kuala Lumpur<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Klinik%20Pergigian%20Sri%20Setapak%20177A%20Jalan%20Genting%20Klang%2C%20Kuala%20Lumpur" target="_blank" rel="noopener" data-i="maps">Buka di Google Maps</a></p>
+    <p>🕘 Waktu tempahan: 09:00 &ndash; 20:00</p>
+    <p>📱 <a href="https://wa.me/601135881770" target="_blank" rel="noopener">+60 11-358 81770</a> (WhatsApp)</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">&copy; 2026 Klinik Pergigian Sri Setapak</div></footer>
+<a class="wa-float" href="https://wa.me/601135881770" target="_blank" rel="noopener" aria-label="WhatsApp">💬 WhatsApp</a>
+
+<script>
+(function () {
+  var B = {"name": "Klinik Pergigian Sri Setapak", "whatsapp": "601135881770", "status": "demo", "services": ["Scalling 99", "Whitening 99"], "open": "09:00", "close": "20:00", "slot": 60, "slug": "klinik-pergigian-sri-setapak", "category": "salon_clinic", "script": "", "labels": {"svc": "Servis / rawatan", "notes": "Catatan (pilihan)"}};
+  function $(s) { return document.querySelector(s); }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function toMin(t) { var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function fmt(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function newId(prefix) {
+    return '#' + prefix + '-' + (Date.now().toString(36) + Math.random().toString(36).slice(2, 5)).toUpperCase().slice(-6);
+  }
+  function logToSheet(payload) {                       /* silent, fire-and-forget; never blocks the WhatsApp message */
+    if (!B.script) return;
+    payload.created_at = new Date().toISOString();
+    try {
+      fetch(B.script, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify(payload), keepalive: true });
+    } catch (e) { /* ignore */ }
+  }
+
+  /* demo / active banner */
+  var banner = $('#demo-banner');
+  if (banner) banner.hidden = (B.status === 'active');
+
+  /* smooth in-page links */
+  function go(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (typeof setTab === 'function' && document.body.classList.contains('tabbed')) setTab(el.classList.contains('tp-menu') ? 'menu' : 'info');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); go(a.getAttribute('data-go')); });
+  });
+
+  /* appointment / slot booking calendar */
+  var svcSel = $('#bk-service'), dateEl = $('#bk-date'), slotsEl = $('#bk-slots');
+  var nameEl = $('#bk-name'), notesEl = $('#bk-notes'), msgEl = $('#bk-msg'), chosen = '';
+  var LB = B.labels || { svc: 'Servis', notes: 'Catatan' };
+  B.services.forEach(function (s) {
+    var o = document.createElement('option');
+    o.value = s; o.textContent = s; svcSel.appendChild(o);
+  });
+  var today = new Date(), last = new Date();
+  last.setDate(last.getDate() + 90);
+  dateEl.min = iso(today); dateEl.max = iso(last);   /* past dates are disabled */
+
+  function renderSlots() {
+    slotsEl.innerHTML = ''; chosen = '';
+    if (!dateEl.value) {
+      slotsEl.innerHTML = '<p class="hint">Pilih tarikh dahulu untuk lihat slot masa.</p>';
+      return;
+    }
+    var now = new Date(), isToday = dateEl.value === iso(now);
+    var earliest = now.getHours() * 60 + now.getMinutes() + 30, count = 0;
+    for (var m = toMin(B.open); m < toMin(B.close); m += B.slot) {
+      if (isToday && m < earliest) continue;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'slot'; b.textContent = fmt(m);
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function (ev) {
+        Array.prototype.forEach.call(slotsEl.querySelectorAll('.slot'), function (x) { x.setAttribute('aria-pressed', 'false'); });
+        ev.currentTarget.setAttribute('aria-pressed', 'true');
+        chosen = ev.currentTarget.textContent; msgEl.textContent = '';
+      });
+      slotsEl.appendChild(b); count++;
+    }
+    if (!count) slotsEl.innerHTML = '<p class="hint">Tiada slot lagi untuk hari ini. Sila pilih tarikh lain.</p>';
+  }
+  dateEl.addEventListener('change', renderSlots);
+  dateEl.addEventListener('input', renderSlots);
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-service]'), function (btn) {
+    btn.addEventListener('click', function () {
+      svcSel.value = btn.getAttribute('data-service'); go('book');
+    });
+  });
+
+  $('#booking').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = nameEl.value.trim(), svc = svcSel.value, d = dateEl.value, notes = notesEl.value.trim();
+    if (!svc) { msgEl.textContent = 'Sila pilih ' + LB.svc.toLowerCase() + '.'; return; }
+    if (!d) { msgEl.textContent = 'Sila pilih tarikh.'; return; }
+    if (d < iso(new Date())) { msgEl.textContent = 'Tarikh tidak boleh pada masa lalu.'; return; }
+    if (!chosen) { msgEl.textContent = 'Sila pilih masa.'; return; }
+    if (!name) { msgEl.textContent = 'Sila masukkan nama anda.'; return; }
+    msgEl.textContent = '';
+    var p = d.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]), label;
+    try {
+      label = dt.toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (err) { label = d; }
+    var id = newId('BKG');
+    logToSheet({ action: 'new', type: 'booking', id: id, slug: B.slug, business: B.name, customer: name,
+                 service: svc, date: d, time: chosen, notes: notes, total: 0, status: 'PENDING_PAYMENT' });
+    var text = 'Salam ' + B.name + ', saya ingin membuat tempahan ' + id + '.\n\n' +
+      'Nama: ' + name + '\n' +
+      LB.svc + ': ' + svc + '\n' +
+      'Tarikh: ' + label + '\n' +
+      'Masa: ' + chosen + '\n' +
+      (notes ? LB.notes + ': ' + notes + '\n' : '') +
+      '\nMohon sahkan. Terima kasih.';
+    var url = 'https://wa.me/' + B.whatsapp + '?text=' + encodeURIComponent(text);
+    var w = window.open(url, '_blank', 'noopener');
+    if (!w) window.location.href = url;
+  });
+
+})();
+</script>
+</body>
+</html>
