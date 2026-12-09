@@ -15,9 +15,267 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0f17">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>/* Shared by BOTH live boards (B1 dark / B2 light): theme switch, Bluetooth printers, DuitNow QR uploader.
+   Each board calls ZBS.init(cfg, {post(body, cb), refresh()}) once. post() must add that board's PIN / role. */
+(function () {
+  'use strict';
+  var Z = window.ZBS = {}, cfg = {}, ctx = {}, root = null;
+  var st = { qrs: [], active: '', url: '' }, W = 32;
+  var CSS = '.zbs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-bottom:12px;min-width:0}' +
+    '.zbs-card{background:var(--zb-panel);border:1px solid var(--zb-line);border-radius:16px;padding:14px;min-width:0;color:var(--zb-text)}' +
+    '.zbs-card h2{font-size:16px;margin-bottom:6px}.zbs-card p,.zbs-m{color:var(--zb-muted);font-size:13px;margin:4px 0}' +
+    '.zbs-card input{width:100%;margin:6px 0;padding:10px 12px;border-radius:10px;border:1.5px solid var(--zb-line);background:var(--zb-bg);color:var(--zb-text);font:inherit}' +
+    '.zbs-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:11px;border:1.5px solid var(--zb-line);background:var(--zb-bg);color:var(--zb-text);font:700 14px system-ui,sans-serif;cursor:pointer}' +
+    '.zbs-b.pri{background:var(--zb-accent);border-color:var(--zb-accent);color:var(--zb-on-accent)}.zbs-b.bad{color:#dc2626}' +
+    '.zbs-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--zb-line);min-width:0}.zbs-row>div{flex:1;min-width:0}' +
+    '.zbs-row img{width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--zb-line);border-radius:8px;flex:none}' +
+    '.zbs-on{color:#059669;font-weight:700}.zbs-err{color:#dc2626;font-size:13px;margin:6px 0}';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem('zbs_' + cfg.slug + '_' + k); if (v === null) localStorage.removeItem('zbs_' + cfg.slug + '_' + k); else localStorage.setItem('zbs_' + cfg.slug + '_' + k, v); } catch (e) {} return null; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function b(c, x, f) { var e = el('button', 'zbs-b ' + c, x); e.type = 'button'; if (f) e.addEventListener('click', f); return e; }
+  function toast(m) { var t = el('div', '', m); t.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:9999;font-size:14px;max-width:92vw'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  Z.toast = toast;
+  Z.init = function (c, x) {
+    cfg = c || {}; ctx = x || {}; st.url = cfg.qrUrl || '';
+    var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
+    if (cfg.printing) setTimeout(Z.restore, 0);
+  };
+
+  /* ---------- Dark / Light switch (remembered on this device for both boards) ---------- */
+  Z.theme = function (btn, def) {
+    var key = 'zbs_theme';
+    function get() { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function apply(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'dark' ? '#0b0f17' : '#059669');
+      if (btn) btn.textContent = '🌓 ' + (t === 'dark' ? 'Light' : 'Dark');
+    }
+    apply(get() || def);
+    if (btn) btn.addEventListener('click', function () {
+      var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(key, n); } catch (e) {} apply(n);
+    });
+  };
+
+  /* ---------- items / dockets ---------- */
+  var DRINK_RE = /(minum|drink|beverage|^air\b|\bair\b|teh|kopi|coffee|latte|milo|jus\b|juice|ais\b|sirap|cendol|smoothie|soda|tea\b|milk|susu|nescafe|cincau|mocktail|cola|100plus)/i;
+  Z.isDrink = function (it) {
+    if (it.kind) return it.kind === 'drink';
+    var m = (cfg.menu || []).filter(function (x) { return x.name === it.name; })[0];
+    if (m) return m.kind === 'drink' || (!m.kind && DRINK_RE.test((m.section || m.category || '') + ' ' + m.name));
+    return DRINK_RE.test(it.name);
+  };
+  Z.split = function (items) { var f = [], d = []; (items || []).forEach(function (it) { (Z.isDrink(it) ? d : f).push(it); }); return { food: f, drink: d }; };
+  var CHN = { dinein: 'DINE-IN', takeaway: 'TAKEAWAY', grab: 'GRAB', shopee: 'SHOPEE' };
+  Z.chLabel = function (o) { var c = o.channel && CHN[o.channel] ? o.channel : (o.how === 'dinein' ? 'dinein' : 'takeaway'); return c === 'dinein' && o.table ? 'DINE-IN · MEJA ' + o.table : CHN[c]; };
+  function hhmm(iso) { var d = new Date(iso); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function dash() { return new Array(W + 1).join('-'); }
+  function ascii(s) { return String(s).normalize('NFKD').replace(/[^\x20-\x7e]/g, ''); }
+  Z.lr = function (l, r) { l = ascii(l); r = ascii(r); return l + new Array(Math.max(1, W - l.length - r.length) + 1).join(' ') + r; };
+  function docket(o, items, title) {
+    var L = [{ t: title, big: true, bold: true }, { t: Z.chLabel(o), bold: true }, { t: String(o.id) + '  ' + hhmm(o.created_at) }];
+    if (o.customer) L.push({ t: 'Nama: ' + o.customer });
+    L.push({ t: dash() });
+    items.forEach(function (it) { L.push({ t: it.qty + 'x ' + it.name, bold: true }); if (it.note) L.push({ t: '  >> ' + it.note }); });
+    if (o.notes) { L.push({ t: dash() }); L.push({ t: 'Nota: ' + o.notes }); }
+    return L;
+  }
+  Z.receiptLines = function (title, items, total, method) {
+    var L = [{ t: cfg.name || '', bold: true, big: true }, { t: 'RESIT RASMI' }, { t: new Date().toLocaleString('ms-MY') }, { t: title }, { t: dash() }];
+    items.forEach(function (it) { L.push({ t: Z.lr(it.qty + 'x ' + it.name, it.price == null ? '-' : 'RM' + (it.price * it.qty).toFixed(2)) }); if (it.note) L.push({ t: '  >> ' + it.note }); });
+    L.push({ t: dash() }); L.push({ t: Z.lr('JUMLAH', 'RM' + Number(total).toFixed(2)), bold: true }); L.push({ t: 'Bayaran: ' + method }); L.push({ t: 'Terima kasih!' });
+    return L;
+  };
+
+  /* ---------- Bluetooth ESC/POS printers (only when the +RM150 printing add-on is on) ---------- */
+  var SERVICES = ['000018f0-0000-1000-8000-00805f9b34fb', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '49535343-fe7d-4ae5-8fa9-9fafd205e455', '0000ffe0-0000-1000-8000-00805f9b34fb', '0000fff0-0000-1000-8000-00805f9b34fb'];
+  var P = { food: null, bar: null, cash: null }, PN = { food: 'Food', bar: 'Bar', cash: 'Cashier' };
+  function find(dev) {
+    return dev.gatt.connect().then(function (srv) { return srv.getPrimaryServices(); }).then(function (svcs) {
+      var chain = Promise.resolve(null);
+      svcs.forEach(function (s) { chain = chain.then(function (f) { if (f) return f; return s.getCharacteristics().then(function (cs) { return cs.filter(function (c) { return c.properties.write || c.properties.writeWithoutResponse; })[0] || null; }); }); });
+      return chain;
+    });
+  }
+  /* saved printers: remembered per tablet/phone so a refresh needs no Bluetooth picker */
+  function savedGet() { try { return JSON.parse(localStorage.getItem('bt_saved_' + cfg.slug) || '{}'); } catch (e) { return {}; } }
+  function savedSet(o) { try { localStorage.setItem('bt_saved_' + cfg.slug, JSON.stringify(o)); } catch (e) {} }
+  function connected(k) { var p = P[k]; return !!(p && p.ch && p.dev.gatt && p.dev.gatt.connected); }
+  function attach(kind, dev) {
+    return find(dev).then(function (ch) {
+      if (!ch) throw new Error('no writable characteristic');
+      P[kind] = { dev: dev, ch: ch };
+      if (!dev._zbs) { dev._zbs = 1; dev.addEventListener('gattserverdisconnected', function () { if (P[kind]) P[kind].ch = null; Z.repaint(); banner(); setTimeout(function () { if (!connected(kind)) quiet(kind); }, 2500); }); }
+      Z.repaint(); banner(); return true;
+    });
+  }
+  function quiet(kind) {                       /* silent reconnect: no picker, no tap */
+    var sv = savedGet()[kind]; if (!sv || !navigator.bluetooth || !navigator.bluetooth.getDevices) return Promise.resolve(false);
+    return navigator.bluetooth.getDevices().then(function (list) {
+      var dev = list.filter(function (d) { return d.id === sv.id; })[0]; if (!dev) return false;
+      return attach(kind, dev).then(function () { return true; });
+    }).catch(function () { return false; });
+  }
+  Z.pair = function (kind) {
+    if (!cfg.printing) return;
+    if (!navigator.bluetooth) { toast('Bluetooth web tidak disokong. Guna Chrome (Android / PC).'); return; }
+    navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: SERVICES }).then(function (dev) {
+      return attach(kind, dev).then(function () {
+        var sv = savedGet(); sv[kind] = { id: dev.id, name: dev.name || 'printer' }; savedSet(sv); ls('pr_' + kind, dev.name || 'printer');
+        toast('✅ ' + PN[kind] + ' BT: ' + (dev.name || 'printer')); Z.repaint(); banner();
+      });
+    }).catch(function (e) { if (e && e.name !== 'NotFoundError') toast('⚠ Gagal sambung printer'); });
+  };
+  /* one tap reconnects every saved printer (the tap is the user gesture Chrome may require) */
+  Z.reconnectAll = function () {
+    var sv = savedGet(), kinds = Object.keys(sv).filter(function (k) { return !connected(k); }), chain = Promise.resolve(), failed = [];
+    kinds.forEach(function (k) { chain = chain.then(function () { return quiet(k).then(function (ok) { if (!ok) failed.push(k); }); }); });
+    return chain.then(function () {
+      banner();
+      if (failed.length) { toast('Printer ' + failed.map(function (k) { return PN[k]; }).join(', ') + ' tidak dijumpai: hidupkan printer, atau pasang semula di Settings'); }
+      else toast('✅ Printer disambung semula');
+    });
+  };
+  function banner() {
+    var b = document.getElementById('zbs-banner'), sv = savedGet(), lost = Object.keys(sv).filter(function (k) { return !connected(k); });
+    if (!cfg.printing || !lost.length) { if (b) b.remove(); return; }
+    if (!b) {
+      b = el('button', ''); b.id = 'zbs-banner'; b.type = 'button';
+      b.style.cssText = 'display:block;width:100%;position:sticky;top:0;z-index:9998;background:#facc15;color:#422006;border:0;padding:12px 14px;font:700 15px system-ui,sans-serif;text-align:center;cursor:pointer;border-bottom:2px solid #ca8a04';
+      b.addEventListener('click', function () { Z.reconnectAll(); });
+      document.body.insertBefore(b, document.body.firstChild);
+    }
+    b.textContent = '🖨️ Printer terputus — Ketik di sini untuk sambung semula (' + lost.map(function (k) { return PN[k]; }).join(', ') + ')';
+  }
+  Z.restore = function () {                    /* on every page load / refresh */
+    if (!cfg.printing) return;
+    var sv = savedGet(), kinds = Object.keys(sv); if (!kinds.length) return;
+    banner();                                  /* shown immediately; disappears if the silent reconnect works */
+    var chain = Promise.resolve(); kinds.forEach(function (k) { chain = chain.then(function () { return quiet(k); }); });
+    chain.then(banner);
+    setInterval(function () { if (document.hidden) return; var lost = Object.keys(savedGet()).filter(function (k) { return !connected(k); }); lost.forEach(quiet); banner(); }, 20000);
+  };
+  function escpos(lines) {
+    var by = [0x1b, 0x40], enc = new TextEncoder();
+    lines.forEach(function (l) {
+      if (l.big) by.push(0x1d, 0x21, 0x11); if (l.bold) by.push(0x1b, 0x45, 1);
+      enc.encode(ascii(l.t) + '\n').forEach(function (x) { by.push(x); });
+      if (l.big) by.push(0x1d, 0x21, 0); if (l.bold) by.push(0x1b, 0x45, 0);
+    });
+    by.push(0x0a, 0x0a, 0x0a, 0x1d, 0x56, 0x42, 0x00); return new Uint8Array(by);
+  }
+  Z.print = function (kind, lines) {
+    var p = P[kind]; if (!cfg.printing) return Promise.resolve(false);
+    if (!p) { toast('🖨️ ' + PN[kind] + ' BT belum disambung (Settings)'); return Promise.resolve(false); }
+    var data = escpos(lines), ready = (p.ch && p.dev.gatt.connected) ? Promise.resolve(p.ch) : find(p.dev).then(function (c) { p.ch = c; Z.repaint(); return c; });
+    return ready.then(function (ch) {
+      var chain = Promise.resolve();
+      for (var i = 0; i < data.length; i += 100) (function (part) { chain = chain.then(function () { return ch.properties.writeWithoutResponse ? ch.writeValueWithoutResponse(part) : ch.writeValue(part); }).then(function () { return new Promise(function (r) { setTimeout(r, 40); }); }); })(data.slice(i, i + 100));
+      return chain.then(function () { return true; });
+    }).catch(function () { toast('⚠ Cetak gagal (' + PN[kind] + ')'); return false; });
+  };
+  Z.printOrder = function (o, manual) {         /* food -> Food BT, drinks -> Bar BT */
+    var s = Z.split(o.items), jobs = [];
+    if (s.food.length) jobs.push(Z.print('food', docket(o, s.food, 'MAKANAN')));
+    if (s.drink.length) jobs.push(Z.print('bar', docket(o, s.drink, 'MINUMAN')));
+    return Promise.all(jobs).then(function (r) { if (manual && r.length && r.every(Boolean)) toast('🖨️ Dicetak'); });
+  };
+  Z.autoPrint = function (orders) {              /* each order is printed once per device */
+    if (!cfg.printing || !(P.food || P.bar)) return;
+    var done = []; try { done = JSON.parse(ls('printed') || '[]'); } catch (e) {}
+    orders.forEach(function (o) { if (done.indexOf(o.id) < 0) { Z.printOrder(o); done.push(o.id); } });
+    ls('printed', JSON.stringify(done.slice(-300)));
+  };
+  Z.hasPrinters = function () { return !!cfg.printing; };
+
+  /* ---------- DuitNow QR: upload to the owner's Google Drive, switch the active one ---------- */
+  Z.setQr = function (d) {
+    if (!d) return;
+    var before = JSON.stringify([st.url, st.qrs, st.active]);
+    st.url = d.qr || cfg.qrUrl || ''; if (d.qrs) { st.qrs = d.qrs; st.active = d.qr_active || ''; }
+    if (JSON.stringify([st.url, st.qrs, st.active]) !== before) Z.repaint();      /* never wipe the form while the owner is choosing a file */
+  };
+  Z.qrUrl = function () { return st.url || ls('local_qr') || ''; };
+  function resize(file, cb) {
+    var fr = new FileReader(); fr.onerror = function () { cb(null); };
+    fr.onload = function () {
+      var im = new Image(); im.onerror = function () { cb(null); };
+      im.onload = function () {
+        var s = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', 0.88));
+      }; im.src = fr.result;
+    }; fr.readAsDataURL(file);
+  }
+  function qrCard() {
+    var card = el('div', 'zbs-card'), msg = el('div', 'zbs-err');
+    card.appendChild(el('h2', '', '📱 DuitNow QR'));
+    card.appendChild(el('p', '', 'Muat naik QR (Maybank, TNG, CIMB…). Disimpan dalam Google Drive anda; pilih satu sebagai QR aktif untuk Cashier.'));
+    var lab = el('input'); lab.placeholder = 'Label (cth: Maybank DuitNow)'; card.appendChild(lab);
+    var f = el('input'); f.type = 'file'; f.accept = 'image/*'; card.appendChild(f);
+    var pending = null;
+    var up = b('pri', '⬆️ Muat naik QR', function () {
+      msg.textContent = ''; if (!f.files[0]) { msg.textContent = 'Pilih gambar QR dahulu.'; return; }
+      up.disabled = true; up.textContent = 'Memuat naik…';
+      resize(f.files[0], function (data) {
+        if (!data) { msg.textContent = 'Gambar tidak boleh dibaca. Cuba JPG/PNG lain.'; up.disabled = false; up.textContent = '⬆️ Muat naik QR'; return; }
+        pending = data;
+        function fallback(why) {
+          msg.textContent = '⚠ ' + why;
+          var lb = b('', '💾 Guna QR ini pada peranti ini sahaja', function () { ls('local_qr', pending); st.url = st.url || pending; toast('✅ QR disimpan pada peranti ini'); Z.repaint(); });
+          lb.style.marginTop = '6px'; card.insertBefore(lb, msg.nextSibling);
+        }
+        if (!cfg.script) { fallback('Google Apps Script URL belum disambung, jadi QR tidak boleh dimuat naik ke Drive.'); up.disabled = false; up.textContent = '⬆️ Muat naik QR'; return; }
+        ctx.post({ action: 'qr_upload', label: lab.value.trim() || 'DuitNow QR', data: data }, function (d) {
+          up.disabled = false; up.textContent = '⬆️ Muat naik QR';
+          if (d && d.ok) { toast('✅ QR disimpan ke Google Drive'); ctx.refresh && ctx.refresh(); return; }
+          var e = String((d && d.error) || ''), hint = /permission|authori|DriveApp|scope/i.test(e) ? ' Buka Apps Script, jalankan fungsi authorizeDrive sekali, kemudian Deploy > New version.' : (/unknown action|role|PIN/i.test(e) ? ' Skrip Apps Script anda belum dikemas kini ke gas_board_b2.gs.' : '');
+          fallback((e || 'Tiada sambungan ke Apps Script.') + hint);
+        });
+      });
+    });
+    card.appendChild(up); card.appendChild(msg);
+    var h = el('h2', '', 'QR aktif'); h.style.marginTop = '12px'; card.appendChild(h);
+    if (!st.qrs.length) card.appendChild(el('p', '', Z.qrUrl() ? 'Menggunakan QR semasa (URL / peranti ini).' : 'Belum ada QR.'));
+    st.qrs.forEach(function (q) {
+      var r = el('div', 'zbs-row'), im = el('img'); im.src = q.url; im.alt = q.label; r.appendChild(im);
+      var d = el('div'); d.appendChild(el('b', '', q.label)); d.appendChild(el('div', q.id === st.active ? 'zbs-on' : 'zbs-m', q.id === st.active ? '✅ Aktif' : '')); r.appendChild(d);
+      if (q.id !== st.active) r.appendChild(b('pri', 'Guna', function () { ctx.post({ action: 'qr_activate', id: q.id }, function () { ctx.refresh && ctx.refresh(); }); }));
+      r.appendChild(b('bad', '✕', function () { if (confirm('Padam QR ini?')) ctx.post({ action: 'qr_delete', id: q.id }, function () { ctx.refresh && ctx.refresh(); }); }));
+      card.appendChild(r);
+    });
+    return card;
+  }
+  function printCard() {
+    var card = el('div', 'zbs-card'); card.appendChild(el('h2', '', '🖨️ Printer Bluetooth'));
+    card.appendChild(el('p', '', 'Pasang 3 printer terma 58mm (ESC/POS, cth Xprinter). Pesanan baharu: makanan → Food, minuman → Bar; resit → Cashier. Perlu Chrome (Android / PC). Printer yang dipasang diingati pada peranti ini dan disambung semula secara automatik apabila halaman dimuat semula. Biarkan tab ini terbuka sepanjang syif; jangan muat semula secara manual.'));
+    [['food', '🍳 Food BT'], ['bar', '🥤 Bar BT'], ['cash', '🧾 Cashier BT']].forEach(function (x) {
+      var p = P[x[0]], on = p && p.ch && p.dev.gatt.connected, r = el('div', 'zbs-row'), d = el('div');
+      d.appendChild(el('b', '', x[1])); d.appendChild(el('div', on ? 'zbs-on' : 'zbs-m', on ? '✅ ' + (p.dev.name || 'Disambung') : (ls('pr_' + x[0]) ? 'Tersimpan: ' + ls('pr_' + x[0]) + ' (terputus)' : 'Belum dipasang')));
+      r.appendChild(d); r.appendChild(b(on ? '' : 'pri', on ? 'Tukar' : (ls('pr_' + x[0]) ? 'Sambung' : 'Pasang'), function () { if (!on && ls('pr_' + x[0])) Z.reconnectAll().then(function () { if (!connected(x[0])) Z.pair(x[0]); }); else Z.pair(x[0]); }));
+      if (on) r.appendChild(b('', 'Uji', function () { Z.print(x[0], [{ t: 'UJIAN ' + PN[x[0]].toUpperCase(), big: true, bold: true }, { t: new Date().toLocaleString('ms-MY') }]); }));
+      card.appendChild(r);
+    });
+    return card;
+  }
+  /* Same layout in B1 and B2: QR upload & selection (owner) beside Bluetooth pairing (add-on clients only) */
+  Z.settingsPanel = function (opts) {
+    opts = opts || {}; var w = el('div', 'zbs-grid'); w._o = opts; root = w; build(); return w;
+  };
+  function build() {
+    if (!root) return; root.innerHTML = '';
+    if (root._o.qr) root.appendChild(qrCard());
+    if (cfg.printing) root.appendChild(printCard());
+    if (!root.children.length) root.hidden = true;
+  }
+  Z.repaint = function () { if (root && document.body.contains(root)) build(); };
+})();
+</script>
 <title>Papan Operasi - Salon Kak Nina</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#d4a373;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#d4a373;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b;--zb-panel:var(--panel);--zb-line:var(--line);--zb-text:var(--text);--zb-muted:var(--muted);--zb-bg:var(--bg);--zb-accent:var(--accent);--zb-on-accent:var(--on-accent)}
+html[data-theme=light]{--bg:#f4f7f6;--panel:#ffffff;--panel2:#eef2f1;--line:#dde3e1;--text:#111827;--muted:#6b7280;--pend:#d97706;--prog:#2563eb;--ready:#059669;--bad:#dc2626;color-scheme:light}
+html[data-theme=light] header{background:rgba(255,255,255,.95)}
+html,body{max-width:100%;overflow-x:hidden}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:16px;line-height:1.45}
@@ -149,6 +407,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       <select id="lang" class="lang-sel" aria-label="Language"><option value="ms">BM</option><option value="en">EN</option><option value="th">TH</option><option value="zh">ZH</option><option value="id">ID</option></select>
       <button id="b-sound" class="btn ghost sm" type="button" aria-pressed="true" data-i="sound"></button>
       <button id="b-sim" class="btn sm" type="button" hidden></button>
+      <button id="b-theme" class="btn ghost sm" type="button">🌓</button>
       <button id="b-lock" class="btn ghost sm" type="button" data-i="lock"></button>
     </div>
   </header>
@@ -158,7 +417,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       <button class="tab" role="tab" data-tab="board" aria-selected="true" data-i="tab_board"></button>
       <button class="tab" role="tab" data-tab="pos" aria-selected="false" data-roles="owner,staff" data-food="1" hidden data-i="tab_pos"></button>
       <button class="tab" role="tab" data-tab="menu" aria-selected="false" data-roles="owner" data-food="1" hidden data-i="tab_menu"></button>
-      <button class="tab" role="tab" data-tab="settings" aria-selected="false" data-roles="owner" hidden data-i="tab_set"></button>
+      <button class="tab" role="tab" data-tab="settings" aria-selected="false" data-roles="owner" data-print="1" hidden data-i="tab_set"></button>
     </div>
     <section id="pane-board"></section>
     <section id="pane-pos" hidden></section>
@@ -220,7 +479,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
 <script>
 (function () {
   'use strict';
-  var CFG = {"slug": "salon-kak-nina", "name": "Salon Kak Nina", "category": "salon_clinic", "script": "", "defaultLang": "ms", "ownerHash": "51a8e4a5137cff619b38d22250f1c2e552a39aef828cc270810b977f229da231", "kitchenHash": "9921cf13c33fb08347a2e3eb8c2e57253d6f61fc295e4b9090b06605b60eb1f7", "staffHash": "696346766e1246ea83dc76782f5d5643f7973bb817a8c55fbe88cb110e5ff62c", "pinBlob": "66cf47be2df76bd141", "menu": [], "qrUrl": ""};
+  var CFG = {"slug": "salon-kak-nina", "name": "Salon Kak Nina", "category": "salon_clinic", "script": "", "defaultLang": "ms", "ownerHash": "51a8e4a5137cff619b38d22250f1c2e552a39aef828cc270810b977f229da231", "kitchenHash": "9921cf13c33fb08347a2e3eb8c2e57253d6f61fc295e4b9090b06605b60eb1f7", "staffHash": "696346766e1246ea83dc76782f5d5643f7973bb817a8c55fbe88cb110e5ff62c", "pinBlob": "66cf47be2df76bd141", "menu": [], "qrUrl": "", "printing": false};
 
   /* ---------- SHA-256 (PIN hashes are stored, never the PINs themselves) ---------- */
   function sha256(s) {
@@ -527,8 +786,13 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     return d;
   }
   function saveDemo() { if (!demo) loadDemo(); demo.orders = orders; store(KEY_DEMO, JSON.stringify(demo)); }
+  var menuSeeded = false, seedBusy = false;
+  function seedFromAdmin(cb) {          /* copy every admin.html dish into the owner's Sheet once, so ALL of it is editable */
+    if (seedBusy) return; seedBusy = true;
+    post({ action: 'menu_seed', pin: pin, items: (CFG.menu || []).map(function (m) { return { name: m.name, price: m.price, section: m.section, kind: m.kind || '', image_url: m.photo || '' }; }) }, function (d) { seedBusy = false; if (d && d.ok) { loadMenu(cb); } else if (cb) cb(); });
+  }
   function loadMenu(cb) {
-    if (isLive()) getJson('action=menu', function (d) { if (d && d.ok && Array.isArray(d.menu)) remoteMenu = d.menu; if (cb) cb(); });
+    if (isLive()) getJson('action=menu', function (d) { if (d && d.ok && Array.isArray(d.menu)) { remoteMenu = d.menu; menuSeeded = !!d.seeded; } if (cb) cb(); });
     else { remoteMenu = loadDemo().menu; if (cb) cb(); }
   }
   function loadStaff(cb) {
@@ -536,7 +800,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     else { staffList = loadDemo().staff; if (cb) cb(); }
   }
   function allMenu() {
-    var out = (CFG.menu || []).map(function (m) { return { id: 's' + m.id, name: m.name, price: m.price, section: m.section }; }), known = {};
+    var out = menuSeeded ? [] : (CFG.menu || []).map(function (m) { return { id: 's' + m.id, name: m.name, price: m.price, section: m.section }; }), known = {};
     out.forEach(function (m) { known[m.name.toLowerCase()] = 1; });
     remoteMenu.forEach(function (r) {
       var nm = String(r.name || '').trim(); if (!nm || known[nm.toLowerCase()]) return; known[nm.toLowerCase()] = 1;
@@ -551,7 +815,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       else if (d.ok === false) { liveMsg = t('rejected') + (d.error || '?'); }
       else {
         if (d.role && d.role !== role && (d.role === 'staff' || d.role === 'owner' || d.role === 'kitchen')) { role = d.role; buildChrome(); }   /* the sheet is the authority */
-        orders = Array.isArray(d.orders) ? d.orders : []; liveMsg = '';
+        orders = Array.isArray(d.orders) ? d.orders : []; liveMsg = ''; ZBS.setQr(d);
       }
       done();
     });
@@ -592,6 +856,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     qsa('.tab').forEach(function (b) {
       var show = !b.hasAttribute('data-roles') || b.getAttribute('data-roles').split(',').indexOf(role) > -1;
       if (b.getAttribute('data-food') && !isFood) show = false;
+      if (b.getAttribute('data-print') && CFG.printing) show = true;                /* printer pairing is per device: every role needs it */
       b.hidden = !show;
     });
     var cur = $('.tab[data-tab="' + tab + '"]'); if (!cur || cur.hidden) tab = 'board';
@@ -663,7 +928,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     var by = function (s) { return orders.filter(function (o) { return o.status === s; }).sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); }); };
     var P = by('PENDING_PAYMENT'), G = by('IN_PROGRESS'), R = by('READY'), D = by('COMPLETED'), X = by('CANCELLED');
     var ids = {}; orders.forEach(function (o) { ids[o.id] = 1; });
-    if (knownIds) { var fresh = P.some(function (o) { return !knownIds[o.id]; }); if (fresh) chime(); }
+    if (knownIds) { var newO = P.filter(function (o) { return !knownIds[o.id]; }); if (newO.length) { chime(); ZBS.autoPrint(newO); } }
     knownIds = ids;
 
     var k = $('#kpis'); k.innerHTML = ''; k.hidden = tab !== 'board';
@@ -839,7 +1104,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     var p = $('#pane-menu'); p.innerHTML = '';
     if (role !== 'owner' || !isFood) return;
     var box = el('div', 'panel'); box.appendChild(el('h2', '', t('menu_title')));
-    box.appendChild(el('div', 'msg', tf('menu_static', { n: (CFG.menu || []).length })));
+    if (!menuSeeded && (CFG.menu || []).length) box.appendChild(el('div', 'msg', tf('menu_static', { n: (CFG.menu || []).length })));
     var fields = [['category', 'menu_cat', 'text'], ['name', 'menu_name', 'text'], ['price', 'menu_price', 'number'], ['img', 'menu_img', 'url']];
     fields.forEach(function (f) {
       box.appendChild(el('label', 'lbl', t(f[1])));
@@ -889,6 +1154,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   var sf = { id: '', name: '' }, staffMsg = '', staffOk = false;
   function renderSettings() {
     var sp = $('#pane-settings'); sp.innerHTML = '';
+    sp.appendChild(ZBS.settingsPanel({ qr: role === 'owner' }));                    /* same layout as B2: QR upload + printers */
     if (role !== 'owner') return;
     /* staff IDs */
     var s1 = el('div', 'panel'); s1.appendChild(el('h2', '', t('staff_title')));
@@ -954,10 +1220,12 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     qsa('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === tab ? 'true' : 'false'); });
     $('#kpis').hidden = tab !== 'board';
     if (tab === 'pos') loadMenu(renderPos);
-    if (tab === 'menu') loadMenu(renderMenuMgr);
+    if (tab === 'menu') loadMenu(function () { if (isLive() && role === 'owner' && !menuSeeded && (CFG.menu || []).length) seedFromAdmin(renderMenuMgr); else renderMenuMgr(); });
     if (tab === 'settings') loadStaff(renderSettings);
   }
 
+  ZBS.init(CFG, { post: function (b, cb) { b.pin = pin; post(b, cb); }, refresh: function () { refresh(); } });
+  ZBS.theme($('#b-theme'), 'dark');
   function start() {
     buildChrome(); refresh(); showTab();
     clearInterval(timer);
@@ -1064,11 +1332,11 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     }).join('');
     $('#pm-total').textContent = money(o.total);
     var qr = $('#pm-qr'), box = qr.parentNode;
-    if (CFG.qrUrl) { qr.src = CFG.qrUrl; qr.hidden = false; }
+    if (ZBS.qrUrl()) { qr.src = ZBS.qrUrl(); qr.hidden = false; }
     else { qr.removeAttribute('src'); qr.hidden = true; }              /* no QR configured: never show a fake, unpayable code */
     var hint = box.querySelector('.qr-none');
     if (!hint) { hint = el('div', 'qr-none'); hint.style.cssText = 'font-size:13px;color:#4b5563;padding:10px'; box.appendChild(hint); }
-    hint.textContent = CFG.qrUrl ? '' : 'DuitNow QR belum ditetapkan. Masukkan URL imej QR di admin (medan DuitNow QR Image URL).';
+    hint.textContent = ZBS.qrUrl() ? '' : 'DuitNow QR belum ditetapkan. Masukkan URL imej QR di admin (medan DuitNow QR Image URL).';
     $('#pay-modal').hidden = false;
   }
 
@@ -1124,6 +1392,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     if (o.status === 'READY') setStatus(o.id, 'COMPLETED'); else if (!isLive()) saveDemo();
     render();
     openReceiptPreview(o, method);
+    ZBS.print('cash', ZBS.receiptLines(String(o.id).replace('#', '') + (o.table ? ' · Meja ' + o.table : ''), o.items || [], o.total, method));
   }
 
   $('#pm-cash').addEventListener('click', function () { completePayment('CASH'); });

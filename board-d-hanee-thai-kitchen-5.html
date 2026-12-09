@@ -8,17 +8,18 @@
 <title>Papan Operasi - D&#x27;HANEE THAI KITCHEN 5</title>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
-:root{--em:#059669;--em2:#047857;--emsoft:#ecfdf5;--bg:#f4f7f6;--card:#fff;--line:#e5e9e8;--text:#111827;--muted:#6b7280;--bad:#dc2626;
---dine:#2563eb;--take:#f59e0b;--grab:#10b981;--shopee:#ff6a4d;--accent:#c84e4e}
+:root{--zb-panel:var(--card);--zb-line:var(--line);--zb-text:var(--text);--zb-muted:var(--muted);--zb-bg:var(--bg);--zb-accent:var(--em);--zb-on-accent:#fff;--paper:#fafafa;--em:#059669;--em2:#047857;--emsoft:#ecfdf5;--bg:#f4f7f6;--card:#fff;--line:#e5e9e8;--text:#111827;--muted:#6b7280;--bad:#dc2626;
+--dine:#2563eb;--take:#f59e0b;--grab:#10b981;--shopee:#ff6a4d;--accent:#d9531e}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.4;min-height:100vh}
+html{-webkit-text-size-adjust:100%;max-width:100%;overflow-x:hidden}
+html[data-theme=dark]{--em:#10b981;--emsoft:#0f2a22;--bg:#0b0f17;--card:#131a26;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--paper:#1a2333;color-scheme:dark}
+body{overflow-x:hidden;max-width:100vw;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.4;min-height:100vh}
 [hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
-input,select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;width:100%}
+input,select{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);width:100%}
 input:focus,select:focus{outline:2px solid var(--em);border-color:var(--em)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:12px;font-weight:700;background:#fff;border:1.5px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:12px;font-weight:700;background:var(--card);border:1.5px solid var(--line)}
 .btn.pri{background:var(--em);border-color:var(--em);color:#fff}
 .btn.bad{color:var(--bad);border-color:#fecaca}
 .btn.sm{padding:6px 10px;font-size:13px;border-radius:9px}
@@ -28,28 +29,28 @@ input:focus,select:focus{outline:2px solid var(--em);border-color:var(--em)}
 #roles{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:14px;max-width:420px;margin:0 auto;padding:24px}
 #roles h1{font-size:26px;text-align:center}
 #roles p{text-align:center;color:var(--muted);margin-bottom:8px}
-.role{background:#fff;border:2px solid var(--line);border-radius:18px;padding:22px 18px;font-size:20px;font-weight:800;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.04)}
+.role{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 18px;font-size:20px;font-weight:800;text-align:left;box-shadow:0 4px 14px rgba(0,0,0,.04)}
 .role small{display:block;font-weight:500;font-size:13px;color:var(--muted);margin-top:2px}
 .role:active{border-color:var(--em);background:var(--emsoft)}
 /* pin */
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.pad button{padding:16px;font-size:22px;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:14px}
+.pad button{padding:16px;font-size:22px;font-weight:700;background:var(--card);border:1.5px solid var(--line);border-radius:14px}
 .dots{display:flex;gap:12px;justify-content:center;margin:14px 0}
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--em)}
 .dots i.on{background:var(--em)}
 /* header */
-header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
 .hrow{display:flex;align-items:center;gap:8px;padding:10px 12px;flex-wrap:wrap}
 .brand{font-weight:800;font-size:17px;flex:1;min-width:120px}
 .brand small{display:block;font-weight:600;font-size:12px;color:var(--em)}
-.bt{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);font-size:13px;font-weight:700;background:#fff}
+.bt{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);font-size:13px;font-weight:700;background:var(--card)}
 .bt.on{background:var(--emsoft);border-color:var(--em);color:var(--em2)}
-nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}
+nav.tabs{max-width:100%;display:flex;gap:6px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none}
 nav.tabs button{white-space:nowrap;padding:9px 14px;border-radius:999px;background:var(--bg);font-weight:700;font-size:14px}
 nav.tabs button[aria-selected=true]{background:var(--em);color:#fff}
-nav.tabs .cnt{background:#fff;color:var(--em2);border-radius:999px;padding:0 7px;margin-left:5px;font-size:12px}
-main{max-width:1100px;margin:0 auto;padding:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+nav.tabs .cnt{background:var(--card);color:var(--em2);border-radius:999px;padding:0 7px;margin-left:5px;font-size:12px}
+main{max-width:1100px;margin:0 auto;padding:12px;min-width:0;overflow-x:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;border-left:8px solid var(--c,var(--line));box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .card h3{font-size:17px}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:var(--c)}
@@ -67,27 +68,28 @@ main{max-width:1100px;margin:0 auto;padding:12px}
 .total{font-weight:800;font-size:18px;display:flex;justify-content:space-between;border-top:2px solid var(--line);padding-top:8px;margin-top:8px}
 /* modal */
 .mbg{position:fixed;inset:0;z-index:100;background:rgba(17,24,39,.55);display:flex;align-items:center;justify-content:center;padding:14px}
-.mbox{background:#fff;border-radius:20px;width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:18px}
+.mbox{background:var(--card);border-radius:20px;width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:18px}
 .mbox h3{margin-bottom:8px;font-size:19px}
 .qrb{text-align:center;margin:10px 0}
 .qrb img{width:230px;max-width:100%;height:230px;object-fit:contain;border:1px solid var(--line);border-radius:14px;padding:6px;background:#fff}
 .seg{display:flex;gap:8px;margin:10px 0}
 .seg button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);font-weight:800}
 .seg button.on{background:var(--em);border-color:var(--em);color:#fff}
-.paper{background:#fafafa;border:1px dashed #9ca3af;border-radius:10px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;margin:10px 0}
+.paper{background:var(--paper);border:1px dashed #9ca3af;border-radius:10px;padding:14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;white-space:pre-wrap;margin:10px 0}
 .row2{display:flex;gap:8px;margin-top:8px}
-.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
-.pill{white-space:nowrap;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14px}
+.pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;max-width:100%;min-width:0;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}.pills .pill{flex:none;scroll-snap-align:start}
+.pill{white-space:nowrap;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
 .pill[aria-pressed=true]{background:var(--em);color:#fff;border-color:var(--em)}
-.pos{display:grid;grid-template-columns:1fr;gap:12px}
-@media(min-width:860px){.pos{grid-template-columns:1fr 340px}.cart{position:sticky;top:130px;align-self:start}}
-.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.pos{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}.pos>*{min-width:0}
+@media(min-width:860px){.pos{grid-template-columns:minmax(0,1fr) 340px}.cart{position:sticky;top:130px;align-self:start}}
+.mrow>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.mrow .stp{flex:none}.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
 .stp{display:flex;align-items:center;gap:8px}.stp button{width:32px;height:32px;border-radius:50%;background:var(--em);color:#fff;font-weight:800}.stp button.m{background:#e5e7eb;color:#111}
 .chs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chs button{flex:1;min-width:70px;padding:8px 4px;border-radius:10px;border:2px solid var(--c);font-weight:800;font-size:12px;color:var(--c);background:#fff}
+.chs button{flex:1;min-width:70px;padding:8px 4px;border-radius:10px;border:2px solid var(--c);font-weight:800;font-size:12px;color:var(--c);background:var(--card)}
 .chs button.on{background:var(--c);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}.kpi small{color:var(--muted);display:block}.kpi b{font-size:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.kpi small{color:var(--muted);display:block}.kpi b{font-size:22px}
+.themebtn{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:200;font-size:14px;max-width:92vw}
 h2.h{font-size:17px;margin:14px 0 8px}
 .chk{display:flex;gap:10px;align-items:center;padding:10px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:6px}
@@ -111,9 +113,7 @@ h2.h{font-size:17px;margin:14px 0 8px}
   <header>
     <div class="hrow">
       <div class="brand">D&#x27;HANEE THAI KITCHEN 5<small id="rolelbl"></small></div>
-      <button class="bt" id="bt-food" type="button">🍳 Food BT</button>
-      <button class="bt" id="bt-bar" type="button">🥤 Bar BT</button>
-      <button class="bt" id="bt-cash" type="button">🧾 Cashier BT</button>
+      <button class="themebtn" id="theme" type="button">🌓</button>
       <button class="btn sm" id="logout" type="button">⎋</button>
     </div>
     <nav class="tabs" id="tabs"></nav>
@@ -121,18 +121,272 @@ h2.h{font-size:17px;margin:14px 0 8px}
   <main id="view"></main>
 </div>
 <div id="modal" class="mbg" hidden><div class="mbox" id="mbox"></div></div>
-<script type="application/json" id="cfg">{"slug": "d-hanee-thai-kitchen-5", "name": "D'HANEE THAI KITCHEN 5", "category": "restaurant", "script": "https://script.google.com/macros/s/AKfycbztkRRXdAYPpI6JcB7ssd8dxB_0A72iklkeDMdZ9cofmhcQ5ny-_yb_mcqvUA0536bp5A/exec", "defaultLang": "en", "ownerHash": "8f17a7a75f24b091309fe45fb014f66e1ef243c7930dd4005c13460d746f633e", "menu": [{"id": "i0", "name": "Nasi Goreng Biasa", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i1", "name": "Nasi Goreng Cina", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i2", "name": "Nasi Goreng Ayam", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i3", "name": "Nasi Goreng Ayam Kunyit", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i4", "name": "Nasi Goreng Daging", "price": 9.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i5", "name": "Nasi Goreng Daging Kunyit", "price": 9.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i6", "name": "Nasi Goreng Kampung", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i7", "name": "Nasi Goreng Kampung Pataya", "price": 10.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i8", "name": "Nasi Goreng Cendawan", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i9", "name": "Nasi Goreng Kerabu", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i10", "name": "Nasi Goreng Ayam Merah", "price": 9.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i11", "name": "Nasi Goreng Daging Merah", "price": 9.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i12", "name": "Nasi Goreng Paprik", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i13", "name": "Nasi Goreng Paprik Campur", "price": 10.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i14", "name": "Nasi Goreng Paprik Seafood", "price": 10.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i15", "name": "Nasi Goreng Ikan Masin", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i16", "name": "Nasi Goreng Pataya", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i17", "name": "Nasi Goreng Sardin", "price": 8.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i18", "name": "Nasi Goreng Belacan", "price": 10.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i19", "name": "Nasi Goreng Seafood", "price": 11.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i20", "name": "Nasi Goreng U.S.A", "price": 12.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i21", "name": "Nasi Goreng Ayam Spicy", "price": 10.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i22", "name": "Nasi Goreng Pataya Seafood", "price": 10.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i23", "name": "Nasi Goreng Ayam Samseng", "price": 12.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i24", "name": "Nasi Goreng Daging Samseng", "price": 13.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i25", "name": "Nasi Goreng Ketam", "price": 18.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i26", "name": "Nasi Goreng Ikan Goreng", "price": 15.0, "section": "NASI GORENG", "kind": "food"}, {"id": "i27", "name": "Goreng Biasa", "price": 8.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i28", "name": "Ladna", "price": 8.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i29", "name": "Hailam", "price": 8.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i30", "name": "Bandung", "price": 9.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i31", "name": "Tomyam", "price": 9.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i32", "name": "Sup", "price": 8.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i33", "name": "Pataya", "price": 10.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i34", "name": "Hong Kong", "price": 10.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i35", "name": "Kungfu", "price": 10.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i36", "name": "Boat Noodle Thai", "price": 10.0, "section": "MEE / BIHUN / K.TEOW", "kind": "food"}, {"id": "i37", "name": "Sup Sayur", "price": 8.0, "section": "SUP", "kind": "food"}, {"id": "i38", "name": "Sup Ayam", "price": 8.0, "section": "SUP", "kind": "food"}, {"id": "i39", "name": "Sup Daging", "price": 9.0, "section": "SUP", "kind": "food"}, {"id": "i40", "name": "Sup Cendawan", "price": 8.0, "section": "SUP", "kind": "food"}, {"id": "i41", "name": "Sup Campur", "price": 10.0, "section": "SUP", "kind": "food"}, {"id": "i42", "name": "Sup Ketam", "price": 18.0, "section": "SUP", "kind": "food"}, {"id": "i43", "name": "Sup Tulang", "price": 15.0, "section": "SUP", "kind": "food"}, {"id": "i44", "name": "Sup Ekor", "price": 18.0, "section": "SUP", "kind": "food"}, {"id": "i45", "name": "Tomyam Poktek", "price": 28.0, "section": "TOMYAM", "kind": "food"}, {"id": "i46", "name": "Tomyam Sayur", "price": 8.0, "section": "TOMYAM", "kind": "food"}, {"id": "i47", "name": "Tomyam Ayam", "price": 8.0, "section": "TOMYAM", "kind": "food"}, {"id": "i48", "name": "Tomyam Daging", "price": 9.0, "section": "TOMYAM", "kind": "food"}, {"id": "i49", "name": "Tomyam Sotong", "price": 9.0, "section": "TOMYAM", "kind": "food"}, {"id": "i50", "name": "Tomyam Udang", "price": 9.0, "section": "TOMYAM", "kind": "food"}, {"id": "i51", "name": "Tomyam Seafood", "price": 9.0, "section": "TOMYAM", "kind": "food"}, {"id": "i52", "name": "Tomyam Campur", "price": 10.0, "section": "TOMYAM", "kind": "food"}, {"id": "i53", "name": "Tomyam Siakap", "price": 45.0, "section": "TOMYAM", "kind": "food"}, {"id": "i54", "name": "Kailan Ikan Masin", "price": 7.0, "section": "SAYUR", "kind": "food"}, {"id": "i55", "name": "Kangkung Belacan", "price": 7.0, "section": "SAYUR", "kind": "food"}, {"id": "i56", "name": "Goreng Biasa", "price": 7.0, "section": "SAYUR", "kind": "food"}, {"id": "i57", "name": "Campur", "price": 7.0, "section": "SAYUR", "kind": "food"}, {"id": "i58", "name": "Taugeh", "price": 7.0, "section": "SAYUR", "kind": "food"}, {"id": "i59", "name": "Kacang Panjang", "price": 7.0, "section": "SAYUR", "kind": "food"}, {"id": "i60", "name": "Brokoli Udang", "price": 12.0, "section": "SAYUR", "kind": "food"}, {"id": "i61", "name": "Pedas", "price": 9.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i62", "name": "Merah", "price": 9.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i63", "name": "Halia", "price": 9.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i64", "name": "Kicap", "price": 9.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i65", "name": "Paprik", "price": 9.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i66", "name": "Phat Phet Thai", "price": 9.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i67", "name": "Masam Manis", "price": 9.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i68", "name": "Goreng Tepung", "price": 9.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i69", "name": "Petai", "price": 10.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i70", "name": "Stim Limau", "price": 18.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i71", "name": "Udang Bakar", "price": 18.0, "section": "UDANG / SOTONG", "kind": "food"}, {"id": "i72", "name": "Pedas", "price": 8.0, "section": "AYAM / DAGING", "kind": "food"}, {"id": "i73", "name": "Merah", "price": 8.0, "section": "AYAM / DAGING", "kind": "food"}, {"id": "i74", "name": "Halia", "price": 8.0, "section": "AYAM / DAGING", "kind": "food"}, {"id": "i75", "name": "Kicap", "price": 8.0, "section": "AYAM / DAGING", "kind": "food"}, {"id": "i76", "name": "Paprik", "price": 8.0, "section": "AYAM / DAGING", "kind": "food"}, {"id": "i77", "name": "Goreng Kunyit", "price": 8.0, "section": "AYAM / DAGING", "kind": "food"}, {"id": "i78", "name": "Phat Phet Thai", "price": 8.0, "section": "AYAM / DAGING", "kind": "food"}, {"id": "i79", "name": "Petai", "price": 9.0, "section": "AYAM / DAGING", "kind": "food"}, {"id": "i80", "name": "Gajus", "price": 14.0, "section": "AYAM / DAGING", "kind": "drink"}, {"id": "i81", "name": "Sup", "price": 18.0, "section": "KETAM", "kind": "food"}, {"id": "i82", "name": "Pedas", "price": 18.0, "section": "KETAM", "kind": "food"}, {"id": "i83", "name": "Merah", "price": 18.0, "section": "KETAM", "kind": "food"}, {"id": "i84", "name": "Halia", "price": 18.0, "section": "KETAM", "kind": "food"}, {"id": "i85", "name": "Kicap", "price": 18.0, "section": "KETAM", "kind": "food"}, {"id": "i86", "name": "Paprik", "price": 18.0, "section": "KETAM", "kind": "food"}, {"id": "i87", "name": "Masam Manis", "price": 18.0, "section": "KETAM", "kind": "food"}, {"id": "i88", "name": "Petai", "price": 19.0, "section": "KETAM", "kind": "food"}, {"id": "i89", "name": "Kari Thai", "price": 20.0, "section": "KETAM", "kind": "food"}, {"id": "i90", "name": "Sup", "price": 12.0, "section": "LALA", "kind": "food"}, {"id": "i91", "name": "Pedas", "price": 12.0, "section": "LALA", "kind": "food"}, {"id": "i92", "name": "Merah", "price": 12.0, "section": "LALA", "kind": "food"}, {"id": "i93", "name": "Halia", "price": 12.0, "section": "LALA", "kind": "food"}, {"id": "i94", "name": "Kicap", "price": 12.0, "section": "LALA", "kind": "food"}, {"id": "i95", "name": "Paprik", "price": 12.0, "section": "LALA", "kind": "food"}, {"id": "i96", "name": "Masam Manis", "price": 12.0, "section": "LALA", "kind": "food"}, {"id": "i97", "name": "Petai", "price": 13.0, "section": "LALA", "kind": "food"}, {"id": "i98", "name": "Siakap", "price": 45.0, "section": "IKAN", "kind": "food"}, {"id": "i99", "name": "Talapia", "price": 25.0, "section": "IKAN", "kind": "food"}, {"id": "i100", "name": "Kembong", "price": 15.0, "section": "IKAN", "kind": "food"}, {"id": "i101", "name": "Kerabu Nasi Kerabu", "price": 8.0, "section": "KERABU", "kind": "food"}, {"id": "i102", "name": "Kerabu Ikan Bilis", "price": 8.0, "section": "KERABU", "kind": "food"}, {"id": "i103", "name": "Kerabu Ayam", "price": 8.0, "section": "KERABU", "kind": "food"}, {"id": "i104", "name": "Kerabu Daging", "price": 9.0, "section": "KERABU", "kind": "food"}, {"id": "i105", "name": "Kerabu Mangga", "price": 10.0, "section": "KERABU", "kind": "food"}, {"id": "i106", "name": "Kerabu Ayam Spicy", "price": 10.0, "section": "KERABU", "kind": "food"}, {"id": "i107", "name": "Kerabu Maggi", "price": 10.0, "section": "KERABU", "kind": "food"}, {"id": "i108", "name": "Kerabu Seafood", "price": 12.0, "section": "KERABU", "kind": "food"}, {"id": "i109", "name": "Kerabu Sosej", "price": 8.0, "section": "KERABU", "kind": "food"}, {"id": "i110", "name": "Kerabu Campur", "price": 12.0, "section": "KERABU", "kind": "food"}, {"id": "i111", "name": "Kerabu Sotong", "price": 10.0, "section": "KERABU", "kind": "food"}, {"id": "i112", "name": "Kerabu Kaki Ayam", "price": 14.0, "section": "KERABU", "kind": "food"}, {"id": "i113", "name": "Kerabu Telur Ikan", "price": 14.0, "section": "KERABU", "kind": "food"}, {"id": "i114", "name": "Kengsom Ayam", "price": 9.0, "section": "KENGSOM", "kind": "food"}, {"id": "i115", "name": "Kengsom Daging", "price": 10.0, "section": "KENGSOM", "kind": "food"}, {"id": "i116", "name": "Kengsom Udang", "price": 9.0, "section": "KENGSOM", "kind": "food"}, {"id": "i117", "name": "Kengsom Ikan Kembong", "price": 15.0, "section": "KENGSOM", "kind": "food"}, {"id": "i118", "name": "Kengsom Ikan Siakap", "price": 45.0, "section": "KENGSOM", "kind": "food"}, {"id": "i119", "name": "Kengsom Ketam", "price": 18.0, "section": "KENGSOM", "kind": "food"}, {"id": "i120", "name": "Tauhu Pad Kra Pau", "price": 15.0, "section": "PAD KRA PAU", "kind": "food"}, {"id": "i121", "name": "Tauhu Sos Sizzling", "price": 15.0, "section": "PAD KRA PAU", "kind": "food"}, {"id": "i122", "name": "Ayam", "price": 9.0, "section": "MASAK SAMSENG", "kind": "food"}, {"id": "i123", "name": "Daging", "price": 10.0, "section": "MASAK SAMSENG", "kind": "food"}, {"id": "i124", "name": "Puyuh", "price": 12.0, "section": "MASAK SAMSENG", "kind": "food"}, {"id": "i125", "name": "Seafood", "price": 13.0, "section": "MASAK SAMSENG", "kind": "food"}, {"id": "i126", "name": "Somtam Thai", "price": 10.0, "section": "SET SOMTAM", "kind": "food"}, {"id": "i127", "name": "Somtam Mangga", "price": 10.0, "section": "SET SOMTAM", "kind": "food"}, {"id": "i128", "name": "Somtam Buah", "price": 10.0, "section": "SET SOMTAM", "kind": "food"}, {"id": "i129", "name": "Somtam Telur Masin", "price": 12.0, "section": "SET SOMTAM", "kind": "food"}, {"id": "i130", "name": "Somtam Jagung", "price": 10.0, "section": "SET SOMTAM", "kind": "food"}, {"id": "i131", "name": "Somtam Kerang", "price": 15.0, "section": "SET SOMTAM", "kind": "food"}, {"id": "i132", "name": "Somtam Seafood", "price": 15.0, "section": "SET SOMTAM", "kind": "food"}, {"id": "i133", "name": "Somtam Goreng", "price": 15.0, "section": "SET SOMTAM", "kind": "food"}, {"id": "i134", "name": "Set Somtam Talam", "price": 110.0, "section": "SET SOMTAM TALAM", "kind": "food"}, {"id": "i135", "name": "Keropok Keping", "price": 5.0, "section": "SNACK", "kind": "food"}, {"id": "i136", "name": "Keropok Lekor", "price": 7.0, "section": "SNACK", "kind": "food"}, {"id": "i137", "name": "Rojak Buah", "price": 7.0, "section": "SNACK", "kind": "food"}, {"id": "i138", "name": "French Fries", "price": 7.0, "section": "SNACK", "kind": "food"}, {"id": "i139", "name": "Roti Stim Sangkaya", "price": 8.0, "section": "SNACK", "kind": "food"}, {"id": "i140", "name": "Cendawan Tepung", "price": 8.0, "section": "SNACK", "kind": "food"}, {"id": "i141", "name": "Sotong Tepung", "price": 10.0, "section": "SNACK", "kind": "food"}, {"id": "i142", "name": "Udang Tepung", "price": 10.0, "section": "SNACK", "kind": "food"}, {"id": "i143", "name": "Donut Udang", "price": 12.0, "section": "SNACK", "kind": "food"}, {"id": "i144", "name": "Tauhu Pad Kra Paw", "price": 12.0, "section": "SNACK", "kind": "food"}, {"id": "i145", "name": "Nasi Bubur", "price": 7.0, "section": "SPECIAL", "kind": "food"}, {"id": "i146", "name": "Chicken Chop", "price": 15.0, "section": "SPECIAL", "kind": "food"}, {"id": "i147", "name": "Chicken Grill", "price": 15.0, "section": "SPECIAL", "kind": "food"}, {"id": "i148", "name": "Lamb Chop", "price": 20.0, "section": "SPECIAL", "kind": "food"}, {"id": "i149", "name": "Tomsep Campur", "price": 15.0, "section": "SPECIAL", "kind": "food"}, {"id": "i150", "name": "Daging Harimau Menangis", "price": 15.0, "section": "SPECIAL", "kind": "food"}, {"id": "i151", "name": "Sizzling Seafood Turbo", "price": 22.0, "section": "SPECIAL", "kind": "food"}, {"id": "i152", "name": "Nasi Goreng CKE", "price": 18.0, "section": "SPECIAL", "kind": "food"}, {"id": "i153", "name": "Pulut Mangga", "price": 10.0, "section": "SPECIAL", "kind": "food"}, {"id": "i154", "name": "Maggi Celup", "price": 10.0, "section": "SPECIAL", "kind": "food"}, {"id": "i155", "name": "Mee / Bihun / K.Teow Celup", "price": 10.0, "section": "SPECIAL", "kind": "food"}, {"id": "i156", "name": "Shellout", "price": 49.0, "section": "SPECIAL", "kind": "food"}, {"id": "i157", "name": "Set Nasi Shaw-wang", "price": 15.0, "section": "SPECIAL", "kind": "food"}, {"id": "i158", "name": "Ikan Miang Pla Pau", "price": 45.0, "section": "SPECIAL", "kind": "food"}, {"id": "i159", "name": "Pulut Ayam Goreng", "price": 12.0, "section": "SPECIAL", "kind": "food"}, {"id": "i160", "name": "Kerang Turbo", "price": 19.0, "section": "SPECIAL", "kind": "food"}, {"id": "i161", "name": "Seafood Turbo", "price": 25.0, "section": "SPECIAL", "kind": "food"}, {"id": "i162", "name": "Pulut Ayam", "price": 12.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i163", "name": "Nasi Kaumok", "price": 12.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i164", "name": "Hormok Seafood", "price": 18.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i165", "name": "Telur Kuali", "price": 7.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i166", "name": "Roti Sangkaya", "price": 9.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i167", "name": "Seafood Kari Thai", "price": 22.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i168", "name": "Kari Ketam", "price": 20.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i169", "name": "Siakap Luyson", "price": 50.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i170", "name": "Nasi Ayam Spicy", "price": 12.0, "section": "MENU BERGAMBAR", "kind": "food"}, {"id": "i171", "name": "SET A", "price": 75.0, "section": "MAKANAN SET", "kind": "food"}, {"id": "i172", "name": "SET B", "price": 95.0, "section": "MAKANAN SET", "kind": "food"}, {"id": "i173", "name": "SET C", "price": 125.0, "section": "MAKANAN SET", "kind": "food"}, {"id": "i174", "name": "SET D", "price": 195.0, "section": "MAKANAN SET", "kind": "food"}, {"id": "i175", "name": "SET PAD KRA PAW", "price": 13.0, "section": "MAKANAN SET", "kind": "food"}, {"id": "i176", "name": "SET NASI SHAW-WANG", "price": 15.0, "section": "MAKANAN SET", "kind": "food"}, {"id": "i177", "name": "SET NASI BUDU", "price": 15.0, "section": "MAKANAN SET", "kind": "food"}, {"id": "i178", "name": "Milo Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i179", "name": "Milo Panas", "price": 3.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i180", "name": "Milo Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i181", "name": "Nescafe Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i182", "name": "Nescafe Panas", "price": 3.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i183", "name": "Nescafe Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i184", "name": "Neslo Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i185", "name": "Neslo Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i186", "name": "Neslo Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i187", "name": "Teh O Limau Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i188", "name": "Teh O Limau Panas", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i189", "name": "Teh O Limau Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i190", "name": "Teh O Sejuk", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i191", "name": "Teh O Panas", "price": 2.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i192", "name": "Teh O Bungkus", "price": 3.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i193", "name": "Teh O Laici Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i194", "name": "Teh O Laici Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i195", "name": "Teh O Laici Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i196", "name": "Teh O Lemon Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i197", "name": "Teh O Lemon Panas", "price": 3.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i198", "name": "Teh O Lemon Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i199", "name": "Teh Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i200", "name": "Teh Panas", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i201", "name": "Teh Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i202", "name": "Kopi Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i203", "name": "Kopi Panas", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i204", "name": "Kopi Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i205", "name": "Kopi O Sejuk", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i206", "name": "Kopi O Panas", "price": 2.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i207", "name": "Kopi O Bungkus", "price": 3.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i208", "name": "Barli Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i209", "name": "Barli Panas", "price": 2.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i210", "name": "Barli Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i211", "name": "Sirap Sejuk", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i212", "name": "Sirap Panas", "price": 2.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i213", "name": "Sirap Bungkus", "price": 3.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i214", "name": "Sirap Bandung Sejuk", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i215", "name": "Sirap Bandung Panas", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i216", "name": "Sirap Bandung Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i217", "name": "Sirap Laici Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i218", "name": "Sirap Laici Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i219", "name": "Sirap Laici Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i220", "name": "Sunquick Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i221", "name": "Sunquick Panas", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i222", "name": "Sunquick Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i223", "name": "Limau Sejuk", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i224", "name": "Limau Panas", "price": 2.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i225", "name": "Limau Bungkus", "price": 3.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i226", "name": "Limau Asam Boi Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i227", "name": "Limau Asam Boi Panas", "price": 2.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i228", "name": "Limau Asam Boi Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i229", "name": "Tembikai Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i230", "name": "Tembikai Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i231", "name": "Tembikai Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i232", "name": "Tembikai Laici Sejuk", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i233", "name": "Tembikai Laici Panas", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i234", "name": "Tembikai Laici Bungkus", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i235", "name": "Oren Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i236", "name": "Oren Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i237", "name": "Oren Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i238", "name": "Oren Susu Sejuk", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i239", "name": "Oren Susu Panas", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i240", "name": "Oren Susu Bungkus", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i241", "name": "Carrot Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i242", "name": "Carrot Panas", "price": 3.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i243", "name": "Carrot Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i244", "name": "Carrot Susu Sejuk", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i245", "name": "Carrot Susu Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i246", "name": "Carrot Susu Bungkus", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i247", "name": "Tomato Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i248", "name": "Tomato Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i249", "name": "Tomato Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i250", "name": "Tomato Susu Sejuk", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i251", "name": "Tomato Susu Panas", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i252", "name": "Tomato Susu Bungkus", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i253", "name": "Nenas Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i254", "name": "Nenas Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i255", "name": "Nenas Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i256", "name": "Lemon Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i257", "name": "Lemon Panas", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i258", "name": "Lemon Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i259", "name": "Epal Sejuk", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i260", "name": "Epal Panas", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i261", "name": "Epal Bungkus", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i262", "name": "Epal Asam Boi Sejuk", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i263", "name": "Epal Asam Boi Panas", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i264", "name": "Epal Asam Boi Bungkus", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i265", "name": "Extra Joss Anggur Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i266", "name": "Extra Joss Anggur Panas", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i267", "name": "Extra Joss Anggur Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i268", "name": "Extra Joss Mangga Sejuk", "price": 4.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i269", "name": "Extra Joss Mangga Panas", "price": 3.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i270", "name": "Extra Joss Mangga Bungkus", "price": 4.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i271", "name": "Greentea Sejuk", "price": 6.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i272", "name": "Greentea Panas", "price": 5.0, "section": "MINUMAN", "kind": "drink"}, {"id": "i273", "name": "Greentea Bungkus", "price": 6.5, "section": "MINUMAN", "kind": "drink"}, {"id": "i274", "name": "Cappuccino", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i275", "name": "Mocha", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i276", "name": "Vanila", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i277", "name": "Keladi", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i278", "name": "Coklat", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i279", "name": "Coco", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i280", "name": "Mangga", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i281", "name": "Epal", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i282", "name": "Laici", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i283", "name": "Strawberi", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}, {"id": "i284", "name": "Mango Float", "price": 8.0, "section": "AIS BLENDED", "kind": "drink"}], "qrUrl": "https://drive.google.com/file/d/1lHUOeumqRHsqjFZDyo8Yr0VJ_e9CX--t/view?usp=drivesdk"}</script>
+<script type="application/json" id="cfg">{"slug": "d-hanee-thai-kitchen-5", "name": "D'HANEE THAI KITCHEN 5", "category": "restaurant", "script": "https://script.google.com/macros/s/AKfycbztkRRXdAYPpI6JcB7ssd8dxB_0A72iklkeDMdZ9cofmhcQ5ny-_yb_mcqvUA0536bp5A/exec", "defaultLang": "en", "ownerHash": "8f17a7a75f24b091309fe45fb014f66e1ef243c7930dd4005c13460d746f633e", "menu": [{"id": "i0", "name": "Nasi Goreng Biasa", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i1", "name": "Nasi Goreng Cina", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i2", "name": "Nasi Goreng Ayam", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i3", "name": "Nasi Goreng Ayam Kunyit", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i4", "name": "Nasi Goreng Daging", "price": 9.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i5", "name": "Nasi Goreng Daging Kunyit", "price": 9.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i6", "name": "Nasi Goreng Kampung", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i7", "name": "Nasi Goreng Kampung Pataya", "price": 10.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i8", "name": "Nasi Goreng Cendawan", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i9", "name": "Nasi Goreng Kerabu", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i10", "name": "Nasi Goreng Ayam Merah", "price": 9.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i11", "name": "Nasi Goreng Daging Merah", "price": 9.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i12", "name": "Nasi Goreng Paprik", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i13", "name": "Nasi Goreng Paprik Campur", "price": 10.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i14", "name": "Nasi Goreng Paprik Seafood", "price": 10.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i15", "name": "Nasi Goreng Ikan Masin", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i16", "name": "Nasi Goreng Pataya", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i17", "name": "Nasi Goreng Sardin", "price": 8.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i18", "name": "Nasi Goreng Belacan", "price": 10.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i19", "name": "Nasi Goreng Seafood", "price": 11.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i20", "name": "Nasi Goreng U.S.A", "price": 12.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i21", "name": "Nasi Goreng Ayam Spicy", "price": 10.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i22", "name": "Nasi Goreng Pataya Seafood", "price": 10.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i23", "name": "Nasi Goreng Ayam Samseng", "price": 12.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i24", "name": "Nasi Goreng Daging Samseng", "price": 13.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i25", "name": "Nasi Goreng Ketam", "price": 18.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i26", "name": "Nasi Goreng Ikan Goreng", "price": 15.0, "section": "NASI GORENG", "photo": "", "kind": "food"}, {"id": "i27", "name": "Goreng Biasa", "price": 8.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i28", "name": "Ladna", "price": 8.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i29", "name": "Hailam", "price": 8.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i30", "name": "Bandung", "price": 9.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i31", "name": "Tomyam", "price": 9.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i32", "name": "Sup", "price": 8.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i33", "name": "Pataya", "price": 10.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i34", "name": "Hong Kong", "price": 10.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i35", "name": "Kungfu", "price": 10.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i36", "name": "Boat Noodle Thai", "price": 10.0, "section": "MEE / BIHUN / K.TEOW", "photo": "", "kind": "food"}, {"id": "i37", "name": "Sup Sayur", "price": 8.0, "section": "SUP", "photo": "", "kind": "food"}, {"id": "i38", "name": "Sup Ayam", "price": 8.0, "section": "SUP", "photo": "", "kind": "food"}, {"id": "i39", "name": "Sup Daging", "price": 9.0, "section": "SUP", "photo": "", "kind": "food"}, {"id": "i40", "name": "Sup Cendawan", "price": 8.0, "section": "SUP", "photo": "", "kind": "food"}, {"id": "i41", "name": "Sup Campur", "price": 10.0, "section": "SUP", "photo": "", "kind": "food"}, {"id": "i42", "name": "Sup Ketam", "price": 18.0, "section": "SUP", "photo": "", "kind": "food"}, {"id": "i43", "name": "Sup Tulang", "price": 15.0, "section": "SUP", "photo": "", "kind": "food"}, {"id": "i44", "name": "Sup Ekor", "price": 18.0, "section": "SUP", "photo": "", "kind": "food"}, {"id": "i45", "name": "Tomyam Poktek", "price": 28.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i46", "name": "Tomyam Sayur", "price": 8.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i47", "name": "Tomyam Ayam", "price": 8.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i48", "name": "Tomyam Daging", "price": 9.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i49", "name": "Tomyam Sotong", "price": 9.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i50", "name": "Tomyam Udang", "price": 9.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i51", "name": "Tomyam Seafood", "price": 9.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i52", "name": "Tomyam Campur", "price": 10.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i53", "name": "Tomyam Siakap", "price": 45.0, "section": "TOMYAM", "photo": "", "kind": "food"}, {"id": "i54", "name": "Kailan Ikan Masin", "price": 7.0, "section": "SAYUR", "photo": "", "kind": "food"}, {"id": "i55", "name": "Kangkung Belacan", "price": 7.0, "section": "SAYUR", "photo": "", "kind": "food"}, {"id": "i56", "name": "Goreng Biasa", "price": 7.0, "section": "SAYUR", "photo": "", "kind": "food"}, {"id": "i57", "name": "Campur", "price": 7.0, "section": "SAYUR", "photo": "", "kind": "food"}, {"id": "i58", "name": "Taugeh", "price": 7.0, "section": "SAYUR", "photo": "", "kind": "food"}, {"id": "i59", "name": "Kacang Panjang", "price": 7.0, "section": "SAYUR", "photo": "", "kind": "food"}, {"id": "i60", "name": "Brokoli Udang", "price": 12.0, "section": "SAYUR", "photo": "", "kind": "food"}, {"id": "i61", "name": "Pedas", "price": 9.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i62", "name": "Merah", "price": 9.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i63", "name": "Halia", "price": 9.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i64", "name": "Kicap", "price": 9.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i65", "name": "Paprik", "price": 9.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i66", "name": "Phat Phet Thai", "price": 9.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i67", "name": "Masam Manis", "price": 9.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i68", "name": "Goreng Tepung", "price": 9.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i69", "name": "Petai", "price": 10.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i70", "name": "Stim Limau", "price": 18.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i71", "name": "Udang Bakar", "price": 18.0, "section": "UDANG / SOTONG", "photo": "", "kind": "food"}, {"id": "i72", "name": "Pedas", "price": 8.0, "section": "AYAM / DAGING", "photo": "", "kind": "food"}, {"id": "i73", "name": "Merah", "price": 8.0, "section": "AYAM / DAGING", "photo": "", "kind": "food"}, {"id": "i74", "name": "Halia", "price": 8.0, "section": "AYAM / DAGING", "photo": "", "kind": "food"}, {"id": "i75", "name": "Kicap", "price": 8.0, "section": "AYAM / DAGING", "photo": "", "kind": "food"}, {"id": "i76", "name": "Paprik", "price": 8.0, "section": "AYAM / DAGING", "photo": "", "kind": "food"}, {"id": "i77", "name": "Goreng Kunyit", "price": 8.0, "section": "AYAM / DAGING", "photo": "", "kind": "food"}, {"id": "i78", "name": "Phat Phet Thai", "price": 8.0, "section": "AYAM / DAGING", "photo": "", "kind": "food"}, {"id": "i79", "name": "Petai", "price": 9.0, "section": "AYAM / DAGING", "photo": "", "kind": "food"}, {"id": "i80", "name": "Gajus", "price": 14.0, "section": "AYAM / DAGING", "photo": "", "kind": "drink"}, {"id": "i81", "name": "Sup", "price": 18.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i82", "name": "Pedas", "price": 18.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i83", "name": "Merah", "price": 18.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i84", "name": "Halia", "price": 18.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i85", "name": "Kicap", "price": 18.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i86", "name": "Paprik", "price": 18.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i87", "name": "Masam Manis", "price": 18.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i88", "name": "Petai", "price": 19.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i89", "name": "Kari Thai", "price": 20.0, "section": "KETAM", "photo": "", "kind": "food"}, {"id": "i90", "name": "Sup", "price": 12.0, "section": "LALA", "photo": "", "kind": "food"}, {"id": "i91", "name": "Pedas", "price": 12.0, "section": "LALA", "photo": "", "kind": "food"}, {"id": "i92", "name": "Merah", "price": 12.0, "section": "LALA", "photo": "", "kind": "food"}, {"id": "i93", "name": "Halia", "price": 12.0, "section": "LALA", "photo": "", "kind": "food"}, {"id": "i94", "name": "Kicap", "price": 12.0, "section": "LALA", "photo": "", "kind": "food"}, {"id": "i95", "name": "Paprik", "price": 12.0, "section": "LALA", "photo": "", "kind": "food"}, {"id": "i96", "name": "Masam Manis", "price": 12.0, "section": "LALA", "photo": "", "kind": "food"}, {"id": "i97", "name": "Petai", "price": 13.0, "section": "LALA", "photo": "", "kind": "food"}, {"id": "i98", "name": "Siakap", "price": 45.0, "section": "IKAN", "photo": "", "kind": "food"}, {"id": "i99", "name": "Talapia", "price": 25.0, "section": "IKAN", "photo": "", "kind": "food"}, {"id": "i100", "name": "Kembong", "price": 15.0, "section": "IKAN", "photo": "", "kind": "food"}, {"id": "i101", "name": "Kerabu Nasi Kerabu", "price": 8.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i102", "name": "Kerabu Ikan Bilis", "price": 8.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i103", "name": "Kerabu Ayam", "price": 8.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i104", "name": "Kerabu Daging", "price": 9.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i105", "name": "Kerabu Mangga", "price": 10.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i106", "name": "Kerabu Ayam Spicy", "price": 10.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i107", "name": "Kerabu Maggi", "price": 10.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i108", "name": "Kerabu Seafood", "price": 12.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i109", "name": "Kerabu Sosej", "price": 8.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i110", "name": "Kerabu Campur", "price": 12.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i111", "name": "Kerabu Sotong", "price": 10.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i112", "name": "Kerabu Kaki Ayam", "price": 14.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i113", "name": "Kerabu Telur Ikan", "price": 14.0, "section": "KERABU", "photo": "", "kind": "food"}, {"id": "i114", "name": "Kengsom Ayam", "price": 9.0, "section": "KENGSOM", "photo": "", "kind": "food"}, {"id": "i115", "name": "Kengsom Daging", "price": 10.0, "section": "KENGSOM", "photo": "", "kind": "food"}, {"id": "i116", "name": "Kengsom Udang", "price": 9.0, "section": "KENGSOM", "photo": "", "kind": "food"}, {"id": "i117", "name": "Kengsom Ikan Kembong", "price": 15.0, "section": "KENGSOM", "photo": "", "kind": "food"}, {"id": "i118", "name": "Kengsom Ikan Siakap", "price": 45.0, "section": "KENGSOM", "photo": "", "kind": "food"}, {"id": "i119", "name": "Kengsom Ketam", "price": 18.0, "section": "KENGSOM", "photo": "", "kind": "food"}, {"id": "i120", "name": "Tauhu Pad Kra Pau", "price": 15.0, "section": "PAD KRA PAU", "photo": "", "kind": "food"}, {"id": "i121", "name": "Tauhu Sos Sizzling", "price": 15.0, "section": "PAD KRA PAU", "photo": "", "kind": "food"}, {"id": "i122", "name": "Ayam", "price": 9.0, "section": "MASAK SAMSENG", "photo": "", "kind": "food"}, {"id": "i123", "name": "Daging", "price": 10.0, "section": "MASAK SAMSENG", "photo": "", "kind": "food"}, {"id": "i124", "name": "Puyuh", "price": 12.0, "section": "MASAK SAMSENG", "photo": "", "kind": "food"}, {"id": "i125", "name": "Seafood", "price": 13.0, "section": "MASAK SAMSENG", "photo": "", "kind": "food"}, {"id": "i126", "name": "Somtam Thai", "price": 10.0, "section": "SET SOMTAM", "photo": "", "kind": "food"}, {"id": "i127", "name": "Somtam Mangga", "price": 10.0, "section": "SET SOMTAM", "photo": "", "kind": "food"}, {"id": "i128", "name": "Somtam Buah", "price": 10.0, "section": "SET SOMTAM", "photo": "", "kind": "food"}, {"id": "i129", "name": "Somtam Telur Masin", "price": 12.0, "section": "SET SOMTAM", "photo": "", "kind": "food"}, {"id": "i130", "name": "Somtam Jagung", "price": 10.0, "section": "SET SOMTAM", "photo": "", "kind": "food"}, {"id": "i131", "name": "Somtam Kerang", "price": 15.0, "section": "SET SOMTAM", "photo": "", "kind": "food"}, {"id": "i132", "name": "Somtam Seafood", "price": 15.0, "section": "SET SOMTAM", "photo": "", "kind": "food"}, {"id": "i133", "name": "Somtam Goreng", "price": 15.0, "section": "SET SOMTAM", "photo": "", "kind": "food"}, {"id": "i134", "name": "Set Somtam Talam", "price": 110.0, "section": "SET SOMTAM TALAM", "photo": "", "kind": "food"}, {"id": "i135", "name": "Keropok Keping", "price": 5.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i136", "name": "Keropok Lekor", "price": 7.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i137", "name": "Rojak Buah", "price": 7.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i138", "name": "French Fries", "price": 7.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i139", "name": "Roti Stim Sangkaya", "price": 8.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i140", "name": "Cendawan Tepung", "price": 8.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i141", "name": "Sotong Tepung", "price": 10.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i142", "name": "Udang Tepung", "price": 10.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i143", "name": "Donut Udang", "price": 12.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i144", "name": "Tauhu Pad Kra Paw", "price": 12.0, "section": "SNACK", "photo": "", "kind": "food"}, {"id": "i145", "name": "Nasi Bubur", "price": 7.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i146", "name": "Chicken Chop", "price": 15.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i147", "name": "Chicken Grill", "price": 15.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i148", "name": "Lamb Chop", "price": 20.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i149", "name": "Tomsep Campur", "price": 15.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i150", "name": "Daging Harimau Menangis", "price": 15.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i151", "name": "Sizzling Seafood Turbo", "price": 22.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i152", "name": "Nasi Goreng CKE", "price": 18.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i153", "name": "Pulut Mangga", "price": 10.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i154", "name": "Maggi Celup", "price": 10.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i155", "name": "Mee / Bihun / K.Teow Celup", "price": 10.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i156", "name": "Shellout", "price": 49.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i157", "name": "Set Nasi Shaw-wang", "price": 15.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i158", "name": "Ikan Miang Pla Pau", "price": 45.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i159", "name": "Pulut Ayam Goreng", "price": 12.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i160", "name": "Kerang Turbo", "price": 19.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i161", "name": "Seafood Turbo", "price": 25.0, "section": "SPECIAL", "photo": "", "kind": "food"}, {"id": "i162", "name": "Pulut Ayam", "price": 12.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i163", "name": "Nasi Kaumok", "price": 12.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i164", "name": "Hormok Seafood", "price": 18.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i165", "name": "Telur Kuali", "price": 7.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i166", "name": "Roti Sangkaya", "price": 9.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i167", "name": "Seafood Kari Thai", "price": 22.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i168", "name": "Kari Ketam", "price": 20.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i169", "name": "Siakap Luyson", "price": 50.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i170", "name": "Nasi Ayam Spicy", "price": 12.0, "section": "MENU BERGAMBAR", "photo": "", "kind": "food"}, {"id": "i171", "name": "SET A", "price": 75.0, "section": "MAKANAN SET", "photo": "", "kind": "food"}, {"id": "i172", "name": "SET B", "price": 95.0, "section": "MAKANAN SET", "photo": "", "kind": "food"}, {"id": "i173", "name": "SET C", "price": 125.0, "section": "MAKANAN SET", "photo": "", "kind": "food"}, {"id": "i174", "name": "SET D", "price": 195.0, "section": "MAKANAN SET", "photo": "", "kind": "food"}, {"id": "i175", "name": "SET PAD KRA PAW", "price": 13.0, "section": "MAKANAN SET", "photo": "", "kind": "food"}, {"id": "i176", "name": "SET NASI SHAW-WANG", "price": 15.0, "section": "MAKANAN SET", "photo": "", "kind": "food"}, {"id": "i177", "name": "SET NASI BUDU", "price": 15.0, "section": "MAKANAN SET", "photo": "", "kind": "food"}, {"id": "i178", "name": "Milo Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i179", "name": "Milo Panas", "price": 3.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i180", "name": "Milo Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i181", "name": "Nescafe Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i182", "name": "Nescafe Panas", "price": 3.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i183", "name": "Nescafe Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i184", "name": "Neslo Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i185", "name": "Neslo Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i186", "name": "Neslo Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i187", "name": "Teh O Limau Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i188", "name": "Teh O Limau Panas", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i189", "name": "Teh O Limau Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i190", "name": "Teh O Sejuk", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i191", "name": "Teh O Panas", "price": 2.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i192", "name": "Teh O Bungkus", "price": 3.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i193", "name": "Teh O Laici Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i194", "name": "Teh O Laici Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i195", "name": "Teh O Laici Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i196", "name": "Teh O Lemon Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i197", "name": "Teh O Lemon Panas", "price": 3.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i198", "name": "Teh O Lemon Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i199", "name": "Teh Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i200", "name": "Teh Panas", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i201", "name": "Teh Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i202", "name": "Kopi Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i203", "name": "Kopi Panas", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i204", "name": "Kopi Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i205", "name": "Kopi O Sejuk", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i206", "name": "Kopi O Panas", "price": 2.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i207", "name": "Kopi O Bungkus", "price": 3.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i208", "name": "Barli Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i209", "name": "Barli Panas", "price": 2.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i210", "name": "Barli Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i211", "name": "Sirap Sejuk", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i212", "name": "Sirap Panas", "price": 2.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i213", "name": "Sirap Bungkus", "price": 3.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i214", "name": "Sirap Bandung Sejuk", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i215", "name": "Sirap Bandung Panas", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i216", "name": "Sirap Bandung Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i217", "name": "Sirap Laici Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i218", "name": "Sirap Laici Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i219", "name": "Sirap Laici Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i220", "name": "Sunquick Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i221", "name": "Sunquick Panas", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i222", "name": "Sunquick Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i223", "name": "Limau Sejuk", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i224", "name": "Limau Panas", "price": 2.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i225", "name": "Limau Bungkus", "price": 3.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i226", "name": "Limau Asam Boi Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i227", "name": "Limau Asam Boi Panas", "price": 2.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i228", "name": "Limau Asam Boi Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i229", "name": "Tembikai Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i230", "name": "Tembikai Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i231", "name": "Tembikai Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i232", "name": "Tembikai Laici Sejuk", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i233", "name": "Tembikai Laici Panas", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i234", "name": "Tembikai Laici Bungkus", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i235", "name": "Oren Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i236", "name": "Oren Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i237", "name": "Oren Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i238", "name": "Oren Susu Sejuk", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i239", "name": "Oren Susu Panas", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i240", "name": "Oren Susu Bungkus", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i241", "name": "Carrot Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i242", "name": "Carrot Panas", "price": 3.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i243", "name": "Carrot Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i244", "name": "Carrot Susu Sejuk", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i245", "name": "Carrot Susu Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i246", "name": "Carrot Susu Bungkus", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i247", "name": "Tomato Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i248", "name": "Tomato Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i249", "name": "Tomato Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i250", "name": "Tomato Susu Sejuk", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i251", "name": "Tomato Susu Panas", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i252", "name": "Tomato Susu Bungkus", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i253", "name": "Nenas Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i254", "name": "Nenas Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i255", "name": "Nenas Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i256", "name": "Lemon Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i257", "name": "Lemon Panas", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i258", "name": "Lemon Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i259", "name": "Epal Sejuk", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i260", "name": "Epal Panas", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i261", "name": "Epal Bungkus", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i262", "name": "Epal Asam Boi Sejuk", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i263", "name": "Epal Asam Boi Panas", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i264", "name": "Epal Asam Boi Bungkus", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i265", "name": "Extra Joss Anggur Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i266", "name": "Extra Joss Anggur Panas", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i267", "name": "Extra Joss Anggur Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i268", "name": "Extra Joss Mangga Sejuk", "price": 4.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i269", "name": "Extra Joss Mangga Panas", "price": 3.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i270", "name": "Extra Joss Mangga Bungkus", "price": 4.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i271", "name": "Greentea Sejuk", "price": 6.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i272", "name": "Greentea Panas", "price": 5.0, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i273", "name": "Greentea Bungkus", "price": 6.5, "section": "MINUMAN", "photo": "", "kind": "drink"}, {"id": "i274", "name": "Cappuccino", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i275", "name": "Mocha", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i276", "name": "Vanila", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i277", "name": "Keladi", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i278", "name": "Coklat", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i279", "name": "Coco", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i280", "name": "Mangga", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i281", "name": "Epal", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i282", "name": "Laici", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i283", "name": "Strawberi", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}, {"id": "i284", "name": "Mango Float", "price": 8.0, "section": "AIS BLENDED", "photo": "", "kind": "drink"}], "qrUrl": "https://drive.google.com/file/d/1lHUOeumqRHsqjFZDyo8Yr0VJ_e9CX--t/view?usp=drivesdk", "printing": false}</script>
+<script>/* Shared by BOTH live boards (B1 dark / B2 light): theme switch, Bluetooth printers, DuitNow QR uploader.
+   Each board calls ZBS.init(cfg, {post(body, cb), refresh()}) once. post() must add that board's PIN / role. */
+(function () {
+  'use strict';
+  var Z = window.ZBS = {}, cfg = {}, ctx = {}, root = null;
+  var st = { qrs: [], active: '', url: '' }, W = 32;
+  var CSS = '.zbs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-bottom:12px;min-width:0}' +
+    '.zbs-card{background:var(--zb-panel);border:1px solid var(--zb-line);border-radius:16px;padding:14px;min-width:0;color:var(--zb-text)}' +
+    '.zbs-card h2{font-size:16px;margin-bottom:6px}.zbs-card p,.zbs-m{color:var(--zb-muted);font-size:13px;margin:4px 0}' +
+    '.zbs-card input{width:100%;margin:6px 0;padding:10px 12px;border-radius:10px;border:1.5px solid var(--zb-line);background:var(--zb-bg);color:var(--zb-text);font:inherit}' +
+    '.zbs-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 13px;border-radius:11px;border:1.5px solid var(--zb-line);background:var(--zb-bg);color:var(--zb-text);font:700 14px system-ui,sans-serif;cursor:pointer}' +
+    '.zbs-b.pri{background:var(--zb-accent);border-color:var(--zb-accent);color:var(--zb-on-accent)}.zbs-b.bad{color:#dc2626}' +
+    '.zbs-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--zb-line);min-width:0}.zbs-row>div{flex:1;min-width:0}' +
+    '.zbs-row img{width:52px;height:52px;object-fit:contain;background:#fff;border:1px solid var(--zb-line);border-radius:8px;flex:none}' +
+    '.zbs-on{color:#059669;font-weight:700}.zbs-err{color:#dc2626;font-size:13px;margin:6px 0}';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem('zbs_' + cfg.slug + '_' + k); if (v === null) localStorage.removeItem('zbs_' + cfg.slug + '_' + k); else localStorage.setItem('zbs_' + cfg.slug + '_' + k, v); } catch (e) {} return null; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function b(c, x, f) { var e = el('button', 'zbs-b ' + c, x); e.type = 'button'; if (f) e.addEventListener('click', f); return e; }
+  function toast(m) { var t = el('div', '', m); t.style.cssText = 'position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:9999;font-size:14px;max-width:92vw'; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  Z.toast = toast;
+  Z.init = function (c, x) {
+    cfg = c || {}; ctx = x || {}; st.url = cfg.qrUrl || '';
+    var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
+    if (cfg.printing) setTimeout(Z.restore, 0);
+  };
+
+  /* ---------- Dark / Light switch (remembered on this device for both boards) ---------- */
+  Z.theme = function (btn, def) {
+    var key = 'zbs_theme';
+    function get() { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    function apply(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'dark' ? '#0b0f17' : '#059669');
+      if (btn) btn.textContent = '🌓 ' + (t === 'dark' ? 'Light' : 'Dark');
+    }
+    apply(get() || def);
+    if (btn) btn.addEventListener('click', function () {
+      var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(key, n); } catch (e) {} apply(n);
+    });
+  };
+
+  /* ---------- items / dockets ---------- */
+  var DRINK_RE = /(minum|drink|beverage|^air\b|\bair\b|teh|kopi|coffee|latte|milo|jus\b|juice|ais\b|sirap|cendol|smoothie|soda|tea\b|milk|susu|nescafe|cincau|mocktail|cola|100plus)/i;
+  Z.isDrink = function (it) {
+    if (it.kind) return it.kind === 'drink';
+    var m = (cfg.menu || []).filter(function (x) { return x.name === it.name; })[0];
+    if (m) return m.kind === 'drink' || (!m.kind && DRINK_RE.test((m.section || m.category || '') + ' ' + m.name));
+    return DRINK_RE.test(it.name);
+  };
+  Z.split = function (items) { var f = [], d = []; (items || []).forEach(function (it) { (Z.isDrink(it) ? d : f).push(it); }); return { food: f, drink: d }; };
+  var CHN = { dinein: 'DINE-IN', takeaway: 'TAKEAWAY', grab: 'GRAB', shopee: 'SHOPEE' };
+  Z.chLabel = function (o) { var c = o.channel && CHN[o.channel] ? o.channel : (o.how === 'dinein' ? 'dinein' : 'takeaway'); return c === 'dinein' && o.table ? 'DINE-IN · MEJA ' + o.table : CHN[c]; };
+  function hhmm(iso) { var d = new Date(iso); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function dash() { return new Array(W + 1).join('-'); }
+  function ascii(s) { return String(s).normalize('NFKD').replace(/[^\x20-\x7e]/g, ''); }
+  Z.lr = function (l, r) { l = ascii(l); r = ascii(r); return l + new Array(Math.max(1, W - l.length - r.length) + 1).join(' ') + r; };
+  function docket(o, items, title) {
+    var L = [{ t: title, big: true, bold: true }, { t: Z.chLabel(o), bold: true }, { t: String(o.id) + '  ' + hhmm(o.created_at) }];
+    if (o.customer) L.push({ t: 'Nama: ' + o.customer });
+    L.push({ t: dash() });
+    items.forEach(function (it) { L.push({ t: it.qty + 'x ' + it.name, bold: true }); if (it.note) L.push({ t: '  >> ' + it.note }); });
+    if (o.notes) { L.push({ t: dash() }); L.push({ t: 'Nota: ' + o.notes }); }
+    return L;
+  }
+  Z.receiptLines = function (title, items, total, method) {
+    var L = [{ t: cfg.name || '', bold: true, big: true }, { t: 'RESIT RASMI' }, { t: new Date().toLocaleString('ms-MY') }, { t: title }, { t: dash() }];
+    items.forEach(function (it) { L.push({ t: Z.lr(it.qty + 'x ' + it.name, it.price == null ? '-' : 'RM' + (it.price * it.qty).toFixed(2)) }); if (it.note) L.push({ t: '  >> ' + it.note }); });
+    L.push({ t: dash() }); L.push({ t: Z.lr('JUMLAH', 'RM' + Number(total).toFixed(2)), bold: true }); L.push({ t: 'Bayaran: ' + method }); L.push({ t: 'Terima kasih!' });
+    return L;
+  };
+
+  /* ---------- Bluetooth ESC/POS printers (only when the +RM150 printing add-on is on) ---------- */
+  var SERVICES = ['000018f0-0000-1000-8000-00805f9b34fb', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '49535343-fe7d-4ae5-8fa9-9fafd205e455', '0000ffe0-0000-1000-8000-00805f9b34fb', '0000fff0-0000-1000-8000-00805f9b34fb'];
+  var P = { food: null, bar: null, cash: null }, PN = { food: 'Food', bar: 'Bar', cash: 'Cashier' };
+  function find(dev) {
+    return dev.gatt.connect().then(function (srv) { return srv.getPrimaryServices(); }).then(function (svcs) {
+      var chain = Promise.resolve(null);
+      svcs.forEach(function (s) { chain = chain.then(function (f) { if (f) return f; return s.getCharacteristics().then(function (cs) { return cs.filter(function (c) { return c.properties.write || c.properties.writeWithoutResponse; })[0] || null; }); }); });
+      return chain;
+    });
+  }
+  /* saved printers: remembered per tablet/phone so a refresh needs no Bluetooth picker */
+  function savedGet() { try { return JSON.parse(localStorage.getItem('bt_saved_' + cfg.slug) || '{}'); } catch (e) { return {}; } }
+  function savedSet(o) { try { localStorage.setItem('bt_saved_' + cfg.slug, JSON.stringify(o)); } catch (e) {} }
+  function connected(k) { var p = P[k]; return !!(p && p.ch && p.dev.gatt && p.dev.gatt.connected); }
+  function attach(kind, dev) {
+    return find(dev).then(function (ch) {
+      if (!ch) throw new Error('no writable characteristic');
+      P[kind] = { dev: dev, ch: ch };
+      if (!dev._zbs) { dev._zbs = 1; dev.addEventListener('gattserverdisconnected', function () { if (P[kind]) P[kind].ch = null; Z.repaint(); banner(); setTimeout(function () { if (!connected(kind)) quiet(kind); }, 2500); }); }
+      Z.repaint(); banner(); return true;
+    });
+  }
+  function quiet(kind) {                       /* silent reconnect: no picker, no tap */
+    var sv = savedGet()[kind]; if (!sv || !navigator.bluetooth || !navigator.bluetooth.getDevices) return Promise.resolve(false);
+    return navigator.bluetooth.getDevices().then(function (list) {
+      var dev = list.filter(function (d) { return d.id === sv.id; })[0]; if (!dev) return false;
+      return attach(kind, dev).then(function () { return true; });
+    }).catch(function () { return false; });
+  }
+  Z.pair = function (kind) {
+    if (!cfg.printing) return;
+    if (!navigator.bluetooth) { toast('Bluetooth web tidak disokong. Guna Chrome (Android / PC).'); return; }
+    navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: SERVICES }).then(function (dev) {
+      return attach(kind, dev).then(function () {
+        var sv = savedGet(); sv[kind] = { id: dev.id, name: dev.name || 'printer' }; savedSet(sv); ls('pr_' + kind, dev.name || 'printer');
+        toast('✅ ' + PN[kind] + ' BT: ' + (dev.name || 'printer')); Z.repaint(); banner();
+      });
+    }).catch(function (e) { if (e && e.name !== 'NotFoundError') toast('⚠ Gagal sambung printer'); });
+  };
+  /* one tap reconnects every saved printer (the tap is the user gesture Chrome may require) */
+  Z.reconnectAll = function () {
+    var sv = savedGet(), kinds = Object.keys(sv).filter(function (k) { return !connected(k); }), chain = Promise.resolve(), failed = [];
+    kinds.forEach(function (k) { chain = chain.then(function () { return quiet(k).then(function (ok) { if (!ok) failed.push(k); }); }); });
+    return chain.then(function () {
+      banner();
+      if (failed.length) { toast('Printer ' + failed.map(function (k) { return PN[k]; }).join(', ') + ' tidak dijumpai: hidupkan printer, atau pasang semula di Settings'); }
+      else toast('✅ Printer disambung semula');
+    });
+  };
+  function banner() {
+    var b = document.getElementById('zbs-banner'), sv = savedGet(), lost = Object.keys(sv).filter(function (k) { return !connected(k); });
+    if (!cfg.printing || !lost.length) { if (b) b.remove(); return; }
+    if (!b) {
+      b = el('button', ''); b.id = 'zbs-banner'; b.type = 'button';
+      b.style.cssText = 'display:block;width:100%;position:sticky;top:0;z-index:9998;background:#facc15;color:#422006;border:0;padding:12px 14px;font:700 15px system-ui,sans-serif;text-align:center;cursor:pointer;border-bottom:2px solid #ca8a04';
+      b.addEventListener('click', function () { Z.reconnectAll(); });
+      document.body.insertBefore(b, document.body.firstChild);
+    }
+    b.textContent = '🖨️ Printer terputus — Ketik di sini untuk sambung semula (' + lost.map(function (k) { return PN[k]; }).join(', ') + ')';
+  }
+  Z.restore = function () {                    /* on every page load / refresh */
+    if (!cfg.printing) return;
+    var sv = savedGet(), kinds = Object.keys(sv); if (!kinds.length) return;
+    banner();                                  /* shown immediately; disappears if the silent reconnect works */
+    var chain = Promise.resolve(); kinds.forEach(function (k) { chain = chain.then(function () { return quiet(k); }); });
+    chain.then(banner);
+    setInterval(function () { if (document.hidden) return; var lost = Object.keys(savedGet()).filter(function (k) { return !connected(k); }); lost.forEach(quiet); banner(); }, 20000);
+  };
+  function escpos(lines) {
+    var by = [0x1b, 0x40], enc = new TextEncoder();
+    lines.forEach(function (l) {
+      if (l.big) by.push(0x1d, 0x21, 0x11); if (l.bold) by.push(0x1b, 0x45, 1);
+      enc.encode(ascii(l.t) + '\n').forEach(function (x) { by.push(x); });
+      if (l.big) by.push(0x1d, 0x21, 0); if (l.bold) by.push(0x1b, 0x45, 0);
+    });
+    by.push(0x0a, 0x0a, 0x0a, 0x1d, 0x56, 0x42, 0x00); return new Uint8Array(by);
+  }
+  Z.print = function (kind, lines) {
+    var p = P[kind]; if (!cfg.printing) return Promise.resolve(false);
+    if (!p) { toast('🖨️ ' + PN[kind] + ' BT belum disambung (Settings)'); return Promise.resolve(false); }
+    var data = escpos(lines), ready = (p.ch && p.dev.gatt.connected) ? Promise.resolve(p.ch) : find(p.dev).then(function (c) { p.ch = c; Z.repaint(); return c; });
+    return ready.then(function (ch) {
+      var chain = Promise.resolve();
+      for (var i = 0; i < data.length; i += 100) (function (part) { chain = chain.then(function () { return ch.properties.writeWithoutResponse ? ch.writeValueWithoutResponse(part) : ch.writeValue(part); }).then(function () { return new Promise(function (r) { setTimeout(r, 40); }); }); })(data.slice(i, i + 100));
+      return chain.then(function () { return true; });
+    }).catch(function () { toast('⚠ Cetak gagal (' + PN[kind] + ')'); return false; });
+  };
+  Z.printOrder = function (o, manual) {         /* food -> Food BT, drinks -> Bar BT */
+    var s = Z.split(o.items), jobs = [];
+    if (s.food.length) jobs.push(Z.print('food', docket(o, s.food, 'MAKANAN')));
+    if (s.drink.length) jobs.push(Z.print('bar', docket(o, s.drink, 'MINUMAN')));
+    return Promise.all(jobs).then(function (r) { if (manual && r.length && r.every(Boolean)) toast('🖨️ Dicetak'); });
+  };
+  Z.autoPrint = function (orders) {              /* each order is printed once per device */
+    if (!cfg.printing || !(P.food || P.bar)) return;
+    var done = []; try { done = JSON.parse(ls('printed') || '[]'); } catch (e) {}
+    orders.forEach(function (o) { if (done.indexOf(o.id) < 0) { Z.printOrder(o); done.push(o.id); } });
+    ls('printed', JSON.stringify(done.slice(-300)));
+  };
+  Z.hasPrinters = function () { return !!cfg.printing; };
+
+  /* ---------- DuitNow QR: upload to the owner's Google Drive, switch the active one ---------- */
+  Z.setQr = function (d) {
+    if (!d) return;
+    var before = JSON.stringify([st.url, st.qrs, st.active]);
+    st.url = d.qr || cfg.qrUrl || ''; if (d.qrs) { st.qrs = d.qrs; st.active = d.qr_active || ''; }
+    if (JSON.stringify([st.url, st.qrs, st.active]) !== before) Z.repaint();      /* never wipe the form while the owner is choosing a file */
+  };
+  Z.qrUrl = function () { return st.url || ls('local_qr') || ''; };
+  function resize(file, cb) {
+    var fr = new FileReader(); fr.onerror = function () { cb(null); };
+    fr.onload = function () {
+      var im = new Image(); im.onerror = function () { cb(null); };
+      im.onload = function () {
+        var s = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', 0.88));
+      }; im.src = fr.result;
+    }; fr.readAsDataURL(file);
+  }
+  function qrCard() {
+    var card = el('div', 'zbs-card'), msg = el('div', 'zbs-err');
+    card.appendChild(el('h2', '', '📱 DuitNow QR'));
+    card.appendChild(el('p', '', 'Muat naik QR (Maybank, TNG, CIMB…). Disimpan dalam Google Drive anda; pilih satu sebagai QR aktif untuk Cashier.'));
+    var lab = el('input'); lab.placeholder = 'Label (cth: Maybank DuitNow)'; card.appendChild(lab);
+    var f = el('input'); f.type = 'file'; f.accept = 'image/*'; card.appendChild(f);
+    var pending = null;
+    var up = b('pri', '⬆️ Muat naik QR', function () {
+      msg.textContent = ''; if (!f.files[0]) { msg.textContent = 'Pilih gambar QR dahulu.'; return; }
+      up.disabled = true; up.textContent = 'Memuat naik…';
+      resize(f.files[0], function (data) {
+        if (!data) { msg.textContent = 'Gambar tidak boleh dibaca. Cuba JPG/PNG lain.'; up.disabled = false; up.textContent = '⬆️ Muat naik QR'; return; }
+        pending = data;
+        function fallback(why) {
+          msg.textContent = '⚠ ' + why;
+          var lb = b('', '💾 Guna QR ini pada peranti ini sahaja', function () { ls('local_qr', pending); st.url = st.url || pending; toast('✅ QR disimpan pada peranti ini'); Z.repaint(); });
+          lb.style.marginTop = '6px'; card.insertBefore(lb, msg.nextSibling);
+        }
+        if (!cfg.script) { fallback('Google Apps Script URL belum disambung, jadi QR tidak boleh dimuat naik ke Drive.'); up.disabled = false; up.textContent = '⬆️ Muat naik QR'; return; }
+        ctx.post({ action: 'qr_upload', label: lab.value.trim() || 'DuitNow QR', data: data }, function (d) {
+          up.disabled = false; up.textContent = '⬆️ Muat naik QR';
+          if (d && d.ok) { toast('✅ QR disimpan ke Google Drive'); ctx.refresh && ctx.refresh(); return; }
+          var e = String((d && d.error) || ''), hint = /permission|authori|DriveApp|scope/i.test(e) ? ' Buka Apps Script, jalankan fungsi authorizeDrive sekali, kemudian Deploy > New version.' : (/unknown action|role|PIN/i.test(e) ? ' Skrip Apps Script anda belum dikemas kini ke gas_board_b2.gs.' : '');
+          fallback((e || 'Tiada sambungan ke Apps Script.') + hint);
+        });
+      });
+    });
+    card.appendChild(up); card.appendChild(msg);
+    var h = el('h2', '', 'QR aktif'); h.style.marginTop = '12px'; card.appendChild(h);
+    if (!st.qrs.length) card.appendChild(el('p', '', Z.qrUrl() ? 'Menggunakan QR semasa (URL / peranti ini).' : 'Belum ada QR.'));
+    st.qrs.forEach(function (q) {
+      var r = el('div', 'zbs-row'), im = el('img'); im.src = q.url; im.alt = q.label; r.appendChild(im);
+      var d = el('div'); d.appendChild(el('b', '', q.label)); d.appendChild(el('div', q.id === st.active ? 'zbs-on' : 'zbs-m', q.id === st.active ? '✅ Aktif' : '')); r.appendChild(d);
+      if (q.id !== st.active) r.appendChild(b('pri', 'Guna', function () { ctx.post({ action: 'qr_activate', id: q.id }, function () { ctx.refresh && ctx.refresh(); }); }));
+      r.appendChild(b('bad', '✕', function () { if (confirm('Padam QR ini?')) ctx.post({ action: 'qr_delete', id: q.id }, function () { ctx.refresh && ctx.refresh(); }); }));
+      card.appendChild(r);
+    });
+    return card;
+  }
+  function printCard() {
+    var card = el('div', 'zbs-card'); card.appendChild(el('h2', '', '🖨️ Printer Bluetooth'));
+    card.appendChild(el('p', '', 'Pasang 3 printer terma 58mm (ESC/POS, cth Xprinter). Pesanan baharu: makanan → Food, minuman → Bar; resit → Cashier. Perlu Chrome (Android / PC). Printer yang dipasang diingati pada peranti ini dan disambung semula secara automatik apabila halaman dimuat semula. Biarkan tab ini terbuka sepanjang syif; jangan muat semula secara manual.'));
+    [['food', '🍳 Food BT'], ['bar', '🥤 Bar BT'], ['cash', '🧾 Cashier BT']].forEach(function (x) {
+      var p = P[x[0]], on = p && p.ch && p.dev.gatt.connected, r = el('div', 'zbs-row'), d = el('div');
+      d.appendChild(el('b', '', x[1])); d.appendChild(el('div', on ? 'zbs-on' : 'zbs-m', on ? '✅ ' + (p.dev.name || 'Disambung') : (ls('pr_' + x[0]) ? 'Tersimpan: ' + ls('pr_' + x[0]) + ' (terputus)' : 'Belum dipasang')));
+      r.appendChild(d); r.appendChild(b(on ? '' : 'pri', on ? 'Tukar' : (ls('pr_' + x[0]) ? 'Sambung' : 'Pasang'), function () { if (!on && ls('pr_' + x[0])) Z.reconnectAll().then(function () { if (!connected(x[0])) Z.pair(x[0]); }); else Z.pair(x[0]); }));
+      if (on) r.appendChild(b('', 'Uji', function () { Z.print(x[0], [{ t: 'UJIAN ' + PN[x[0]].toUpperCase(), big: true, bold: true }, { t: new Date().toLocaleString('ms-MY') }]); }));
+      card.appendChild(r);
+    });
+    return card;
+  }
+  /* Same layout in B1 and B2: QR upload & selection (owner) beside Bluetooth pairing (add-on clients only) */
+  Z.settingsPanel = function (opts) {
+    opts = opts || {}; var w = el('div', 'zbs-grid'); w._o = opts; root = w; build(); return w;
+  };
+  function build() {
+    if (!root) return; root.innerHTML = '';
+    if (root._o.qr) root.appendChild(qrCard());
+    if (cfg.printing) root.appendChild(printCard());
+    if (!root.children.length) root.hidden = true;
+  }
+  Z.repaint = function () { if (root && document.body.contains(root)) build(); };
+})();
+</script>
 <script>
 (function () {
   'use strict';
   var CFG = JSON.parse(document.getElementById('cfg').textContent);
   var $ = function (s) { return document.querySelector(s); };
   var KEY = 'b2_' + CFG.slug + '_';
-  var role = null, pin = '', orders = [], seen = null, tab = '', menu = (CFG.menu || []).slice(), qrs = [], qrActive = '', qrUrl = CFG.qrUrl || '';
+  var role = null, pin = '', orders = [], seen = null, tab = '', menu = (CFG.menu || []).slice(), seeded = false;
   var cart = {}, chan = 'dinein', cat = 'all', q = '', demo = false, polling = null;
   var CH = { dinein: ['DINE-IN', '#2563eb'], takeaway: ['TAKEAWAY', '#f59e0b'], grab: ['GRAB', '#10b981'], shopee: ['SHOPEE', '#ff6a4d'] };
-  var DRINK_RE = /(minum|drink|beverage|air |^air|teh|kopi|coffee|latte|milo|jus|juice|ais |^ais|sirap|cendol|smoothie|soda|tea|milk|susu|nescafe|cincau|mocktail|cola|100plus)/i;
-  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(KEY + k); if (v === null) localStorage.removeItem(KEY + k); else localStorage.setItem(KEY + k, v); } catch (e) {} return null; }
+    function ls(k, v) { try { if (v === undefined) return localStorage.getItem(KEY + k); if (v === null) localStorage.removeItem(KEY + k); else localStorage.setItem(KEY + k, v); } catch (e) {} return null; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function btn(c, x, f) { var b = el('button', c, x); b.type = 'button'; if (f) b.addEventListener('click', f); return b; }
   function money(n) { return 'RM' + Number(n || 0).toFixed(2); }
@@ -200,13 +454,8 @@ h2.h{font-size:17px;margin:14px 0 8px}
   /* ---------- order helpers ---------- */
   function chOf(o) { return o.channel && CH[o.channel] ? o.channel : (o.how === 'dinein' ? 'dinein' : 'takeaway'); }
   function chLabel(o) { var c = chOf(o); return c === 'dinein' && o.table ? 'DINE-IN · MEJA ' + o.table : CH[c][0]; }
-  function isDrink(it) {
-    if (it.kind) return it.kind === 'drink';
-    var m = menu.filter(function (x) { return x.name === it.name; })[0];
-    if (m) return m.kind === 'drink' || (!m.kind && DRINK_RE.test(m.section + ' ' + m.name));
-    return DRINK_RE.test(it.name);
-  }
-  function split(items) { var f = [], d = []; (items || []).forEach(function (it) { (isDrink(it) ? d : f).push(it); }); return { food: f, drink: d }; }
+  function isDrink(it) { return ZBS.isDrink(it); }
+  function split(items) { return ZBS.split(items); }
   function paid(o) { return !!o.paid; }
   function isKitchen(o) { return o.type === 'order' && ['PENDING_PAYMENT', 'IN_PROGRESS', 'READY'].indexOf(o.status) > -1; }
   function isDone(o) { return o.type === 'order' && o.status === 'COMPLETED' && !paid(o); }
@@ -223,69 +472,8 @@ h2.h{font-size:17px;margin:14px 0 8px}
     });
   }
   function speak() { try { var u = new SpeechSynthesisUtterance('Pesanan baharu diterima'); u.lang = 'ms-MY'; u.rate = 0.95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
-  var SERVICES = ['000018f0-0000-1000-8000-00805f9b34fb', 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', '49535343-fe7d-4ae5-8fa9-9fafd205e455', '0000ffe0-0000-1000-8000-00805f9b34fb', '0000fff0-0000-1000-8000-00805f9b34fb'];
-  var printers = { food: null, bar: null, cash: null };      // {dev, ch}
-  var PNAME = { food: 'Food', bar: 'Bar', cash: 'Cashier' };
-  function btFind(dev) {
-    return dev.gatt.connect().then(function (srv) { return srv.getPrimaryServices(); }).then(function (svcs) {
-      var chain = Promise.resolve(null);
-      svcs.forEach(function (s) { chain = chain.then(function (found) { if (found) return found; return s.getCharacteristics().then(function (cs) { return cs.filter(function (c) { return c.properties.write || c.properties.writeWithoutResponse; })[0] || null; }); }); });
-      return chain;
-    });
-  }
-  function pair(kind) {
-    if (!navigator.bluetooth) { toast('Bluetooth web tidak disokong. Guna Chrome (Android / PC).'); return; }
-    navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: SERVICES }).then(function (dev) {
-      return btFind(dev).then(function (ch) {
-        if (!ch) throw new Error('no writable characteristic');
-        printers[kind] = { dev: dev, ch: ch }; ls('pr_' + kind, dev.name || 'printer'); paintBt();
-        dev.addEventListener('gattserverdisconnected', function () { if (printers[kind]) printers[kind].ch = null; paintBt(); });
-        toast('✅ ' + PNAME[kind] + ' BT: ' + (dev.name || 'printer'));
-      });
-    }).catch(function (e) { if (e && e.name !== 'NotFoundError') toast('⚠ Gagal sambung printer'); });
-  }
-  function paintBt() {
-    ['food', 'bar', 'cash'].forEach(function (k) {
-      var b = $('#bt-' + k), p = printers[k], on = p && p.ch && p.dev.gatt.connected;
-      b.className = 'bt' + (on ? ' on' : ''); b.title = ls('pr_' + k) || 'belum dipasang';
-    });
-  }
-  function ascii(s) { return String(s).normalize('NFKD').replace(/[^\x20-\x7e]/g, ''); }
-  function escpos(lines) {
-    var bytes = [0x1b, 0x40], enc = new TextEncoder();
-    lines.forEach(function (l) {
-      if (l.big) bytes.push(0x1d, 0x21, 0x11); if (l.bold) bytes.push(0x1b, 0x45, 1);
-      enc.encode(ascii(l.t) + '\n').forEach(function (b) { bytes.push(b); });
-      if (l.big) bytes.push(0x1d, 0x21, 0); if (l.bold) bytes.push(0x1b, 0x45, 0);
-    });
-    bytes.push(0x0a, 0x0a, 0x0a, 0x1d, 0x56, 0x42, 0x00);
-    return new Uint8Array(bytes);
-  }
-  function btWrite(kind, data) {
-    var p = printers[kind]; if (!p) { toast('🖨️ ' + PNAME[kind] + ' BT belum disambung'); return Promise.resolve(false); }
-    var ready = (p.ch && p.dev.gatt.connected) ? Promise.resolve(p.ch) : btFind(p.dev).then(function (c) { p.ch = c; paintBt(); return c; });
-    return ready.then(function (ch) {
-      var chain = Promise.resolve();
-      for (var i = 0; i < data.length; i += 100) (function (part) { chain = chain.then(function () { return ch.properties.writeWithoutResponse ? ch.writeValueWithoutResponse(part) : ch.writeValue(part); }).then(function () { return new Promise(function (r) { setTimeout(r, 40); }); }); })(data.slice(i, i + 100));
-      return chain.then(function () { return true; });
-    }).catch(function () { toast('⚠ Cetak gagal (' + PNAME[kind] + ')'); return false; });
-  }
-  var W = 32;
-  function lr(l, r) { l = ascii(l); r = ascii(r); var sp = Math.max(1, W - l.length - r.length); return (l + new Array(sp + 1).join(' ') + r).slice(0, 48); }
-  function docket(o, items, title) {
-    var L = [{ t: title, big: true, bold: true }, { t: chLabel(o), bold: true }, { t: o.id + '  ' + hhmm(o.created_at) }];
-    if (o.customer) L.push({ t: 'Nama: ' + o.customer });
-    L.push({ t: new Array(W + 1).join('-') });
-    items.forEach(function (it) { L.push({ t: it.qty + 'x ' + it.name, bold: true }); if (it.note) L.push({ t: '  >> ' + it.note }); });
-    if (o.notes) { L.push({ t: new Array(W + 1).join('-') }); L.push({ t: 'Nota: ' + o.notes }); }
-    return L;
-  }
-  function printOrder(o, manual) {      // food -> Food BT, drinks -> Bar BT
-    var s = split(o.items), jobs = [];
-    if (s.food.length) jobs.push(btWrite('food', escpos(docket(o, s.food, 'MAKANAN'))));
-    if (s.drink.length) jobs.push(btWrite('bar', escpos(docket(o, s.drink, 'MINUMAN'))));
-    return Promise.all(jobs).then(function (r) { if (manual && r.every(Boolean)) toast('🖨️ Dicetak'); });
-  }
+  var ascii = function (x) { return String(x).normalize('NFKD').replace(/[^\x20-\x7e]/g, ''); };
+  var Z = window.ZBS;
 
   /* ---------- login / roles ---------- */
   function show(id) { ['#roles', '#pinv', '#app'].forEach(function (s) { $(s).hidden = s !== id; }); }
@@ -308,16 +496,18 @@ h2.h{font-size:17px;margin:14px 0 8px}
     role = r; unlockAudio(); show('#app');
     $('#rolelbl').textContent = { kitchen: '👨‍🍳 Kitchen / Bar', staff: '🧾 Staff / Cashier', owner: '👑 Owner' }[r];
     try { sessionStorage.setItem('b2role_' + CFG.slug, r); } catch (e) {}
-    tab = tabsFor()[0][0]; paintBt(); buildTabs(); refresh(true);
-    clearInterval(polling); polling = setInterval(function () { refresh(false); }, 5000);
+    tab = tabsFor()[0][0]; buildTabs(); refresh(true);
+    clearInterval(polling); polling = setInterval(function () { refresh(false); }, 9000);
   }
   function logout() { clearInterval(polling); role = null; pin = ''; seen = null; try { sessionStorage.clear(); } catch (e) {} show('#roles'); }
   function tabsFor() {
-    if (role === 'kitchen') return [['kitchen', '🍳 Kitchen / Bar']];
+    if (role === 'kitchen') return CFG.printing ? [['kitchen', '🍳 Kitchen / Bar'], ['set', '⚙️ Settings']] : [['kitchen', '🍳 Kitchen / Bar']];
     var t = [['menu', '🛒 Menu'], ['kitchen', '🍳 Kitchen / Bar'], ['done', '✅ Completed'], ['cancel', '🚫 Cancelled']];
     if (role === 'owner') t.push(['sales', '📊 Net Sales (RM)'], ['mgr', '🍽️ Manage Menu'], ['set', '⚙️ Settings']);
+    else if (CFG.printing) t.push(['set', '⚙️ Settings']);
     return t;
   }
+  function normMenu(m) { return { id: m.id, name: m.name, price: Number(m.price) || 0, section: m.section || m.category || 'Menu', kind: m.kind || '', image_url: m.image_url || '' }; }
   function counts() { return { kitchen: orders.filter(isKitchen).length, done: groups().length, cancel: orders.filter(function (o) { return o.status === 'CANCELLED'; }).length }; }
   function buildTabs() {
     var nav = $('#tabs'), c = counts(); nav.innerHTML = '';
@@ -332,17 +522,20 @@ h2.h{font-size:17px;margin:14px 0 8px}
     fetchList(function (d) {
       if (!d || !d.ok) { if (first) toast('⚠ Gagal memuat pesanan'); return; }
       orders = d.orders || [];
-      if (Array.isArray(d.menu) && d.menu.length) { var ids = {}; menu.forEach(function (m) { ids[m.name.toLowerCase()] = 1; }); d.menu.forEach(function (m) { if (!ids[m.name.toLowerCase()]) menu.push(m); }); }
-      if (d.qr) qrUrl = d.qr; if (d.qrs) { qrs = d.qrs; qrActive = d.qr_active; }
-      var printed = JSON.parse(ls('printed') || '[]'), fresh = [];
-      orders.forEach(function (o) { if (o.type === 'order' && (o.status === 'PENDING_PAYMENT' || o.status === 'IN_PROGRESS') && printed.indexOf(o.id) < 0) fresh.push(o); });
-      if (seen === null) { seen = true; if (fresh.length && !first) { /* nothing */ } }
-      if (fresh.length) {
-        var announce = ls('announced') ? JSON.parse(ls('announced')) : [];
-        var newOnes = fresh.filter(function (o) { return announce.indexOf(o.id) < 0; });
-        if (newOnes.length && !(first && newOnes.length > 3)) { bell(); speak(); }
-        fresh.forEach(function (o) { if (printers.food || printers.bar) printOrder(o); printed.push(o.id); announce.push(o.id); });
-        ls('printed', JSON.stringify(printed.slice(-300))); ls('announced', JSON.stringify(announce.slice(-300)));
+      if (Array.isArray(d.menu)) {
+        seeded = !!d.seeded;
+        if (seeded) menu = d.menu.filter(function (m) { return m.available !== false; }).map(normMenu);       /* the owner's Sheet is now the one source of truth */
+        else { var ids = {}; menu.forEach(function (m) { ids[m.name.toLowerCase()] = 1; }); d.menu.forEach(function (m) { if (!ids[m.name.toLowerCase()]) menu.push(normMenu(m)); }); }
+        CFG.menu = menu;
+      }
+      ZBS.setQr(d);
+      var fresh = orders.filter(function (o) { return o.type === 'order' && (o.status === 'PENDING_PAYMENT' || o.status === 'IN_PROGRESS'); });
+      var ann = []; try { ann = JSON.parse(ls('announced') || '[]'); } catch (e) {}
+      var newOnes = fresh.filter(function (o) { return ann.indexOf(o.id) < 0; });
+      if (newOnes.length) {
+        if (!(first && newOnes.length > 3)) { bell(); speak(); }
+        ZBS.autoPrint(newOnes);
+        newOnes.forEach(function (o) { ann.push(o.id); }); ls('announced', JSON.stringify(ann.slice(-300)));
       }
       buildTabs(); render();
     });
@@ -373,7 +566,7 @@ h2.h{font-size:17px;margin:14px 0 8px}
       if (o.notes) c.appendChild(el('div', 'note', '📝 ' + o.notes));
       if (role !== 'kitchen' && o.total != null) c.appendChild(el('div', 'meta', money(o.total)));
       var a = el('div', 'acts'); a.appendChild(btn('btn pri xl', '✔ COMPLETE', function () { setStatus(o, 'COMPLETED'); }));
-      a.appendChild(btn('btn sm', '🖨️', function () { printOrder(o, true); })); a.appendChild(btn('btn sm bad', '✕', function () { setStatus(o, 'CANCELLED'); }));
+      a.appendChild(btn('btn sm', '🖨️', function () { ZBS.printOrder(o, true); })); a.appendChild(btn('btn sm bad', '✕', function () { setStatus(o, 'CANCELLED'); }));
       c.appendChild(a); g.appendChild(c);
     }); v.appendChild(g);
   }
@@ -409,7 +602,7 @@ h2.h{font-size:17px;margin:14px 0 8px}
       var a = el('div', 'acts'); a.appendChild(btn('btn pri xl', '💳 Cash / QR', function () { openPay(gr); }));
       a.appendChild(btn('btn sm', '🔗 Merge Table', function () { openMerge(gr, gs); }));
       if (gr.merged) a.appendChild(btn('btn sm', '↩', function () { post({ action: 'merge', ids: gr.orders.map(function (o) { return o.id; }), group: '' }, function () { refresh(false); }); }));
-      a.appendChild(btn('btn sm', '🖨️', function () { var p = gr.orders[0]; printOrder(Object.assign({}, p, { items: gItems(gr) }), true); }));
+      a.appendChild(btn('btn sm', '🖨️', function () { var p = gr.orders[0]; ZBS.printOrder(Object.assign({}, p, { items: gItems(gr) }), true); }));
       c.appendChild(a); g.appendChild(c);
     }); v.appendChild(g);
   }
@@ -443,7 +636,7 @@ h2.h{font-size:17px;margin:14px 0 8px}
     modal(function (b) {
       b.appendChild(el('h3', '', '💳 ' + gTitle(gr))); var tot = el('div', 'total'); tot.appendChild(el('span', '', 'JUMLAH')); tot.appendChild(el('span', '', money(total))); b.appendChild(tot);
       var qb = el('div', 'qrb');
-      if (qrUrl) { var im = el('img'); im.src = qrUrl; im.alt = 'DuitNow QR'; qb.appendChild(im); qb.appendChild(el('div', 'meta', 'Imbas DuitNow QR')); } else qb.appendChild(el('div', 'meta', 'DuitNow QR belum ditetapkan (Owner › Settings)'));
+      if (ZBS.qrUrl()) { var im = el('img'); im.src = ZBS.qrUrl(); im.alt = 'DuitNow QR'; qb.appendChild(im); qb.appendChild(el('div', 'meta', 'Imbas DuitNow QR')); } else qb.appendChild(el('div', 'meta', 'DuitNow QR belum ditetapkan (Owner › Settings)'));
       var seg = el('div', 'seg'), bc = btn('on', '💵 Cash'), bq = btn('', '📱 Cashless / QR'); seg.appendChild(bc); seg.appendChild(bq);
       function set(m) { method = m; bc.className = m === 'CASH' ? 'on' : ''; bq.className = m === 'CASH' ? '' : 'on'; qb.hidden = m === 'CASH'; }
       bc.addEventListener('click', function () { set('CASH'); }); bq.addEventListener('click', function () { set('CASHLESS / QR'); });
@@ -455,14 +648,10 @@ h2.h{font-size:17px;margin:14px 0 8px}
       })); b.appendChild(r);
     });
   }
-  function receiptLines(r) {
-    var L = [{ t: CFG.name, bold: true, big: true }, { t: 'RESIT RASMI' }, { t: new Date().toLocaleString('ms-MY') }, { t: r.title }, { t: new Array(W + 1).join('-') }];
-    r.items.forEach(function (it) { L.push({ t: lr(it.qty + 'x ' + it.name, it.price == null ? '-' : money(it.price * it.qty)) }); if (it.note) L.push({ t: '  >> ' + it.note }); });
-    L.push({ t: new Array(W + 1).join('-') }); L.push({ t: lr('JUMLAH', money(r.total)), bold: true }); L.push({ t: 'Bayaran: ' + r.method }); L.push({ t: 'Terima kasih!' }); return L;
-  }
+  function receiptLines(r) { return ZBS.receiptLines(r.title, r.items, r.total, r.method); }
   function openReceipt(r) {
     lastReceipt = r;
-    btWrite('cash', escpos(receiptLines(r)));         // auto-print to the Cashier BT printer
+    ZBS.print('cash', receiptLines(r));                // auto-print to the Cashier BT printer (add-on clients)
     modal(function (b) {
       b.appendChild(el('h3', '', 'Semakan Resit')); b.appendChild(el('div', 'paper', receiptLines(r).map(function (l) { return l.t; }).join('\n')));
       var w = el('div', 'row2'), wi = document.createElement('input'); wi.type = 'tel'; wi.placeholder = '0123456789'; w.appendChild(wi);
@@ -475,7 +664,7 @@ h2.h{font-size:17px;margin:14px 0 8px}
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mi.value.trim())) { toast('Emel tidak sah'); return; }
         sharePdf(r).then(function (ok) { if (!ok) location.href = 'mailto:' + mi.value.trim() + '?subject=' + encodeURIComponent('Resit - ' + CFG.name) + '&body=' + encodeURIComponent('Terima kasih!\nJumlah: ' + money(r.total) + ' (' + r.method + ')\n\n(PDF resit telah dimuat turun untuk dilampirkan.)'); });
       })); b.appendChild(m);
-      var d = el('div', 'row2'); d.appendChild(btn('btn sm', '🖨️ Cetak semula', function () { btWrite('cash', escpos(receiptLines(r))); }));
+      var d = el('div', 'row2'); d.appendChild(btn('btn sm', '🖨️ Cetak semula', function () { ZBS.print('cash', receiptLines(r)); }));
       d.appendChild(btn('btn pri', 'Selesai', closeModal)); b.appendChild(d);
     });
   }
@@ -547,40 +736,46 @@ h2.h{font-size:17px;margin:14px 0 8px}
     v.appendChild(el('h2', 'h', '📜 Resit Dibayar (hari ini)'));
     today.slice().reverse().slice(0, 30).forEach(function (o) { var r = el('div', 'mrow'); r.appendChild(el('span', '', (o.table ? 'Meja ' + o.table + ' · ' : '') + o.id.replace('#', '') + ' · ' + (o.payment_method || ''))); r.appendChild(el('b', '', money(o.total))); v.appendChild(r); });
   }
-  function viewMgr(v) {
-    v.appendChild(el('h2', 'h', 'Tambah / Kemas kini hidangan'));
-    var n = document.createElement('input'), p = document.createElement('input'), s = document.createElement('input'), k = document.createElement('select');
-    n.placeholder = 'Nama hidangan'; p.placeholder = 'Harga (RM)'; p.inputMode = 'decimal'; s.placeholder = 'Kategori (cth: MINUMAN)'; k.innerHTML = '<option value="food">🍳 Makanan</option><option value="drink">🥤 Minuman</option>';
-    [n, p, s, k].forEach(function (x) { x.style.marginBottom = '8px'; v.appendChild(x); });
-    v.appendChild(btn('btn pri', 'Simpan', function () { if (!n.value.trim()) return; if (!CFG.script) { toast('Perlu Google Apps Script URL'); return; } post({ action: 'menu_save', name: n.value.trim(), price: parseFloat(p.value) || 0, section: s.value.trim() || 'Menu', kind: k.value }, function (d) { if (d && d.ok) { toast('✅ Disimpan'); refresh(false); } }); }));
-    v.appendChild(el('h2', 'h', 'Senarai menu (' + menu.length + ')'));
-    menu.forEach(function (m) { var r = el('div', 'mrow'), l = el('div'); l.appendChild(el('b', '', m.name)); l.appendChild(el('div', 'meta', m.section + ' · ' + money(m.price) + (m.kind === 'drink' ? ' · 🥤' : ''))); r.appendChild(l); if (m.id && /^m/.test(String(m.id)) && CFG.script) r.appendChild(btn('btn sm bad', 'Padam', function () { if (confirm('Padam ' + m.name + '?')) post({ action: 'menu_delete', id: m.id }, function () { menu = menu.filter(function (x) { return x !== m; }); refresh(false); }); })); v.appendChild(r); });
+  function seedMenu(cb) {
+    post({ action: 'menu_seed', items: (CFG.menu || []).map(function (m) { return { name: m.name, price: m.price, section: m.section, kind: m.kind || (ZBS.isDrink(m) ? 'drink' : 'food'), image_url: m.photo || m.image_url || '' }; }) }, function (d) { cb && cb(d); });
   }
-  function resizeToDataUrl(file, cb) {
-    var fr = new FileReader(); fr.onload = function () { var im = new Image(); im.onload = function () { var s = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s); var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); cb(c.toDataURL('image/jpeg', 0.85)); }; im.src = fr.result; }; fr.readAsDataURL(file);
+  var edit = null, seeding = false;
+  function viewMgr(v) {
+    if (CFG.script && !seeded) {            /* first visit: copy every dish from admin into the owner's Google Sheet so all of it becomes editable */
+      v.appendChild(el('div', 'empty', '⏳ Menyalin menu ke Google Sheet anda…'));
+      if (seeding) return; seeding = true;
+      seedMenu(function (d) { seeding = false; if (d && d.ok) refresh(false); else { v.innerHTML = ''; v.appendChild(el('div', 'empty', '⚠ ' + ((d && d.error) || 'Tiada sambungan') + ' — kemas kini Apps Script ke gas_board_b2.gs')); } });
+      return;
+    }
+    v.appendChild(el('h2', 'h', edit ? 'Edit hidangan' : 'Tambah hidangan'));
+    var n = document.createElement('input'), p = document.createElement('input'), s = document.createElement('input'), k = document.createElement('select');
+    n.placeholder = 'Nama hidangan'; p.placeholder = 'Harga (RM)'; p.inputMode = 'decimal'; s.placeholder = 'Kategori (cth: MINUMAN)'; s.setAttribute('list', 'seclist');
+    k.innerHTML = '<option value="food">🍳 Makanan</option><option value="drink">🥤 Minuman</option>';
+    if (edit) { n.value = edit.name; p.value = edit.price; s.value = edit.section; k.value = edit.kind || (ZBS.isDrink(edit) ? 'drink' : 'food'); }
+    var dl = el('datalist'); dl.id = 'seclist'; var seen = {}; menu.forEach(function (m) { if (!seen[m.section]) { seen[m.section] = 1; var o = el('option'); o.value = m.section; dl.appendChild(o); } }); v.appendChild(dl);
+    [n, p, s, k].forEach(function (x) { x.style.marginBottom = '8px'; v.appendChild(x); });
+    var r = el('div', 'row2');
+    r.appendChild(btn('btn pri', edit ? 'Kemas kini' : 'Simpan', function () {
+      if (!n.value.trim()) return; if (!CFG.script) { toast('Perlu Google Apps Script URL'); return; }
+      post({ action: 'menu_save', id: edit ? edit.id : undefined, name: n.value.trim(), price: parseFloat(p.value) || 0, section: s.value.trim() || 'Menu', kind: k.value, image_url: edit ? edit.image_url : '' }, function (d) { if (d && d.ok) { toast('✅ Disimpan'); edit = null; refresh(false); } });
+    }));
+    if (edit) r.appendChild(btn('btn', 'Batal', function () { edit = null; render(); }));
+    v.appendChild(r);
+    v.appendChild(el('h2', 'h', 'Senarai menu (' + menu.length + ')'));
+    var lastSec = '';
+    menu.slice().sort(function (a, b) { return a.section < b.section ? -1 : a.section > b.section ? 1 : 0; }).forEach(function (m) {
+      if (m.section !== lastSec) { lastSec = m.section; v.appendChild(el('div', 'sec', m.section.toUpperCase())); }
+      var row = el('div', 'mrow'), l = el('div'); l.appendChild(el('b', '', m.name)); l.appendChild(el('div', 'meta', money(m.price) + (ZBS.isDrink(m) ? ' · 🥤' : '')));
+      row.appendChild(l); var a = el('div', 'stp');
+      a.appendChild(btn('btn sm', '✏️', function () { edit = m; render(); window.scrollTo(0, 0); }));
+      a.appendChild(btn('btn sm bad', '🗑', function () { if (confirm('Padam ' + m.name + '?')) post({ action: 'menu_delete', id: m.id }, function () { menu = menu.filter(function (x) { return x !== m; }); refresh(false); }); }));
+      row.appendChild(a); v.appendChild(row);
+    });
   }
   function viewSet(v) {
-    v.appendChild(el('h2', 'h', '📱 DuitNow QR (disimpan dalam Google Drive anda)'));
-    if (!CFG.script) v.appendChild(el('p', 'meta', 'Sambung Google Apps Script URL dahulu supaya QR boleh disimpan ke Drive.'));
-    var lab = document.createElement('input'); lab.placeholder = 'Label (cth: Maybank DuitNow / TNG eWallet / CIMB)'; lab.style.marginBottom = '8px'; v.appendChild(lab);
-    var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.style.marginBottom = '8px'; v.appendChild(f);
-    v.appendChild(btn('btn pri', '⬆️ Muat naik QR', function () {
-      if (!CFG.script) { toast('Perlu Apps Script URL'); return; } if (!f.files[0]) { toast('Pilih gambar QR'); return; }
-      resizeToDataUrl(f.files[0], function (data) { toast('Memuat naik…'); post({ action: 'qr_upload', label: lab.value.trim() || 'DuitNow QR', data: data }, function (d) { if (d && d.ok) { toast('✅ QR disimpan ke Drive'); refresh(false); } }); });
-    }));
-    v.appendChild(el('h2', 'h', 'Tukar QR aktif (untuk Cashier)'));
-    if (!qrs.length) v.appendChild(el('p', 'meta', 'Belum ada QR dimuat naik.'));
-    qrs.forEach(function (x) {
-      var r = el('div', 'mrow'), im = el('img'); im.src = x.url; im.alt = x.label; im.style.cssText = 'width:54px;height:54px;object-fit:contain;border:1px solid var(--line);border-radius:8px';
-      var l = el('div'); l.style.flex = '1'; l.appendChild(el('b', '', x.label)); l.appendChild(el('div', 'meta', x.id === qrActive ? '✅ Aktif' : ''));
-      r.appendChild(im); r.appendChild(l);
-      if (x.id !== qrActive) r.appendChild(btn('btn sm pri', 'Guna', function () { post({ action: 'qr_activate', id: x.id }, function () { refresh(false); }); }));
-      r.appendChild(btn('btn sm bad', '✕', function () { if (confirm('Padam QR ini?')) post({ action: 'qr_delete', id: x.id }, function () { refresh(false); }); })); v.appendChild(r);
-    });
-    v.appendChild(el('h2', 'h', '🖨️ Printer'));
-    v.appendChild(el('p', 'meta', 'Tekan 🍳 Food BT, 🥤 Bar BT dan 🧾 Cashier BT di atas untuk pasangkan 3 printer Bluetooth (ESC/POS 58mm). Perlu Chrome pada Android / PC. Pesanan baharu: makanan → Food BT, minuman → Bar BT; resit → Cashier BT.'));
-    v.appendChild(el('h2', 'h', 'ℹ️ Akses'));
-    v.appendChild(el('p', 'meta', 'Kitchen/Bar dan Staff/Cashier masuk 1 tap tanpa kata laluan. Pautan papan ini ialah rahsia anda — jangan kongsi di tempat awam. Pemilik sentiasa memerlukan PIN.'));
+    v.appendChild(el('h2', 'h', '⚙️ Settings'));
+    v.appendChild(ZBS.settingsPanel({ qr: role === 'owner' }));
+    if (role === 'owner') { v.appendChild(el('h2', 'h', 'ℹ️ Akses')); v.appendChild(el('p', 'meta', 'Kitchen/Bar dan Staff/Cashier masuk 1 tap tanpa kata laluan. Pautan papan ini ialah rahsia anda — jangan kongsi di tempat awam. Pemilik sentiasa memerlukan PIN.')); }
   }
   function render() {
     var v = $('#view'); v.innerHTML = '';
@@ -594,8 +789,9 @@ h2.h{font-size:17px;margin:14px 0 8px}
   $('#pinback').addEventListener('click', function () { show('#roles'); });
   $('#logout').addEventListener('click', logout);
   $('#modal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
-  ['food', 'bar', 'cash'].forEach(function (k) { $('#bt-' + k).addEventListener('click', function () { pair(k); }); });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && role) refresh(false); });
+  ZBS.init(CFG, { post: post, refresh: function () { refresh(false); } });
+  ZBS.theme($('#theme'), 'light');
   buildPad();
   var saved = null, sp = null; try { saved = sessionStorage.getItem('b2role_' + CFG.slug); sp = sessionStorage.getItem('b2pin_' + CFG.slug); } catch (e) {}
   if (saved === 'owner' && sp && sha256(CFG.slug + ':' + sp) === CFG.ownerHash) { pin = sp; enter('owner'); }
