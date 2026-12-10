@@ -14,7 +14,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0f17">
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>/* Shared by BOTH live boards (B1 dark / B2 light): theme switch, Bluetooth printers, DuitNow QR uploader.
    Each board calls ZBS.init(cfg, {post(body, cb), refresh()}) once. post() must add that board's PIN / role. */
 (function () {
@@ -80,11 +79,38 @@
     if (o.notes) { L.push({ t: dash() }); L.push({ t: 'Nota: ' + o.notes }); }
     return L;
   }
-  Z.receiptLines = function (title, items, total, method) {
-    var L = [{ t: cfg.name || '', bold: true, big: true }, { t: 'RESIT RASMI' }, { t: new Date().toLocaleString('ms-MY') }, { t: title }, { t: dash() }];
+  /* Receipt lines: {t, big, bold}. Grab / ShopeeFood orders become a rider packing slip (platform order no., no RM at all). */
+  Z.platformOf = function (o) { var c = o && o.channel; return c === 'grab' ? 'GRAB' : c === 'shopee' ? 'SHOPEE' : ''; };
+  Z.platformRef = function (o) { var r = String((o && (o.platform_id || o.customer)) || '').trim(); return /walk-in$/i.test(r) ? '' : r; };
+  function chunk(str, n) { var out = []; str = String(str); for (var i = 0; i < str.length; i += n) out.push(str.slice(i, i + n)); return out.length ? out : ['-']; }
+  Z.receiptLines = function (title, items, total, method, o) {
+    var plat = Z.platformOf(o), L = [{ t: cfg.name || '', bold: true, big: true }, { t: 'RESIT RASMI' }, { t: new Date().toLocaleString('ms-MY') }];
+    if (plat) {
+      L.push({ t: dash() }); L.push({ t: plat, big: true, bold: true });
+      chunk(ascii(Z.platformRef(o) || '-').toUpperCase(), 16).forEach(function (c) { L.push({ t: c, big: true, bold: true }); });
+      var sp = Z.split(items);
+      function sec(name, arr) { L.push({ t: dash() }); L.push({ t: name, bold: true }); arr.forEach(function (it) { L.push({ t: it.qty + 'x ' + it.name, bold: true }); if (it.note) L.push({ t: '  >> ' + it.note }); }); }
+      if (sp.food.length) sec('MAKANAN', sp.food);
+      if (sp.drink.length) sec('MINUMAN', sp.drink);
+      L.push({ t: dash() }); L.push({ t: 'Terima kasih!' });
+      return L;
+    }
+    L.push({ t: title }); L.push({ t: dash() });
     items.forEach(function (it) { L.push({ t: Z.lr(it.qty + 'x ' + it.name, it.price == null ? '-' : 'RM' + (it.price * it.qty).toFixed(2)) }); if (it.note) L.push({ t: '  >> ' + it.note }); });
     L.push({ t: dash() }); L.push({ t: Z.lr('JUMLAH', 'RM' + Number(total).toFixed(2)), bold: true }); L.push({ t: 'Bayaran: ' + method }); L.push({ t: 'Terima kasih!' });
     return L;
+  };
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  Z.linesHtml = function (lines) {            /* the same lines drive the on-screen preview and the browser print window */
+    return lines.map(function (l) { return '<div style="white-space:pre-wrap;word-break:break-word;' + (l.big ? 'font-size:1.45em;font-weight:900;text-align:center;line-height:1.25;' : '') + (l.bold && !l.big ? 'font-weight:800;' : '') + '">' + (esc(l.t) || '&nbsp;') + '</div>'; }).join('');
+  };
+  Z.printReceipt = function (lines) {         /* Cashier Bluetooth printer when paired, otherwise the browser print window */
+    if (cfg.printing && P.cash) return Z.print('cash', lines);
+    var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    document.body.appendChild(f); var d = f.contentWindow.document; d.open();
+    d.write('<html><head><title>Resit</title><style>@page{margin:2mm}body{font:12px ui-monospace,Menlo,Consolas,monospace;width:58mm;margin:0;color:#000}</style></head><body>' + Z.linesHtml(lines) + '</body></html>'); d.close();
+    setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(function () { f.remove(); }, 1500); }, 150);
+    return Promise.resolve(true);
   };
 
   /* ---------- Bluetooth ESC/POS printers (only when the +RM150 printing add-on is on) ---------- */
@@ -272,9 +298,22 @@
 </script>
 <title>Papan Operasi - Salon Kak Nina</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#a5727e;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b;--zb-panel:var(--panel);--zb-line:var(--line);--zb-text:var(--text);--zb-muted:var(--muted);--zb-bg:var(--bg);--zb-accent:var(--accent);--zb-on-accent:var(--on-accent)}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#d4a373;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b;--zb-panel:var(--panel);--zb-line:var(--line);--zb-text:var(--text);--zb-muted:var(--muted);--zb-bg:var(--bg);--zb-accent:var(--accent);--zb-on-accent:var(--on-accent)}
 html[data-theme=light]{--bg:#f4f7f6;--panel:#ffffff;--panel2:#eef2f1;--line:#dde3e1;--text:#111827;--muted:#6b7280;--pend:#d97706;--prog:#2563eb;--ready:#059669;--bad:#dc2626;color-scheme:light}
 html[data-theme=light] header{background:rgba(255,255,255,.95)}
+html[data-theme=light] .card{background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.06)}
+html[data-theme=light] .card.dine{background:#eff6ff;border-left-color:#2563eb}
+html[data-theme=light] .card.take{background:#fffbeb;border-left-color:#d97706}
+html[data-theme=light] .card .tbadge{color:#1d4ed8}
+html[data-theme=light] .card .tbadge.tk{color:#b45309}
+html[data-theme=light] .card .oid,html[data-theme=light] .card .tot,html[data-theme=light] .card ul{color:#111827}
+html[data-theme=light] .card .inote{color:#92400e;background:rgba(217,119,6,.14)}
+html[data-theme=light] .card .meta,html[data-theme=light] .card .note{color:#4b5563}
+html[data-theme=light] .btn.warn{color:#b91c1c;border-color:#fca5a5}
+html[data-theme=light] .btn.danger{background:#dc2626;color:#fff}
+html[data-theme=light] .newtag{background:#f59e0b;color:#1a1204}
+html[data-theme=light] .col>summary{background:#fff}
+body.light .card.dine{background:#eff6ff}body.light .card.take{background:#fffbeb}
 html,body{max-width:100%;overflow-x:hidden}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -394,7 +433,6 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   <div class="lock-top"><select id="lang-lock" class="lang-sel" aria-label="Language"><option value="ms">BM</option><option value="en">EN</option><option value="th">TH</option><option value="zh">ZH</option><option value="id">ID</option></select></div>
   <h1>🔒 Salon Kak Nina</h1>
   <p data-i="lock_desc"></p>
-  <div class="sid-wrap"><label for="sid" data-i="sid_label"></label><input id="sid" type="text" list="sid-list" autocomplete="off" maxlength="40" data-ip="sid_ph"><datalist id="sid-list"></datalist></div>
   <div class="dots" id="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
   <div id="lock-err" role="alert"></div>
   <div class="pad" id="pad"></div>
@@ -452,15 +490,8 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   <div class="modal-box">
     <h2 style="font-size:18px">✅ Resit Pembayaran</h2>
     <div id="rc-preview" class="rc-paper"></div>
-    <div class="share-row">
-      <input id="rc-wa-num" type="tel" inputmode="tel" placeholder="No. WhatsApp (cth: 0123456789)">
-      <button type="button" id="rc-btn-wa" class="btn sm" style="background:#15803d;color:#fff;white-space:nowrap">💬 WhatsApp PDF</button>
-    </div>
-    <div class="share-row">
-      <input id="rc-email-addr" type="email" placeholder="Emel pelanggan (cth: ali@gmail.com)">
-      <button type="button" id="rc-btn-email" class="btn sm" style="background:#1d4ed8;color:#fff;white-space:nowrap">✉️ Email PDF</button>
-    </div>
-    <button type="button" id="rc-btn-done" class="btn ghost" style="width:100%;margin-top:12px">✔ Done</button>
+    <div class="share-row"><button type="button" id="rc-btn-reprint" class="btn" style="flex:1">🖨️ Cetak semula</button></div>
+    <button type="button" id="rc-btn-done" class="btn ghost" style="width:100%;margin-top:12px">✔ Selesai</button>
   </div>
 </div>
 
@@ -509,43 +540,43 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   var I = {
     ms: { lock_desc: 'Masukkan PIN 4 digit. Pemilik, Dapur dan Staf mempunyai PIN berasingan.', sid_label: 'Staff ID (pilihan, untuk PIN Staf)', sid_ph: 'Pilih / taip Staff ID', pin_wrong: 'PIN salah',
       role_owner: 'PEMILIK', role_kitchen: 'DAPUR', role_staff: 'STAF', role_ops: 'OPERASI', sound: '🔔 Bunyi', lock: '🔒 Kunci / Tukar peranan',
-      tab_board: 'Papan', tab_pos: 'Ambil Order', tab_menu: 'Urus Menu', tab_set: 'Urus Staf & Tetapan',
-      one: 'Pesanan', one_b: 'Tempahan', pend: 'Menunggu', prog: 'Sedang dimasak', prog_b: 'Dalam proses', ready: 'Sedia', done: 'Selesai',
-      start: '▶ Mula masak', start_b: '▶ Mula', btn_ready: '✔ Sedia', btn_done: '📦 Selesai', btn_back: '⬅️ Kembali', sim: '+ Simulate Order', sim_b: '+ Simulate Booking',
+      tab_board: 'Papan', tab_pos: 'Ambil Order', tab_menu: 'Urus Menu', tab_set: 'Tetapan',
+      one: 'Pesanan', one_b: 'Tempahan', pend: 'Menunggu', prog: 'Sedang dimasak', prog_b: 'Dalam proses', ready: 'Selesai', done: 'Selesai',
+      start: '▶ Mula masak', start_b: '▶ Mula', btn_ready: '✔ Selesai', btn_done: '📦 Selesai', btn_back: '⬅️ Kembali', sim: '+ Simulate Order', sim_b: '+ Simulate Booking',
       kpi_today: '{one} hari ini', kpi_done: 'Selesai hari ini', kpi_sales: 'Jualan hari ini', none: 'Tiada', hist: 'Sejarah selesai', hist_empty: 'Belum ada rekod selesai.',
       dine: 'MEJA', take: 'AMBIL SENDIRI', ago_now: 'baru sahaja', ago_min: '{n} min lalu', ago_hr: '{n} j lalu', note_lbl: 'Nota',
       pos_title: 'Ambil Order', pos_dine: 'Makan Sini (Meja #)', pos_take: 'Ambil Sendiri', pos_table: 'No. meja', pos_name: 'Nama pelanggan (pilihan)', pos_notes: 'Catatan order',
-      pos_empty: 'Belum ada item', pos_total: 'Jumlah', pos_send: '✅ Hantar Order ke Dapur', pos_sent: 'Order {id} dihantar ke dapur.', pos_e_items: 'Pilih sekurang-kurangnya satu item.', pos_e_table: 'Masukkan nombor meja.', pos_nomenu: 'Tiada menu.', pos_search: '🔍 Cari menu...', pos_all: 'Semua', pos_cart: 'Pesanan semasa', pos_more: 'Menunjukkan {n} item pertama. Guna carian atau pilih kategori.', btn_pay: '💳 Bayar / QR', btn_paid: '✅ Dibayar', btn_reprint: '🖨️ Cetak Semula Resit', yesterday: 'Semalam', btn_add: '➕ Tambah Menu', btn_cancel: '✖ Batal Order', cancelled: 'DIBATALKAN', tag_new: 'BARU', confirm_cancel: 'Batalkan order ini? Tindakan ini tidak boleh dibuat asal.', add_title: 'Tambah menu ke', add_confirm: '✅ Tambah ke Order', add_close: 'Tutup',
+      pos_empty: 'Belum ada item', pos_total: 'Jumlah', pos_send: '✅ Hantar Order ke Dapur', pos_sent: 'Order {id} dihantar ke dapur.', pos_e_items: 'Pilih sekurang-kurangnya satu item.', pos_e_table: 'Masukkan nombor meja.', pos_nomenu: 'Tiada menu.', pos_search: '🔍 Cari menu...', pos_all: 'Semua', pos_cart: 'Pesanan semasa', pos_more: 'Menunjukkan {n} item pertama. Guna carian atau pilih kategori.', btn_pay: '💳 Bayar / QR', btn_paid: '✅ Dibayar', btn_reprint: '🖨️ Cetak Semula Resit', yesterday: 'Semalam', btn_add: '✏️ Ubah Menu', btn_cancel: '✖ Batal Order', cancelled: 'DIBATALKAN', tag_new: 'BARU', confirm_cancel: 'Batalkan order ini? Tindakan ini tidak boleh dibuat asal.', add_title: 'Tambah menu ke', add_confirm: '✅ Tambah ke Order', add_close: 'Tutup',
       item_note: '+ Nota item (pilihan)', item_note_ph: 'Nota untuk dapur...', p1: 'Kurang pedas', p2: 'Tanpa sayur', p3: 'Kurang manis',
       menu_title: 'Urus Menu', menu_cat: 'Kategori', menu_name: 'Nama item', menu_price: 'Harga (RM)', menu_img: 'URL gambar (pilihan)', menu_save: 'Simpan item', menu_update: 'Kemas kini item',
       menu_cancel: 'Batal', menu_edit: 'Ubah', menu_del: 'Padam', menu_list: 'Item tambahan pemilik', menu_static: 'Item asal laman web: {n} (diubah melalui admin).', menu_empty: 'Belum ada item tambahan.', menu_err: 'Isi nama item.', confirm_del: 'Padam item ini?',
       staff_title: 'Urus Staf (Staff ID)', staff_id: 'Staff ID', staff_name: 'Nama', staff_save: 'Simpan staf', staff_empty: 'Belum ada Staff ID.', staff_err: 'Isi Staff ID dan nama.',
       pins_title: 'PIN ditetapkan', pin_owner: 'Pemilik', pin_kitchen: 'Dapur', pin_staff: 'Staf',
-      sheet_title: 'Google Sheets (Apps Script)', live_msg: 'Mod LIVE: papan ini membaca & menulis ke Google Sheet anda.', demo_msg: 'Mod DEMO: data contoh sahaja, disimpan dalam pelayar ini.',
+      sheet_note: 'Pautan awal telah disediakan oleh admin LamanNiaga, jadi anda tidak perlu ubah apa-apa. Jika kemudian mahu sambung Google Sheet anda sendiri:', sheet_steps: ['Buat Google Sheet baharu, kemudian Extensions > Apps Script.', 'Tampal skrip LamanNiaga (gas_board_b2.gs) dan Save.', 'Project Settings > Script properties: tetapkan OWNER_PIN, STAFF_PIN dan KITCHEN_PIN.', 'Pilih fungsi authorizeDrive > Run sekali, dan benarkan akses Google Drive (untuk muat naik QR).', 'Deploy > New deployment > Web app: Execute as = Me, Who has access = Anyone. Salin URL /exec.', 'Tampal URL di bawah, tekan Simpan URL, kemudian Uji sambungan.'], sheet_title: 'Google Sheets (Apps Script)', live_msg: 'Mod LIVE: papan ini membaca & menulis ke Google Sheet anda.', demo_msg: 'Mod DEMO: data contoh sahaja, disimpan dalam pelayar ini.',
       save_url: 'Simpan URL', test_url: 'Uji sambungan', demo_title: 'Data demo', demo_txt: 'Padam semua data contoh dan mulakan semula.', demo_reset: 'Reset data demo',
       sec_title: 'Keselamatan PIN', sec_txt: 'Dalam mod DEMO, PIN hanya mengunci paparan ini (disimpan sebagai cincang). Dalam mod LIVE, Google Sheet mengesahkan PIN di pelayan: Dapur hanya boleh ubah status Menunggu/Dimasak/Sedia, Staf hanya Selesai, dan RM tidak dihantar kepada mereka.',
       saved: 'Disimpan.', sent_unknown: 'Dihantar (balasan tidak dapat disahkan).', no_conn: 'Tiada sambungan ke Google Sheet. Cuba lagi...', rejected: 'Sheet menolak PIN / ralat: ' },
     en: { lock_desc: 'Enter your 4-digit PIN. Owner, Kitchen and Staff each have their own PIN.', sid_label: 'Staff ID (optional, for Staff PIN)', sid_ph: 'Pick / type Staff ID', pin_wrong: 'Wrong PIN',
       role_owner: 'OWNER', role_kitchen: 'KITCHEN', role_staff: 'STAFF', role_ops: 'OPERATIONS', sound: '🔔 Sound', lock: '🔒 Lock / Switch role',
-      tab_board: 'Board', tab_pos: 'Take Order', tab_menu: 'Manage Menu', tab_set: 'Staff & Settings',
-      one: 'Orders', one_b: 'Bookings', pend: 'Waiting', prog: 'Cooking', prog_b: 'In progress', ready: 'Ready', done: 'Completed',
-      start: '▶ Start cooking', start_b: '▶ Start', btn_ready: '✔ Ready', btn_done: '📦 Complete', btn_back: '⬅️ Back', sim: '+ Simulate Order', sim_b: '+ Simulate Booking',
+      tab_board: 'Board', tab_pos: 'Take Order', tab_menu: 'Manage Menu', tab_set: 'Settings',
+      one: 'Orders', one_b: 'Bookings', pend: 'Waiting', prog: 'Cooking', prog_b: 'In progress', ready: 'Completed', done: 'Completed',
+      start: '▶ Start cooking', start_b: '▶ Start', btn_ready: '✔ Completed', btn_done: '📦 Complete', btn_back: '⬅️ Back', sim: '+ Simulate Order', sim_b: '+ Simulate Booking',
       kpi_today: '{one} today', kpi_done: 'Completed today', kpi_sales: 'Sales today', none: 'None', hist: 'Completed history', hist_empty: 'No completed records yet.',
       dine: 'TABLE', take: 'TAKEAWAY', ago_now: 'just now', ago_min: '{n} min ago', ago_hr: '{n} h ago', note_lbl: 'Note',
       pos_title: 'Take Order', pos_dine: 'Dine-in (Table #)', pos_take: 'Takeaway', pos_table: 'Table no.', pos_name: 'Customer name (optional)', pos_notes: 'Order notes',
-      pos_empty: 'No items yet', pos_total: 'Total', pos_send: '✅ Send Order to Kitchen', pos_sent: 'Order {id} sent to the kitchen.', pos_e_items: 'Choose at least one item.', pos_e_table: 'Enter the table number.', pos_nomenu: 'No menu.', pos_search: '🔍 Search menu...', pos_all: 'All', pos_cart: 'Current order', pos_more: 'Showing the first {n} items. Use search or pick a category.', btn_pay: '💳 Pay / QR', btn_paid: '✅ Paid', btn_reprint: '🖨️ Reprint Receipt', yesterday: 'Yesterday', btn_add: '➕ Add Items', btn_cancel: '✖ Cancel Order', cancelled: 'CANCELLED', tag_new: 'NEW', confirm_cancel: 'Cancel this order? This cannot be undone.', add_title: 'Add items to', add_confirm: '✅ Add to Order', add_close: 'Close',
+      pos_empty: 'No items yet', pos_total: 'Total', pos_send: '✅ Send Order to Kitchen', pos_sent: 'Order {id} sent to the kitchen.', pos_e_items: 'Choose at least one item.', pos_e_table: 'Enter the table number.', pos_nomenu: 'No menu.', pos_search: '🔍 Search menu...', pos_all: 'All', pos_cart: 'Current order', pos_more: 'Showing the first {n} items. Use search or pick a category.', btn_pay: '💳 Pay / QR', btn_paid: '✅ Paid', btn_reprint: '🖨️ Reprint Receipt', yesterday: 'Yesterday', btn_add: '✏️ Edit Menu', btn_cancel: '✖ Cancel Order', cancelled: 'CANCELLED', tag_new: 'NEW', confirm_cancel: 'Cancel this order? This cannot be undone.', add_title: 'Add items to', add_confirm: '✅ Add to Order', add_close: 'Close',
       item_note: '+ Item note (optional)', item_note_ph: 'Note for the kitchen...', p1: 'Less spicy', p2: 'No vegetables', p3: 'Less sweet',
       menu_title: 'Manage Menu', menu_cat: 'Category', menu_name: 'Item name', menu_price: 'Price (RM)', menu_img: 'Image URL (optional)', menu_save: 'Save item', menu_update: 'Update item',
       menu_cancel: 'Cancel', menu_edit: 'Edit', menu_del: 'Delete', menu_list: 'Owner-added items', menu_static: 'Original website items: {n} (changed via admin).', menu_empty: 'No added items yet.', menu_err: 'Enter the item name.', confirm_del: 'Delete this item?',
       staff_title: 'Manage Staff (Staff IDs)', staff_id: 'Staff ID', staff_name: 'Name', staff_save: 'Save staff', staff_empty: 'No Staff IDs yet.', staff_err: 'Enter Staff ID and name.',
       pins_title: 'Configured PINs', pin_owner: 'Owner', pin_kitchen: 'Kitchen', pin_staff: 'Staff',
-      sheet_title: 'Google Sheets (Apps Script)', live_msg: 'LIVE mode: this board reads and writes your Google Sheet.', demo_msg: 'DEMO mode: sample data only, stored in this browser.',
+      sheet_note: 'The initial link was set up for you by the LamanNiaga admin, so you do not need to change anything. If you later want to connect your OWN Google Sheet:', sheet_steps: ['Create a new Google Sheet, then Extensions > Apps Script.', 'Paste the LamanNiaga script (gas_board_b2.gs) and Save.', 'Project Settings > Script properties: set OWNER_PIN, STAFF_PIN and KITCHEN_PIN.', 'Select the authorizeDrive function > Run once, and allow Google Drive access (needed for QR uploads).', 'Deploy > New deployment > Web app: Execute as = Me, Who has access = Anyone. Copy the /exec URL.', 'Paste the URL below, tap Save URL, then Test connection.'], sheet_title: 'Google Sheets (Apps Script)', live_msg: 'LIVE mode: this board reads and writes your Google Sheet.', demo_msg: 'DEMO mode: sample data only, stored in this browser.',
       save_url: 'Save URL', test_url: 'Test connection', demo_title: 'Demo data', demo_txt: 'Delete all sample data and start over.', demo_reset: 'Reset demo data',
       sec_title: 'PIN security', sec_txt: 'In DEMO mode the PINs only lock this screen (stored hashed). In LIVE mode the Google Sheet verifies the PIN on the server: Kitchen can only move Waiting/Cooking/Ready, Staff can only press Complete, and RM figures are never sent to Kitchen (Owner and Staff see RM).',
       saved: 'Saved.', sent_unknown: 'Sent (reply could not be confirmed).', no_conn: 'No connection to the Google Sheet. Retrying...', rejected: 'Sheet rejected the PIN / error: ' },
     th: { lock_desc: 'ใส่ PIN 4 หลัก เจ้าของ ครัว และพนักงานมี PIN แยกกัน', sid_label: 'Staff ID (ไม่บังคับ สำหรับ PIN พนักงาน)', sid_ph: 'เลือก / พิมพ์ Staff ID', pin_wrong: 'PIN ไม่ถูกต้อง',
       role_owner: 'เจ้าของ', role_kitchen: 'ครัว', role_staff: 'พนักงาน', role_ops: 'ปฏิบัติการ', sound: '🔔 เสียง', lock: '🔒 ล็อก / เปลี่ยนบทบาท',
-      tab_board: 'บอร์ด', tab_pos: 'รับออเดอร์', tab_menu: 'จัดการเมนู', tab_set: 'พนักงาน & ตั้งค่า',
+      tab_board: 'บอร์ด', tab_pos: 'รับออเดอร์', tab_menu: 'จัดการเมนู', tab_set: 'ตั้งค่า',
       one: 'ออเดอร์', one_b: 'การจอง', pend: 'รอดำเนินการ', prog: 'กำลังทำ', prog_b: 'กำลังดำเนินการ', ready: 'พร้อมเสิร์ฟ', done: 'เสร็จสิ้น',
       start: '▶ เริ่มทำ', start_b: '▶ เริ่ม', btn_ready: '✔ พร้อม', btn_done: '📦 เสร็จสิ้น', btn_back: '⬅️ ย้อนกลับ', sim: '+ จำลองออเดอร์', sim_b: '+ จำลองการจอง',
       kpi_today: '{one}วันนี้', kpi_done: 'เสร็จสิ้นวันนี้', kpi_sales: 'ยอดขายวันนี้', none: 'ไม่มี', hist: 'ประวัติที่เสร็จสิ้น', hist_empty: 'ยังไม่มีรายการที่เสร็จสิ้น',
@@ -559,7 +590,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       pins_title: 'PIN ที่ตั้งไว้', pin_owner: 'เจ้าของ', pin_kitchen: 'ครัว', pin_staff: 'พนักงาน' },
     zh: { lock_desc: '请输入 4 位 PIN。老板、厨房和员工各有独立 PIN。', sid_label: '员工编号（选填，员工 PIN 使用）', sid_ph: '选择 / 输入员工编号', pin_wrong: 'PIN 错误',
       role_owner: '老板', role_kitchen: '厨房', role_staff: '员工', role_ops: '营运', sound: '🔔 声音', lock: '🔒 锁定 / 切换角色',
-      tab_board: '看板', tab_pos: '下单', tab_menu: '管理菜单', tab_set: '员工与设置',
+      tab_board: '看板', tab_pos: '下单', tab_menu: '管理菜单', tab_set: '设置',
       one: '订单', one_b: '预约', pend: '等待中', prog: '制作中', prog_b: '处理中', ready: '可取餐', done: '已完成',
       start: '▶ 开始制作', start_b: '▶ 开始', btn_ready: '✔ 完成', btn_done: '📦 交付', btn_back: '⬅️ 返回', sim: '+ 模拟订单', sim_b: '+ 模拟预约',
       kpi_today: '今日{one}', kpi_done: '今日已完成', kpi_sales: '今日销售额', none: '无', hist: '已完成记录', hist_empty: '暂无已完成记录。',
@@ -573,7 +604,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
       pins_title: '已设置的 PIN', pin_owner: '老板', pin_kitchen: '厨房', pin_staff: '员工' },
     id: { lock_desc: 'Masukkan PIN 4 digit. Pemilik, Dapur, dan Staf punya PIN masing-masing.', sid_label: 'Staff ID (opsional, untuk PIN Staf)', sid_ph: 'Pilih / ketik Staff ID', pin_wrong: 'PIN salah',
       role_owner: 'PEMILIK', role_kitchen: 'DAPUR', role_staff: 'STAF', role_ops: 'OPERASIONAL', sound: '🔔 Suara', lock: '🔒 Kunci / Ganti peran',
-      tab_board: 'Papan', tab_pos: 'Ambil Pesanan', tab_menu: 'Kelola Menu', tab_set: 'Staf & Pengaturan',
+      tab_board: 'Papan', tab_pos: 'Ambil Pesanan', tab_menu: 'Kelola Menu', tab_set: 'Tetapan',
       one: 'Pesanan', one_b: 'Reservasi', pend: 'Menunggu', prog: 'Sedang dimasak', prog_b: 'Dalam proses', ready: 'Siap', done: 'Selesai',
       start: '▶ Mulai masak', start_b: '▶ Mulai', btn_ready: '✔ Siap', btn_done: '📦 Selesai', btn_back: '⬅️ Kembali', sim: '+ Simulasi Pesanan', sim_b: '+ Simulasi Reservasi',
       kpi_today: '{one} hari ini', kpi_done: 'Selesai hari ini', kpi_sales: 'Penjualan hari ini', none: 'Kosong', hist: 'Riwayat selesai', hist_empty: 'Belum ada catatan selesai.',
@@ -638,7 +669,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     if (from === 'CANCELLED' || (from === 'COMPLETED' && to === 'CANCELLED')) return false;
     if (role === 'owner') return true;
     if (role === 'kitchen') return from !== 'COMPLETED' && to !== 'COMPLETED' && to !== 'CANCELLED';
-    if (role === 'staff') return (from === 'READY' && to === 'COMPLETED') || to === 'CANCELLED';
+    if (role === 'staff') return (from === 'READY' && to === 'COMPLETED') || to === 'CANCELLED' || to !== 'COMPLETED';      /* Staff / Cashier: Waiting, Cooking, Completed, History */
     return false;
   }
   var paidMap = {};
@@ -715,7 +746,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     drawDots();
     if (entry.length === 4) {
       var r = verify(entry);
-      if (r) { unlock(r, entry, $('#sid').value); }
+      if (r) { unlock(r, entry, ''); }
       else { $('#lock-err').textContent = t('pin_wrong'); var d = $('#dots'); d.classList.remove('shake'); void d.offsetWidth; d.classList.add('shake'); entry = ''; setTimeout(drawDots, 250); }
     }
   }
@@ -726,13 +757,6 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     if (/^\d$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫');
   });
   function cleanSid(v) { return String(v || '').split(' - ')[0].trim().toUpperCase().slice(0, 20); }
-  function fillSid() {
-    loadStaff(function () {
-      var dl = $('#sid-list'); dl.innerHTML = '';
-      staffList.forEach(function (s) { var o = el('option'); o.value = s.staff_id + ' - ' + s.name; dl.appendChild(o); });
-    });
-  }
-
   function unlock(r, p, sid) {
     role = r; pin = p; entry = ''; drawDots();
     staffId = r === 'staff' ? cleanSid(sid) : '';
@@ -746,7 +770,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     role = null; pin = ''; staffId = ''; entry = ''; drawDots();
     try { sessionStorage.removeItem(KEY_SESSION); } catch (e) { /* ignore */ }
     clearInterval(timer); timer = null;
-    $('#app').hidden = true; $('#lock').hidden = false; $('#sid').value = ''; fillSid();
+    $('#app').hidden = true; $('#lock').hidden = false;
   }
 
   /* ---------- data ---------- */
@@ -826,6 +850,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   function setStatus(id, status) {
     var o = orders.filter(function (x) { return x.id === id; })[0];
     if (!o || !allowed(o.status, status)) return;
+    if (status === 'READY' && o.type === 'order' && (o.paid || paidMap[o.id])) status = 'COMPLETED';      /* already paid upfront: finishing cooking sends it straight to History */
     o.status = status;
     if (isLive()) {
       post({ action: 'status', id: id, status: status, pin: pin }, function (d) { if (d && d.ok === false) { liveMsg = t('rejected') + (d.error || '?'); refresh(); } });
@@ -899,22 +924,33 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     c.appendChild(top);
     c.appendChild(el('div', 'meta', (o.customer || '-') + ' · ' + fmtOrderTime(o.created_at) + (o.staff_id ? ' · ' + o.staff_id : '')));
     c.appendChild(summaryNode(o));
-    if (withActions && (NEXT[o.status] || PREV[o.status])) {
+    var st = o.status, staffish = role !== 'kitchen', isOrder = o.type === 'order';
+    function backBtn() { var bb = btn('btn ghost sm back', t('btn_back'), function () { setStatus(o.id, PREV[st]); }); bb.disabled = !allowed(st, PREV[st]); return bb; }
+    function nextBtn(label) { var nb = btn('btn sm go', label, function () { setStatus(o.id, NEXT[st]); }); nb.disabled = !allowed(st, NEXT[st]); return nb; }
+    if (withActions && !cancelled && (NEXT[st] || PREV[st])) {
       var row = el('div', 'acts');
-      if (PREV[o.status]) { var bb = btn('btn ghost sm back', t('btn_back'), function () { setStatus(o.id, PREV[o.status]); }); bb.disabled = !allowed(o.status, PREV[o.status]); row.appendChild(bb); }
-      if (NEXT[o.status]) { var nb = btn('btn sm go', t(ACT[o.status]), function () { setStatus(o.id, NEXT[o.status]); }); nb.disabled = !allowed(o.status, NEXT[o.status]); row.appendChild(nb); }
-      c.appendChild(row);
-    }
-    if (role !== 'kitchen' && o.type === 'order' && !cancelled) {        /* Owner + Staff */
-      var rowPay = el('div', 'acts pay');
-      if (isPaid(o)) {
-        var paidBtn = btn('btn sm paid', t('btn_paid'), null); paidBtn.disabled = true; rowPay.appendChild(paidBtn);
-        rowPay.appendChild(btn('btn ghost sm', t('btn_reprint'), function () { openReceiptPreview(o, payMethodOf(o)); }));
-      } else {
-        rowPay.appendChild(btn('btn ghost sm', t('btn_pay'), function () { openPaymentModal(o); }));
-        if (withActions && isFood) rowPay.appendChild(btn('btn ghost sm', t('btn_add'), function () { openAddModal(o); }));
-        if (withActions) rowPay.appendChild(btn('btn ghost sm warn', t('btn_cancel'), function () { cancelOrder(o); }));
+      if (!isOrder) {                                              /* bookings keep the simple flow */
+        if (PREV[st]) row.appendChild(backBtn());
+        if (NEXT[st]) row.appendChild(nextBtn(t(ACT[st])));
+      } else if (st === 'PENDING_PAYMENT') {                       /* Waiting: Start cooking, Edit Menu, Cancel Order */
+        row.appendChild(nextBtn(t('start')));
+        if (staffish && isFood) row.appendChild(btn('btn ghost sm', t('btn_add'), function () { openAddModal(o); }));
+        if (staffish) row.appendChild(btn('btn ghost sm warn', t('btn_cancel'), function () { cancelOrder(o); }));
+      } else if (st === 'IN_PROGRESS') {                           /* Cooking: Completed, Back */
+        row.appendChild(nextBtn(t('btn_ready')));
+        row.appendChild(backBtn());
+      } else if (st === 'READY') {                                 /* Completed (unpaid): Back, Cash / QR */
+        row.appendChild(backBtn());
+        if (staffish) {
+          if (isPaid(o)) { var pb = btn('btn sm paid', t('btn_paid'), null); pb.disabled = true; row.appendChild(pb); }
+          else row.appendChild(btn('btn sm go', t('btn_pay'), function () { openPaymentModal(o); }));
+        }
       }
+      if (row.children.length) c.appendChild(row);
+    } else if (!withActions && staffish && isOrder && !cancelled) {  /* History */
+      var rowPay = el('div', 'acts pay');
+      var paidBtn = btn('btn sm paid', t('btn_paid'), null); paidBtn.disabled = true; rowPay.appendChild(paidBtn);
+      rowPay.appendChild(btn('btn ghost sm', t('btn_reprint'), function () { openReceiptPreview(o, payMethodOf(o)); }));
       c.appendChild(rowPay);
     }
     return c;
@@ -988,17 +1024,6 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     var p = $('#pane-pos'); p.innerHTML = '';
     if (!isFood || (role !== 'owner' && role !== 'staff')) return;
     var box = el('div', 'panel'); box.appendChild(el('h2', '', t('pos_title')));
-    var seg = el('div', 'seg');
-    [['dinein', 'pos_dine'], ['pickup', 'pos_take']].forEach(function (x) {
-      seg.appendChild(btn('segb' + (pos.how === x[0] ? ' on' : ''), t(x[1]), function () { pos.how = x[0]; renderPos(); }));
-    });
-    box.appendChild(seg);
-    if (pos.how === 'dinein') {
-      box.appendChild(el('label', 'lbl', t('pos_table')));
-      var ti = el('input'); ti.type = 'text'; ti.inputMode = 'numeric'; ti.maxLength = 6; ti.value = pos.table; ti.addEventListener('input', function () { pos.table = ti.value; }); box.appendChild(ti);
-    }
-    box.appendChild(el('label', 'lbl', t('pos_name')));
-    var ni = el('input'); ni.type = 'text'; ni.maxLength = 60; ni.value = pos.name; ni.addEventListener('input', function () { pos.name = ni.value; }); box.appendChild(ni);
     p.appendChild(box);
 
     var menu = allMenu(), secs = [], POS_CAP = 100;
@@ -1071,6 +1096,18 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     fp.appendChild(el('label', 'lbl', t('pos_notes')));
     var no = el('textarea'); no.rows = 2; no.maxLength = 280; no.value = pos.notes; no.addEventListener('input', function () { pos.notes = no.value; }); fp.appendChild(no);
     totalEl.style.fontWeight = '800'; fp.appendChild(totalEl);
+    /* dine-in / takeaway, table number and customer name: entered last, right above Send */
+    var seg = el('div', 'seg'); seg.style.marginTop = '12px';
+    [['dinein', 'pos_dine'], ['pickup', 'pos_take']].forEach(function (x) {
+      seg.appendChild(btn('segb' + (pos.how === x[0] ? ' on' : ''), t(x[1]), function () { pos.how = x[0]; renderPos(); }));
+    });
+    fp.appendChild(seg);
+    if (pos.how === 'dinein') {
+      fp.appendChild(el('label', 'lbl', t('pos_table')));
+      var ti = el('input'); ti.type = 'text'; ti.inputMode = 'numeric'; ti.maxLength = 6; ti.value = pos.table; ti.addEventListener('input', function () { pos.table = ti.value; }); fp.appendChild(ti);
+    }
+    fp.appendChild(el('label', 'lbl', t('pos_name')));
+    var ni = el('input'); ni.type = 'text'; ni.maxLength = 60; ni.value = pos.name; ni.addEventListener('input', function () { pos.name = ni.value; }); fp.appendChild(ni);
     var send = btn('btn', t('pos_send'), submitPos); send.style.width = '100%'; send.style.marginTop = '10px'; fp.appendChild(send);
     fp.appendChild(el('div', 'msg ' + (pos.ok ? 'ok' : 'err'), pos.msg));
     p.appendChild(fp);
@@ -1152,24 +1189,12 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
 
   /* ---------- Urus Staf & Tetapan (owner) ---------- */
   var sf = { id: '', name: '' }, staffMsg = '', staffOk = false;
+  function T_sheet_note() { var d = I[lang] || I.ms; return d.sheet_note || I.en.sheet_note; }
+  function T_sheet_steps() { var d = I[lang] || I.ms; return d.sheet_steps || I.en.sheet_steps; }
   function renderSettings() {
     var sp = $('#pane-settings'); sp.innerHTML = '';
     sp.appendChild(ZBS.settingsPanel({ qr: role === 'owner' }));                    /* same layout as B2: QR upload + printers */
     if (role !== 'owner') return;
-    /* staff IDs */
-    var s1 = el('div', 'panel'); s1.appendChild(el('h2', '', t('staff_title')));
-    [['id', 'staff_id'], ['name', 'staff_name']].forEach(function (f) {
-      s1.appendChild(el('label', 'lbl', t(f[1])));
-      var inp = el('input'); inp.type = 'text'; inp.maxLength = f[0] === 'id' ? 20 : 60; inp.value = sf[f[0]]; inp.addEventListener('input', function () { sf[f[0]] = inp.value; }); s1.appendChild(inp);
-    });
-    var rw = el('div', 'hrow'); rw.style.marginTop = '12px'; rw.appendChild(btn('btn sm', t('staff_save'), saveStaff)); s1.appendChild(rw);
-    s1.appendChild(el('div', 'msg ' + (staffOk ? 'ok' : 'err'), staffMsg));
-    if (!staffList.length) s1.appendChild(el('div', 'empty', t('staff_empty')));
-    staffList.forEach(function (s) {
-      var r = el('div', 'lrow'); r.appendChild(el('div', 'pn', s.staff_id + ' - ' + s.name));
-      var a = el('div', 'acts'); a.appendChild(btn('btn danger sm', t('menu_del'), function () { delStaff(s); })); r.appendChild(a); s1.appendChild(r);
-    });
-    sp.appendChild(s1);
     /* configured PINs */
     var pl = pinList(pin), s2 = el('div', 'panel'); s2.appendChild(el('h2', '', t('pins_title')));
     var pr = el('div', 'pinrow');
@@ -1178,6 +1203,9 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     /* Google Sheet */
     var p = el('div', 'panel'); p.appendChild(el('h2', '', t('sheet_title')));
     p.appendChild(el('div', 'msg', isLive() ? t('live_msg') : t('demo_msg')));
+    p.appendChild(el('div', 'msg', T_sheet_note()));
+    var ol = el('ol'); ol.style.cssText = 'margin:6px 0 0 20px;color:var(--muted);font-size:13px;line-height:1.6';
+    T_sheet_steps().forEach(function (x) { ol.appendChild(el('li', '', x)); }); p.appendChild(ol);
     var inp = el('input'); inp.type = 'url'; inp.placeholder = 'https://script.google.com/macros/s/.../exec'; inp.value = load(KEY_URL) || CFG.script || ''; inp.style.marginTop = '10px'; p.appendChild(inp);
     var row = el('div', 'hrow'); row.style.marginTop = '10px';
     var out = el('div', 'msg', '');
@@ -1190,6 +1218,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
         .catch(function () { out.textContent = t('no_conn'); });
     }));
     p.appendChild(row); p.appendChild(out); sp.appendChild(p);
+    if (isLive()) { var n0 = el('div', 'panel'); n0.appendChild(el('h2', '', t('sec_title'))); n0.appendChild(el('div', 'msg', t('sec_txt'))); sp.appendChild(n0); return; }      /* LIVE: no demo reset */
     var q = el('div', 'panel'); q.appendChild(el('h2', '', t('demo_title'))); q.appendChild(el('div', 'msg', t('demo_txt')));
     var rb = btn('btn ghost sm', t('demo_reset'), function () { store(KEY_DEMO, null); demo = null; knownIds = null; refresh(); loadMenu(); loadStaff(function () { renderSettings(); }); }); rb.style.marginTop = '10px'; q.appendChild(rb); sp.appendChild(q);
     var n = el('div', 'panel'); n.appendChild(el('h2', '', t('sec_title'))); n.appendChild(el('div', 'msg', t('sec_txt'))); sp.appendChild(n);
@@ -1221,7 +1250,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     $('#kpis').hidden = tab !== 'board';
     if (tab === 'pos') loadMenu(renderPos);
     if (tab === 'menu') loadMenu(function () { if (isLive() && role === 'owner' && !menuSeeded && (CFG.menu || []).length) seedFromAdmin(renderMenuMgr); else renderMenuMgr(); });
-    if (tab === 'settings') loadStaff(renderSettings);
+    if (tab === 'settings') renderSettings();
   }
 
   ZBS.init(CFG, { post: function (b, cb) { b.pin = pin; post(b, cb); }, refresh: function () { refresh(); } });
@@ -1231,7 +1260,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     clearInterval(timer);
     timer = setInterval(function () { if (isLive()) refresh(); else render(); }, isLive() ? 8000 : 30000);   /* only the board is redrawn: forms are never wiped */
   }
-  /* ---------- payment: QR popup, receipt, PDF (jsPDF is loaded from cdnjs; without it the WhatsApp text receipt still works) ---------- */
+  /* ---------- payment: QR popup + print-only receipt ---------- */
   var activePayOrder = null, activePayMethod = 'CASH';
   function escH(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
@@ -1340,44 +1369,11 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     $('#pay-modal').hidden = false;
   }
 
-  function buildReceiptPdf(o, method) {
-    var jsPDF = window.jspdf && window.jspdf.jsPDF;
-    if (!jsPDF) return null;
-    var doc = new jsPDF({ unit: 'mm', format: [80, 150] });
-    var y = 10;
-    doc.setFontSize(12); doc.text(CFG.name, 40, y, { align: 'center' }); y += 6;
-    doc.setFontSize(8); doc.text('Resit Rasmi · ' + new Date().toLocaleString('ms-MY'), 40, y, { align: 'center' }); y += 6;
-    doc.text('No. Order: ' + o.id + ' (' + method + ')', 6, y); y += 5;
-    doc.text('Pelanggan: ' + (o.customer || 'Pelanggan') + (o.table ? ' | Meja ' + o.table : ''), 6, y); y += 6;
-    doc.line(6, y, 74, y); y += 5;
-    (o.items || []).forEach(function (it) {
-      doc.text(it.qty + 'x ' + String(it.name).slice(0, 26), 6, y);
-      doc.text(money((it.price || 0) * it.qty), 74, y, { align: 'right' });
-      y += 5;
-    });
-    doc.line(6, y, 74, y); y += 6;
-    doc.setFontSize(10); doc.text('JUMLAH DIBAYAR: ' + money(o.total), 74, y, { align: 'right' }); y += 8;
-    doc.setFontSize(8); doc.text('Terima kasih kerana menjamu selera!', 40, y, { align: 'center' });
-    return doc;
-  }
-
-  function openReceiptPreview(o, method) {
+  function receiptLinesFor(o, method) { return ZBS.receiptLines(String(o.id).replace('#', '') + (o.table ? ' · Meja ' + o.table : ''), o.items || [], o.total, method, o); }
+  function openReceiptPreview(o, method) {              /* print-only: preview + Cetak semula + Selesai */
     activePayOrder = o;
     activePayMethod = method || payMethodOf(o);
-    var lines = [
-      '<strong>' + escH(CFG.name) + '</strong>',
-      'No: ' + escH(o.id) + ' · Bayaran: <strong>' + escH(activePayMethod) + '</strong>',
-      'Pelanggan: ' + escH(o.customer || 'Pelanggan') + (o.table ? ' (Meja ' + escH(o.table) + ')' : ''),
-      '--------------------------------'
-    ].concat((o.items || []).map(function (it) {
-      return escH(it.qty) + 'x ' + escH(it.name) + ' — ' + escH(money((it.price || 0) * it.qty));
-    })).concat([
-      '--------------------------------',
-      '<strong>JUMLAH: ' + escH(money(o.total)) + '</strong>'
-    ]);
-    $('#rc-preview').innerHTML = lines.join('<br>');
-    $('#rc-wa-num').value = '';
-    $('#rc-email-addr').value = '';
+    $('#rc-preview').innerHTML = ZBS.linesHtml(receiptLinesFor(o, activePayMethod));
     $('#rc-modal').hidden = false;
   }
 
@@ -1392,45 +1388,14 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
     if (o.status === 'READY') setStatus(o.id, 'COMPLETED'); else if (!isLive()) saveDemo();
     render();
     openReceiptPreview(o, method);
-    ZBS.print('cash', ZBS.receiptLines(String(o.id).replace('#', '') + (o.table ? ' · Meja ' + o.table : ''), o.items || [], o.total, method));
+    ZBS.print('cash', receiptLinesFor(o, method));
   }
 
   $('#pm-cash').addEventListener('click', function () { completePayment('CASH'); });
   $('#pm-cashless').addEventListener('click', function () { completePayment('CASHLESS / QR'); });
   $('#rc-btn-done').addEventListener('click', function () { $('#rc-modal').hidden = true; activePayOrder = null; });
 
-  function shareReceipt(o, method, title) {            /* returns true when the native share sheet took the PDF */
-    var doc = buildReceiptPdf(o, method), fname = 'Resit-' + String(o.id).replace('#', '') + '.pdf';
-    if (!doc) return Promise.resolve(false);
-    var file = new File([doc.output('blob')], fname, { type: 'application/pdf' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      return navigator.share({ files: [file], title: fname, text: title }).then(function () { return true; }, function () { doc.save(fname); return false; });
-    }
-    doc.save(fname);
-    return Promise.resolve(false);
-  }
-  $('#rc-btn-wa').addEventListener('click', function () {
-    if (!activePayOrder) return;
-    var o = activePayOrder, m = activePayMethod, raw = $('#rc-wa-num').value.replace(/\D/g, '');
-    if (raw.indexOf('0') === 0) raw = '6' + raw;
-    if (!/^601\d{7,9}$/.test(raw)) { alert('Masukkan nombor WhatsApp yang sah (cth: 0123456789)'); return; }
-    shareReceipt(o, m, 'Resit ' + CFG.name).then(function (shared) {
-      if (shared) return;
-      var msg = 'Terima kasih dari *' + CFG.name + '*!\nResit *' + o.id + '* (' + m + ')\nJumlah: *' + money(o.total) + '*';
-      window.open('https://wa.me/' + raw + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-    });
-  });
-  $('#rc-btn-email').addEventListener('click', function () {
-    if (!activePayOrder) return;
-    var o = activePayOrder, m = activePayMethod, em = $('#rc-email-addr').value.trim();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { alert('Masukkan alamat emel yang sah.'); return; }
-    shareReceipt(o, m, 'Resit ' + CFG.name).then(function (shared) {
-      if (shared) return;
-      var subj = 'Resit Pembayaran ' + o.id + ' - ' + CFG.name;
-      var body = 'Terima kasih!\n\nNo. Pesanan: ' + o.id + '\nKaedah Bayaran: ' + m + '\nJumlah Dibayar: ' + money(o.total) + '\n\n(Fail PDF Resit-' + String(o.id).replace('#', '') + '.pdf telah dimuat turun untuk dilampirkan.)';
-      window.location.href = 'mailto:' + em + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-    });
-  });
+  $('#rc-btn-reprint').addEventListener('click', function () { if (activePayOrder) ZBS.printReceipt(receiptLinesFor(activePayOrder, activePayMethod)); });
 
   /* ---------- wiring ---------- */
   qsa('.tab').forEach(function (b) { b.addEventListener('click', function () { if (b.hidden) return; tab = b.getAttribute('data-tab'); showTab(); }); });
@@ -1439,7 +1404,7 @@ input[type=text],input[type=url],input[type=number],input[type=search],select.fl
   $('#b-sim').addEventListener('click', function () { loadDemo(); orders = demo.orders; orders.push(makeSample(0, 'PENDING_PAYMENT')); saveDemo(); render(); });
   soundOn = load(KEY_SOUND) !== '0';
   lang = I[load(KEY_LANG)] ? load(KEY_LANG) : (I[CFG.defaultLang] ? CFG.defaultLang : 'ms');
-  applyStatic(); buildPad(); drawDots(); fillSid();
+  applyStatic(); buildPad(); drawDots();
   try {
     var saved = JSON.parse(sessionStorage.getItem(KEY_SESSION) || 'null');
     if (saved && saved.pin) { var r0 = verify(saved.pin); if (r0) unlock(r0, saved.pin, saved.sid); }
