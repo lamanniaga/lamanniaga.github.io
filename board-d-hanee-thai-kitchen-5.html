@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#059669">
 <title>Papan Operasi - D&#x27;HANEE THAI KITCHEN 5</title>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{--zb-panel:var(--card);--zb-line:var(--line);--zb-text:var(--text);--zb-muted:var(--muted);--zb-bg:var(--bg);--zb-accent:var(--em);--zb-on-accent:#fff;--paper:#fafafa;--em:#059669;--em2:#047857;--emsoft:#ecfdf5;--bg:#f4f7f6;--card:#fff;--line:#e5e9e8;--text:#111827;--muted:#6b7280;--bad:#dc2626;
 --dine:#2563eb;--take:#f59e0b;--grab:#10b981;--shopee:#ff6a4d;--accent:#d9531e}
@@ -90,6 +89,7 @@ main{max-width:1100px;margin:0 auto;padding:12px;min-width:0;overflow-x:hidden}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.kpi small{color:var(--muted);display:block}.kpi b{font-size:22px}
 .themebtn{padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
+.paidtag{background:#16a34a}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:12px;z-index:200;font-size:14px;max-width:92vw}
 h2.h{font-size:17px;margin:14px 0 8px}
 .chk{display:flex;gap:10px;align-items:center;padding:10px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:6px}
@@ -187,11 +187,38 @@ h2.h{font-size:17px;margin:14px 0 8px}
     if (o.notes) { L.push({ t: dash() }); L.push({ t: 'Nota: ' + o.notes }); }
     return L;
   }
-  Z.receiptLines = function (title, items, total, method) {
-    var L = [{ t: cfg.name || '', bold: true, big: true }, { t: 'RESIT RASMI' }, { t: new Date().toLocaleString('ms-MY') }, { t: title }, { t: dash() }];
+  /* Receipt lines: {t, big, bold}. Grab / ShopeeFood orders become a rider packing slip (platform order no., no RM at all). */
+  Z.platformOf = function (o) { var c = o && o.channel; return c === 'grab' ? 'GRAB' : c === 'shopee' ? 'SHOPEE' : ''; };
+  Z.platformRef = function (o) { var r = String((o && (o.platform_id || o.customer)) || '').trim(); return /walk-in$/i.test(r) ? '' : r; };
+  function chunk(str, n) { var out = []; str = String(str); for (var i = 0; i < str.length; i += n) out.push(str.slice(i, i + n)); return out.length ? out : ['-']; }
+  Z.receiptLines = function (title, items, total, method, o) {
+    var plat = Z.platformOf(o), L = [{ t: cfg.name || '', bold: true, big: true }, { t: 'RESIT RASMI' }, { t: new Date().toLocaleString('ms-MY') }];
+    if (plat) {
+      L.push({ t: dash() }); L.push({ t: plat, big: true, bold: true });
+      chunk(ascii(Z.platformRef(o) || String((o && o.id) || '-').replace('#', '')).toUpperCase(), 16).forEach(function (c) { L.push({ t: c, big: true, bold: true }); });
+      var sp = Z.split(items);
+      function sec(name, arr) { L.push({ t: dash() }); L.push({ t: name, bold: true }); arr.forEach(function (it) { L.push({ t: it.qty + 'x ' + it.name, bold: true }); if (it.note) L.push({ t: '  >> ' + it.note }); }); }
+      if (sp.food.length) sec('MAKANAN', sp.food);
+      if (sp.drink.length) sec('MINUMAN', sp.drink);
+      L.push({ t: dash() }); L.push({ t: 'Terima kasih!' });
+      return L;
+    }
+    L.push({ t: title }); L.push({ t: dash() });
     items.forEach(function (it) { L.push({ t: Z.lr(it.qty + 'x ' + it.name, it.price == null ? '-' : 'RM' + (it.price * it.qty).toFixed(2)) }); if (it.note) L.push({ t: '  >> ' + it.note }); });
     L.push({ t: dash() }); L.push({ t: Z.lr('JUMLAH', 'RM' + Number(total).toFixed(2)), bold: true }); L.push({ t: 'Bayaran: ' + method }); L.push({ t: 'Terima kasih!' });
     return L;
+  };
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  Z.linesHtml = function (lines) {            /* the same lines drive the on-screen preview and the browser print window */
+    return lines.map(function (l) { return '<div style="white-space:pre-wrap;word-break:break-word;' + (l.big ? 'font-size:1.45em;font-weight:900;text-align:center;line-height:1.25;' : '') + (l.bold && !l.big ? 'font-weight:800;' : '') + '">' + (esc(l.t) || '&nbsp;') + '</div>'; }).join('');
+  };
+  Z.printReceipt = function (lines) {         /* Cashier Bluetooth printer when paired, otherwise the browser print window */
+    if (cfg.printing && P.cash) return Z.print('cash', lines);
+    var f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    document.body.appendChild(f); var d = f.contentWindow.document; d.open();
+    d.write('<html><head><title>Resit</title><style>@page{margin:2mm}body{font:12px ui-monospace,Menlo,Consolas,monospace;width:58mm;margin:0;color:#000}</style></head><body>' + Z.linesHtml(lines) + '</body></html>'); d.close();
+    setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(function () { f.remove(); }, 1500); }, 150);
+    return Promise.resolve(true);
   };
 
   /* ---------- Bluetooth ESC/POS printers (only when the +RM150 printing add-on is on) ---------- */
@@ -383,8 +410,10 @@ h2.h{font-size:17px;margin:14px 0 8px}
   var CFG = JSON.parse(document.getElementById('cfg').textContent);
   var $ = function (s) { return document.querySelector(s); };
   var KEY = 'b2_' + CFG.slug + '_';
+  var BASE_MENU = (CFG.menu || []).slice(), ov = {}, pend = {}, busy = {}, inflight = false, forceAfter = false, paidLocal = {};
+  try { paidLocal = JSON.parse(localStorage.getItem('b2_' + CFG.slug + '_paidmap') || '{}'); } catch (e) {}
   var role = null, pin = '', orders = [], seen = null, tab = '', menu = (CFG.menu || []).slice(), seeded = false;
-  var cart = {}, chan = 'dinein', cat = 'all', q = '', demo = false, polling = null, pos = { name: '', table: '' };
+  var cart = {}, chan = 'dinein', cat = 'all', q = '', demo = false, polling = null, pos = { name: '', table: '', pid: '' };
   var CH = { dinein: ['DINE-IN', '#2563eb'], takeaway: ['TAKEAWAY', '#f59e0b'], grab: ['GRAB', '#10b981'], shopee: ['SHOPEE', '#ff6a4d'] };
     function ls(k, v) { try { if (v === undefined) return localStorage.getItem(KEY + k); if (v === null) localStorage.removeItem(KEY + k); else localStorage.setItem(KEY + k, v); } catch (e) {} return null; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
@@ -431,7 +460,8 @@ h2.h{font-size:17px;margin:14px 0 8px}
   function fetchList(cb) {
     if (!CFG.script) { cb(demoList()); return; }
     var u = CFG.script + (CFG.script.indexOf('?') > -1 ? '&' : '?') + 'action=list&' + (pin ? 'pin=' + encodeURIComponent(pin) : 'role=' + role) + '&t=' + Date.now();
-    fetch(u).then(function (r) { return r.json(); }).then(cb).catch(function () { cb(null); });
+    var ac = window.AbortController ? new AbortController() : null, to = ac ? setTimeout(function () { ac.abort(); }, 30000) : 0;
+    fetch(u, { signal: ac ? ac.signal : undefined }).then(function (r) { clearTimeout(to); return r.json(); }).then(cb).catch(function () { clearTimeout(to); cb(null); });
   }
   function demoList() {
     var d = JSON.parse(ls('demo') || 'null');
@@ -458,8 +488,9 @@ h2.h{font-size:17px;margin:14px 0 8px}
   function isDrink(it) { return ZBS.isDrink(it); }
   function split(items) { return ZBS.split(items); }
   function prepaid(o) { var c = chOf(o); return c === 'grab' || c === 'shopee'; }          /* already paid inside the Grab / Shopee app */
-  function paid(o) { return !!o.paid || (o.status === 'COMPLETED' && prepaid(o)); }
-  function payLabel(o) { return o.payment_method || (paid(o) ? chOf(o).toUpperCase() : ''); }
+  function savePaid() { var k = Object.keys(paidLocal); if (k.length > 400) k.slice(0, k.length - 400).forEach(function (x) { delete paidLocal[x]; }); try { localStorage.setItem('b2_' + CFG.slug + '_paidmap', JSON.stringify(paidLocal)); } catch (e) {} }
+  function paid(o) { return !!o.paid || !!paidLocal[o.id] || (o.status === 'COMPLETED' && prepaid(o)); }
+  function payLabel(o) { return o.payment_method || paidLocal[o.id] || (paid(o) ? chOf(o).toUpperCase() : ''); }
   function isKitchen(o) { return o.type === 'order' && ['PENDING_PAYMENT', 'IN_PROGRESS', 'READY'].indexOf(o.status) > -1; }
   function isDone(o) { return o.type === 'order' && o.status === 'COMPLETED' && !paid(o); }
 
@@ -477,6 +508,7 @@ h2.h{font-size:17px;margin:14px 0 8px}
   function speak() { try { var u = new SpeechSynthesisUtterance('Pesanan baharu diterima'); u.lang = 'ms-MY'; u.rate = 0.95; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
   var ascii = function (x) { return String(x).normalize('NFKD').replace(/[^\x20-\x7e]/g, ''); };
   var Z = window.ZBS;
+  CFG.script = ls('script') || CFG.script;                  /* an owner-saved Google Sheet URL wins over the admin's default */
 
   /* ---------- login / roles ---------- */
   function show(id) { ['#roles', '#pinv', '#app'].forEach(function (s) { $(s).hidden = s !== id; }); }
@@ -506,8 +538,8 @@ h2.h{font-size:17px;margin:14px 0 8px}
   function tabsFor() {
     if (role === 'kitchen') return [['kitchen', '🍳 Kitchen / Bar'], ['hist', '📜 History']];          /* no Settings for the kitchen crew */
     var t = [['menu', '🛒 Menu'], ['kitchen', '🍳 Kitchen / Bar'], ['done', '✅ Completed'], ['hist', '📜 History'], ['cancel', '🚫 Cancelled']];
-    if (role === 'owner') t.push(['sales', '📊 Net Sales (RM)'], ['mgr', '🍽️ Manage Menu'], ['set', '⚙️ Settings']);
-    else if (CFG.printing) t.push(['set', '⚙️ Settings']);
+    if (role === 'owner') t.push(['sales', '📊 Net Sales (RM)'], ['mgr', '🍽️ Manage Menu'], ['set', '⚙️ Settings (Tetapan)']);
+    else if (CFG.printing) t.push(['set', '⚙️ Settings (Tetapan)']);
     return t;
   }
   function normMenu(m) { return { id: m.id, name: m.name, price: Number(m.price) || 0, section: m.section || m.category || 'Menu', kind: m.kind || '', image_url: m.image_url || '' }; }
@@ -521,15 +553,33 @@ h2.h{font-size:17px;margin:14px 0 8px}
   }
 
   /* ---------- refresh + new-order alert ---------- */
+  function reapply() {                                   /* keep this device's just-made changes visible until the Sheet catches up */
+    var now = Date.now();
+    Object.keys(pend).forEach(function (id) { if (orders.some(function (o) { return o.id === id; })) delete pend[id]; else if (now - pend[id]._t > 90000) delete pend[id]; else orders.push(pend[id]); });
+    orders.forEach(function (o) {
+      var x = ov[o.id]; if (!x) return; if (now - x.t > 25000) { delete ov[o.id]; return; }
+      if (x.status) o.status = x.status;
+      if (x.paid) { o.paid = true; o.payment_method = o.payment_method || x.method; o.paid_at = o.paid_at || x.paid_at; }
+      if (x.merge !== undefined) { if (x.merge) o.merge_group = x.merge; else delete o.merge_group; }
+    });
+  }
   function refresh(first, force) {
+    if (inflight && !first) { if (force) forceAfter = true; return; }          /* a slow Apps Script reply must not stack more requests */
+    inflight = true;
     fetchList(function (d) {
+      inflight = false;
       if (!d || !d.ok) { if (first) toast('⚠ Gagal memuat pesanan'); return; }
-      orders = d.orders || [];
+      orders = d.orders || []; reapply();
       if (Array.isArray(d.menu)) {
+        var sm = d.menu.filter(function (m) { return m.available !== false; }).map(normMenu);
         seeded = !!d.seeded;
-        if (seeded) menu = d.menu.filter(function (m) { return m.available !== false; }).map(normMenu);       /* the owner's Sheet is now the one source of truth */
-        else { var ids = {}; menu.forEach(function (m) { ids[m.name.toLowerCase()] = 1; }); d.menu.forEach(function (m) { if (!ids[m.name.toLowerCase()]) menu.push(normMenu(m)); }); }
+        if (seeded && sm.length) menu = sm;                                      /* the owner's Sheet is now the one source of truth */
+        else { var have = {}; sm.forEach(function (m) { have[m.name.toLowerCase()] = 1; }); menu = sm.concat(BASE_MENU.filter(function (m) { return !have[m.name.toLowerCase()]; })); }
         CFG.menu = menu;
+        if (role === 'owner' && CFG.script && !seeded && !seeding && !seedErr) {    /* copy the admin menu into the owner's Sheet in the background */
+          seeding = true;
+          seedMenu(function (r) { seeding = false; if (r && r.ok) { seeded = true; refresh(false, true); } else seedErr = (r && r.error) || 'Tiada jawapan daripada Apps Script'; });
+        }
       }
       ZBS.setQr(d);
       var fresh = orders.filter(function (o) { return o.type === 'order' && (o.status === 'PENDING_PAYMENT' || o.status === 'IN_PROGRESS'); });
@@ -541,7 +591,8 @@ h2.h{font-size:17px;margin:14px 0 8px}
         newOnes.forEach(function (o) { ann.push(o.id); }); ls('announced', JSON.stringify(ann.slice(-300)));
       }
       buildTabs();
-      if (first || force || LIVE_TABS.indexOf(tab) > -1) render();                    /* never redraw forms (Menu, Manage Menu, Settings, Sales date) while the person is typing */
+      if (first || force || forceAfter || LIVE_TABS.indexOf(tab) > -1) render();   /* never redraw forms (Menu, Manage Menu, Settings, Sales date) while the person is typing */
+      forceAfter = false;
     });
   }
   var LIVE_TABS = ['kitchen', 'done', 'cancel', 'hist'];
@@ -557,11 +608,24 @@ h2.h{font-size:17px;margin:14px 0 8px}
   }
   function orderHead(o) {
     var top = el('div', 'top'), l = el('div'); l.appendChild(el('span', 'badge', chLabel(o)));
+    if (o.type === 'order' && paid(o) && o.status !== 'CANCELLED') { var pt = el('span', 'badge paidtag', '✅ SUDAH BAYAR'); pt.style.marginLeft = '6px'; l.appendChild(pt); }
     var h = el('h3', '', o.id.replace('#', '')); h.style.marginTop = '4px'; l.appendChild(h);
     l.appendChild(el('div', 'meta', (o.customer || '') + ' · ' + hhmm(o.created_at) + ' · ' + ago(o.created_at)));
     top.appendChild(l); return top;
   }
-  function setStatus(o, st) { if (st === 'CANCELLED' && !confirm('Batalkan pesanan ' + o.id + '?')) return; post({ action: 'status', id: o.id, status: st }, function () { refresh(false); }); }
+  function setStatus(o, st) {
+    if (st === 'CANCELLED' && !confirm('Batalkan pesanan ' + o.id + '?')) return;
+    if (busy[o.id]) return; busy[o.id] = 1;
+    var prevStatus = o.status, hadPaid = o.paid, patch = { status: st };       /* update the screen at once; Apps Script confirms in the background */
+    o.status = st;
+    if (st === 'COMPLETED' && prepaid(o) && !o.paid) { o.paid = true; o.payment_method = chOf(o).toUpperCase(); patch.paid = true; patch.method = o.payment_method; patch.paid_at = new Date().toISOString(); }
+    ov[o.id] = Object.assign(patch, { t: Date.now() }); buildTabs(); render();
+    post({ action: 'status', id: o.id, status: st }, function (d) {
+      delete busy[o.id];
+      if (!d || d.ok === false) { delete ov[o.id]; o.status = prevStatus; o.paid = hadPaid; toast('⚠ Gagal — dikembalikan, cuba lagi'); buildTabs(); render(); }
+      else setTimeout(function () { refresh(false); }, 2000);
+    });
+  }
   function viewKitchen(v) {
     var list = orders.filter(isKitchen).sort(function (a, b) { return new Date(a.created_at) - new Date(b.created_at); });
     if (!list.length) { v.appendChild(el('div', 'empty', '🎉 Tiada pesanan menunggu')); return; }
@@ -606,7 +670,7 @@ h2.h{font-size:17px;margin:14px 0 8px}
       var t = el('div', 'total'); t.appendChild(el('span', '', 'JUMLAH')); t.appendChild(el('span', '', money(gTotal(gr)))); c.appendChild(t);
       var a = el('div', 'acts'); a.appendChild(btn('btn pri xl', '💳 Cash / QR', function () { openPay(gr); }));
       a.appendChild(btn('btn sm', '🔗 Merge Table', function () { openMerge(gr, gs); }));
-      if (gr.merged) a.appendChild(btn('btn sm', '↩', function () { post({ action: 'merge', ids: gr.orders.map(function (o) { return o.id; }), group: '' }, function () { refresh(false); }); }));
+      if (gr.merged) a.appendChild(btn('btn sm', '↩', function () { var ids = gr.orders.map(function (o) { return o.id; }); gr.orders.forEach(function (o) { delete o.merge_group; ov[o.id] = Object.assign(ov[o.id] || {}, { merge: '', t: Date.now() }); }); render(); post({ action: 'merge', ids: ids, group: '' }, function () { setTimeout(function () { refresh(false); }, 2000); }); }));
       a.appendChild(btn('btn sm', '🖨️', function () { var p = gr.orders[0]; ZBS.printOrder(Object.assign({}, p, { items: gItems(gr) }), true); }));
       c.appendChild(a); g.appendChild(c);
     }); v.appendChild(g);
@@ -619,7 +683,7 @@ h2.h{font-size:17px;margin:14px 0 8px}
       var c = el('div', 'card ch-' + chOf(o)); c.appendChild(orderHead(o)); c.appendChild(itemsBlock(o, role !== 'kitchen'));
       if (role !== 'kitchen') {
         var t = el('div', 'total'); t.appendChild(el('span', '', payLabel(o) || 'PAID')); t.appendChild(el('span', '', money(o.total))); c.appendChild(t);
-        var a = el('div', 'acts'); a.appendChild(btn('btn sm', '🧾 Resit', function () { openReceipt({ title: chLabel(o), orders: [o.id], items: o.items || [], total: o.total, method: payLabel(o) || 'PAID', o: o }); })); c.appendChild(a);
+        var a = el('div', 'acts'); a.appendChild(btn('btn sm', '🧾 Resit', function () { showReceipt({ title: chLabel(o), orders: [o.id], items: o.items || [], total: o.total, method: payLabel(o) || 'PAID', o: o }); })); c.appendChild(a);
       }
       g.appendChild(c);
     }); v.appendChild(g);
@@ -644,7 +708,9 @@ h2.h{font-size:17px;margin:14px 0 8px}
       r.appendChild(btn('btn pri', 'Gabung', function () {
         if (!picks.length) return; var all = [gr].concat(picks), label = all.map(gTitle).join(' + ');
         var ids = []; all.forEach(function (x) { x.orders.forEach(function (o) { ids.push(o.id); }); });
-        post({ action: 'merge', ids: ids, group: label.slice(0, 40) }, function () { closeModal(); refresh(false); });
+        orders.forEach(function (o) { if (ids.indexOf(o.id) > -1) { o.merge_group = label.slice(0, 40); ov[o.id] = Object.assign(ov[o.id] || {}, { merge: label.slice(0, 40), t: Date.now() }); } });
+        closeModal(); buildTabs(); render();
+        post({ action: 'merge', ids: ids, group: label.slice(0, 40) }, function (d) { if (!d || d.ok === false) toast('⚠ Gabungan gagal'); setTimeout(function () { refresh(false); }, 2000); });
       })); b.appendChild(r);
     });
   }
@@ -661,39 +727,33 @@ h2.h{font-size:17px;margin:14px 0 8px}
       b.appendChild(seg); b.appendChild(qb); qb.hidden = true;
       var r = el('div', 'row2'); r.appendChild(btn('btn', 'Batal', closeModal));
       var okBtn = btn('btn pri', '✅ Bayaran diterima', function () {
-        if (custom) { okBtn.disabled = true; custom.send(method === 'CASH' ? 'CASH' : 'CASHLESS / QR', function (d) { if (d && d.ok) closeModal(); else okBtn.disabled = false; }); return; }
-        var ids = gr.orders.map(function (o) { return o.id; });
-        post({ action: 'pay', ids: ids, method: method, bill_total: total }, function (d) { if (d && d.ok === false) return; refresh(false); openReceipt({ title: gTitle(gr), orders: ids, items: gItems(gr), total: total, method: method, o: gr.orders[0] }); });
+        okBtn.disabled = true; okBtn.textContent = 'Memproses…';
+        if (custom) { custom.send(method === 'CASH' ? 'CASH' : 'CASHLESS / QR', function (d) { closeModal(); }); return; }
+        var ids = gr.orders.map(function (o) { return o.id; }), at = new Date().toISOString();
+        gr.orders.forEach(function (o) { o.paid = true; o.payment_method = method; o.paid_at = at; paidLocal[o.id] = method; ov[o.id] = { paid: true, method: method, paid_at: at, t: Date.now() }; });
+        savePaid(); buildTabs(); render();
+        openReceipt({ title: gTitle(gr), orders: ids, items: gItems(gr), total: total, method: method, o: gr.orders[0] });      /* receipt appears instantly */
+        post({ action: 'pay', ids: ids, method: method, bill_total: total }, function (d) {
+          if (!d || d.ok === false) { ids.forEach(function (id) { delete paidLocal[id]; delete ov[id]; }); gr.orders.forEach(function (o) { o.paid = false; }); savePaid(); toast('⚠ Bayaran belum direkod. Cuba lagi.'); buildTabs(); render(); }
+          else setTimeout(function () { refresh(false); }, 2000);
+        });
       }); r.appendChild(okBtn); b.appendChild(r);
     });
   }
-  function receiptLines(r) { return ZBS.receiptLines(r.title, r.items, r.total, r.method); }
+  function receiptLines(r) { return ZBS.receiptLines(r.title, r.items, r.total, r.method, r.o); }
   function openReceipt(r) {
     lastReceipt = r;
     ZBS.print('cash', receiptLines(r));                // auto-print to the Cashier BT printer (add-on clients)
-    modal(function (b) {
-      b.appendChild(el('h3', '', 'Semakan Resit')); b.appendChild(el('div', 'paper', receiptLines(r).map(function (l) { return l.t; }).join('\n')));
-      var w = el('div', 'row2'), wi = document.createElement('input'); wi.type = 'tel'; wi.placeholder = '0123456789'; w.appendChild(wi);
-      w.appendChild(btn('btn sm pri', '💬 WhatsApp PDF', function () {
-        var raw = wi.value.replace(/\D/g, ''); if (raw.indexOf('0') === 0) raw = '6' + raw; if (!/^601\d{7,9}$/.test(raw)) { toast('Nombor WhatsApp tidak sah'); return; }
-        sharePdf(r).then(function (ok) { if (!ok) window.open('https://wa.me/' + raw + '?text=' + encodeURIComponent('Terima kasih dari *' + CFG.name + '*!\nJumlah: *' + money(r.total) + '* (' + r.method + ')'), '_blank', 'noopener'); });
-      })); b.appendChild(w);
-      var m = el('div', 'row2'), mi = document.createElement('input'); mi.type = 'email'; mi.placeholder = 'nama@emel.com'; m.appendChild(mi);
-      m.appendChild(btn('btn sm', '✉️ Emel PDF', function () {
-        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mi.value.trim())) { toast('Emel tidak sah'); return; }
-        sharePdf(r).then(function (ok) { if (!ok) location.href = 'mailto:' + mi.value.trim() + '?subject=' + encodeURIComponent('Resit - ' + CFG.name) + '&body=' + encodeURIComponent('Terima kasih!\nJumlah: ' + money(r.total) + ' (' + r.method + ')\n\n(PDF resit telah dimuat turun untuk dilampirkan.)'); });
-      })); b.appendChild(m);
-      var d = el('div', 'row2'); d.appendChild(btn('btn sm', '🖨️ Cetak semula', function () { ZBS.print('cash', receiptLines(r)); }));
-      d.appendChild(btn('btn pri', 'Selesai', closeModal)); b.appendChild(d);
-    });
+    showReceipt(r);
   }
-  function sharePdf(r) {
-    var J = window.jspdf && window.jspdf.jsPDF; if (!J) { toast('PDF belum sedia, cuba lagi'); return Promise.resolve(true); }
-    var doc = new J({ unit: 'mm', format: [80, 40 + r.items.length * 6] }), y = 10, f = 'Resit-' + (r.orders[0] || 'bill').replace('#', '') + '.pdf';
-    receiptLines(r).forEach(function (l, i) { doc.setFontSize(l.big ? 12 : 8); doc.text(ascii(l.t), 6, y); y += l.big ? 6 : 4.5; });
-    var file = new File([doc.output('blob')], f, { type: 'application/pdf' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) return navigator.share({ files: [file], title: f, text: CFG.name }).then(function () { return true; }, function () { doc.save(f); return false; });
-    doc.save(f); return Promise.resolve(false);
+  function showReceipt(r) {                              // print-only: preview + Cetak semula + Selesai
+    modal(function (b) {
+      b.appendChild(el('h3', '', 'Semakan Resit'));
+      var paper = el('div', 'paper'); paper.style.whiteSpace = 'normal'; paper.innerHTML = ZBS.linesHtml(receiptLines(r)); b.appendChild(paper);
+      var d = el('div', 'row2');
+      d.appendChild(btn('btn', '🖨️ Cetak semula', function () { ZBS.printReceipt(receiptLines(r)); }));
+      d.appendChild(btn('btn pri', '✔ Selesai', closeModal)); b.appendChild(d);
+    });
   }
 
   /* ---------- Menu tab (key in walk-in / counter / Grab / Shopee orders) ---------- */
@@ -724,16 +784,28 @@ h2.h{font-size:17px;margin:14px 0 8px}
       var items = Object.keys(cart).map(function (k) { var c = cart[k]; return { name: c.m.name, qty: c.qty, price: c.m.price, kind: isDrink({ name: c.m.name }) ? 'drink' : 'food' }; });
       if (!items.length) { toast('Pilih sekurang-kurangnya satu item'); return null; }
       if (chan === 'dinein' && !pos.table.trim()) { toast('Masukkan nombor meja'); return null; }
-      return { action: 'new', type: 'order', id: newId(), customer: pos.name.trim() || (CH[chan][0] + ' walk-in'), items: items, total: items.reduce(function (a, i) { return a + i.price * i.qty; }, 0), how: chan === 'dinein' ? 'dinein' : 'pickup', channel: chan, table: chan === 'dinein' ? pos.table.trim() : '', status: 'PENDING_PAYMENT' };
+      return { action: 'new', type: 'order', id: '', customer: pos.name.trim() || (CH[chan][0] + ' walk-in'), items: items, total: items.reduce(function (a, i) { return a + i.price * i.qty; }, 0), how: chan === 'dinein' ? 'dinein' : 'pickup', channel: chan, table: chan === 'dinein' ? pos.table.trim() : '', status: 'PENDING_PAYMENT' };
     }
-    function done(d) { if (d && d.ok) { cart = {}; pos.name = ''; pos.table = ''; toast('✅ Dihantar ke dapur'); refresh(false, true); } }
-    var later = btn('btn pri xl', '🍳 Hantar ke Dapur (Bayar Kemudian)', function () { var b = collect(); if (b) post(b, done); }); later.style.marginTop = '10px'; right.appendChild(later);
+    function submit(b, method) {            /* one tap: the order appears on screen immediately; the Sheet is updated in the background */
+      b.id = pos.pid || newId(); pos.pid = '';                   /* same id on a retry, so a slow reply can never create a duplicate order */
+      var iso = new Date().toISOString(), snap = cart;
+      if (method) { b.paid = true; b.payment_method = method; b.bill_total = b.total; paidLocal[b.id] = method; savePaid(); }
+      var o = { id: b.id, type: 'order', status: method ? 'IN_PROGRESS' : 'PENDING_PAYMENT', how: b.how, channel: b.channel, table: b.table, customer: b.customer, created_at: iso, total: b.total, items: b.items, paid: !!method, payment_method: method || undefined, paid_at: method ? iso : undefined, _t: Date.now() };
+      pend[b.id] = o; orders.push(o);
+      cart = {}; pos.name = ''; pos.table = ''; toast('✅ Dihantar ke dapur'); buildTabs(); render();
+      post(b, function (d) {
+        if (!d || d.ok === false) { delete pend[b.id]; orders = orders.filter(function (x) { return x.id !== b.id; }); delete paidLocal[b.id]; savePaid(); pos.pid = b.id; if (!Object.keys(cart).length) cart = snap; toast('⚠ Gagal hantar — pesanan dipulihkan, tekan sekali lagi'); buildTabs(); render(); return; }
+        if (method) post({ action: 'pay', ids: [b.id], method: method, bill_total: b.total }, function () {});
+        setTimeout(function () { refresh(false); }, 2000);
+      });
+    }
+    var later = btn('btn pri xl', '🍳 Hantar ke Dapur (Bayar Kemudian)', function () { var b = collect(); if (b) submit(b, ''); }); later.style.marginTop = '10px'; right.appendChild(later);
     if (!prepaid({ channel: chan })) {
       var now = btn('btn xl', '💳 Hantar ke Dapur & Bayar (Paid)', function () {
         var b = collect(); if (!b) return;
         openPay(null, { title: b.customer + (b.table ? ' · MEJA ' + b.table : ''), items: b.items, total: b.total, send: function (method, finish) {
-          b.paid = true; b.payment_method = method; b.bill_total = b.total;
-          post(b, function (d) { finish(d); if (d && d.ok) { done(d); openReceipt({ title: chLabel({ channel: chan, how: b.how, table: b.table }), orders: [b.id], items: b.items, total: b.total, method: method }); } });
+          submit(b, method); finish({ ok: true });
+          openReceipt({ title: chLabel({ channel: chan, how: b.how, table: b.table }), orders: [b.id], items: b.items, total: b.total, method: method, o: { channel: chan, customer: b.customer, id: b.id } });
         } });
       }); now.style.marginTop = '8px'; right.appendChild(now);
     } else right.appendChild(el('p', 'meta', 'Pesanan ' + CH[chan][0] + ' sudah dibayar dalam apl: selepas Dapur tekan COMPLETE ia terus masuk ke History.'));
@@ -773,19 +845,15 @@ h2.h{font-size:17px;margin:14px 0 8px}
     today.slice().reverse().slice(0, 30).forEach(function (o) { var r = el('div', 'mrow'); r.appendChild(el('span', '', (o.table ? 'Meja ' + o.table + ' · ' : '') + o.id.replace('#', '') + ' · ' + payLabel(o))); r.appendChild(el('b', '', money(o.total))); v.appendChild(r); });
   }
   function seedMenu(cb) {
-    post({ action: 'menu_seed', items: (CFG.menu || []).map(function (m) { return { name: m.name, price: m.price, section: m.section, kind: m.kind || (ZBS.isDrink(m) ? 'drink' : 'food'), image_url: m.photo || m.image_url || '' }; }) }, function (d) { cb && cb(d); });
+    post({ action: 'menu_seed', items: BASE_MENU.map(function (m) { return { name: m.name, price: m.price, section: m.section, kind: m.kind || (ZBS.isDrink(m) ? 'drink' : 'food'), image_url: m.photo || m.image_url || '' }; }) }, function (d) { cb && cb(d); });
   }
   var edit = null, seeding = false, seedErr = '';
   function viewMgr(v) {
-    if (CFG.script && !seeded) {            /* first visit: copy every dish from admin into the owner's Google Sheet so all of it becomes editable */
-      if (seedErr) {
-        var bx = el('div', 'empty'); bx.appendChild(el('p', '', '⚠ ' + seedErr)); bx.appendChild(el('p', 'meta', 'Tampal gas_board_b2.gs penuh ke Apps Script, kemudian Deploy > Manage deployments > Edit > New version.'));
-        bx.appendChild(btn('btn pri', '↻ Cuba lagi', function () { seedErr = ''; render(); })); v.appendChild(bx); return;
-      }
-      v.appendChild(el('div', 'empty', '⏳ Menyalin menu ke Google Sheet anda…'));
-      if (seeding) return; seeding = true;
-      seedMenu(function (d) { seeding = false; if (d && d.ok) { seeded = true; refresh(false, true); } else { seedErr = (d && d.error) || 'Tiada jawapan daripada Apps Script (skrip belum dikemas kini?)'; render(); } });
-      return;
+    if (CFG.script && !seeded) {
+      var bn = el('div', 'meta', seedErr ? '⚠ Menu belum disalin ke Google Sheet: ' + seedErr + ' (tampal gas_board_b2.gs terkini ke Apps Script & Deploy versi baharu).' : '⏳ Menyalin menu ke Google Sheet anda di latar belakang…');
+      bn.style.cssText = 'background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px';
+      if (seedErr) bn.appendChild(btn('btn sm', '↻ Cuba lagi', function () { seedErr = ''; refresh(false, true); }));
+      v.appendChild(bn);
     }
     v.appendChild(el('h2', 'h', edit ? 'Edit hidangan' : 'Tambah hidangan'));
     var n = document.createElement('input'), p = document.createElement('input'), s = document.createElement('input'), k = document.createElement('select');
@@ -807,15 +875,32 @@ h2.h{font-size:17px;margin:14px 0 8px}
       if (m.section !== lastSec) { lastSec = m.section; v.appendChild(el('div', 'sec', m.section.toUpperCase())); }
       var row = el('div', 'mrow'), l = el('div'); l.appendChild(el('b', '', m.name)); l.appendChild(el('div', 'meta', money(m.price) + (ZBS.isDrink(m) ? ' · 🥤' : '')));
       row.appendChild(l); var a = el('div', 'stp');
-      a.appendChild(btn('btn sm', '✏️', function () { edit = m; render(); window.scrollTo(0, 0); }));
-      a.appendChild(btn('btn sm bad', '🗑', function () { if (confirm('Padam ' + m.name + '?')) post({ action: 'menu_delete', id: m.id }, function () { menu = menu.filter(function (x) { return x !== m; }); refresh(false, true); }); }));
+      var locked = !m.id;                                                       /* still only in admin: editable once copied to the Sheet */
+      var eb = btn('btn sm', locked ? '⏳' : '✏️', function () { edit = m; render(); window.scrollTo(0, 0); }); eb.disabled = locked; a.appendChild(eb);
+      var db = btn('btn sm bad', '🗑', function () { if (confirm('Padam ' + m.name + '?')) post({ action: 'menu_delete', id: m.id }, function () { menu = menu.filter(function (x) { return x !== m; }); refresh(false, true); }); }); db.disabled = locked; a.appendChild(db);
       row.appendChild(a); v.appendChild(row);
     });
   }
   function viewSet(v) {
     v.appendChild(el('h2', 'h', '⚙️ Settings'));
     v.appendChild(ZBS.settingsPanel({ qr: role === 'owner' }));
-    if (role === 'owner') { v.appendChild(el('h2', 'h', 'ℹ️ Akses')); v.appendChild(el('p', 'meta', 'Kitchen/Bar dan Staff/Cashier masuk 1 tap tanpa kata laluan. Pautan papan ini ialah rahsia anda — jangan kongsi di tempat awam. Pemilik sentiasa memerlukan PIN.')); }
+    if (role === 'owner') {
+      var sc = el('div', 'card'); sc.style.marginBottom = '12px'; sc.appendChild(el('h3', '', 'Google Sheets (Apps Script)'));
+      sc.appendChild(el('p', 'meta', CFG.script ? 'Mod LIVE: papan ini membaca & menulis ke Google Sheet anda.' : 'Mod DEMO: data contoh sahaja.'));
+      sc.appendChild(el('p', 'meta', 'Pautan awal telah disediakan oleh admin LamanNiaga, jadi anda tidak perlu ubah apa-apa. Jika kemudian mahu sambung Google Sheet anda sendiri:'));
+      var ol = el('ol'); ol.style.cssText = 'margin:6px 0 8px 20px;color:var(--muted);font-size:13px;line-height:1.6';
+      ['Buat Google Sheet baharu, kemudian Extensions > Apps Script.', 'Tampal skrip LamanNiaga (gas_board_b2.gs) dan Save.', 'Project Settings > Script properties: tetapkan OWNER_PIN, STAFF_PIN dan KITCHEN_PIN.', 'Pilih fungsi authorizeDrive > Run sekali, dan benarkan akses Google Drive (untuk muat naik QR).', 'Deploy > New deployment > Web app: Execute as = Me, Who has access = Anyone. Salin URL /exec.', 'Tampal URL di bawah, tekan Simpan URL, kemudian Uji sambungan.'].forEach(function (x) { ol.appendChild(el('li', '', x)); });
+      sc.appendChild(ol);
+      var ui = document.createElement('input'); ui.type = 'url'; ui.placeholder = 'https://script.google.com/macros/s/.../exec'; ui.value = ls('script') || CFG.script || ''; sc.appendChild(ui);
+      var out = el('p', 'meta', ''), rw = el('div', 'row2');
+      rw.appendChild(btn('btn pri sm', 'Simpan URL', function () { ls('script', ui.value.trim() || null); CFG.script = ui.value.trim() || CFG.script; toast('✅ Disimpan'); refresh(false, true); }));
+      rw.appendChild(btn('btn sm', 'Uji sambungan', function () {
+        var u = ui.value.trim(); if (!u) return; out.textContent = '…';
+        fetch(u + (u.indexOf('?') > -1 ? '&' : '?') + 'action=list&pin=' + encodeURIComponent(pin) + '&t=' + Date.now()).then(function (r) { return r.json(); })
+          .then(function (d) { out.textContent = d && d.ok ? 'OK · ' + d.role + ' · ' + (d.orders || []).length + ' pesanan' : '⚠ ' + ((d && d.error) || '?'); }).catch(function () { out.textContent = '⚠ Tiada sambungan'; });
+      }));
+      sc.appendChild(rw); sc.appendChild(out); v.appendChild(sc);
+      v.appendChild(el('h2', 'h', 'ℹ️ Akses')); v.appendChild(el('p', 'meta', 'Kitchen/Bar dan Staff/Cashier masuk 1 tap tanpa kata laluan. Pautan papan ini ialah rahsia anda — jangan kongsi di tempat awam. Pemilik sentiasa memerlukan PIN.')); }
   }
   function render() {
     var v = $('#view'); v.innerHTML = '';
