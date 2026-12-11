@@ -87,7 +87,7 @@
     var plat = Z.platformOf(o), L = [{ t: cfg.name || '', bold: true, big: true }, { t: 'RESIT RASMI' }, { t: new Date().toLocaleString('ms-MY') }];
     if (plat) {
       L.push({ t: dash() }); L.push({ t: plat, big: true, bold: true });
-      chunk(ascii(Z.platformRef(o) || '-').toUpperCase(), 16).forEach(function (c) { L.push({ t: c, big: true, bold: true }); });
+      chunk(ascii(Z.platformRef(o) || String((o && o.id) || '-').replace('#', '')).toUpperCase(), 16).forEach(function (c) { L.push({ t: c, big: true, bold: true }); });
       var sp = Z.split(items);
       function sec(name, arr) { L.push({ t: dash() }); L.push({ t: name, bold: true }); arr.forEach(function (it) { L.push({ t: it.qty + 'x ' + it.name, bold: true }); if (it.note) L.push({ t: '  >> ' + it.note }); }); }
       if (sp.food.length) sec('MAKANAN', sp.food);
@@ -298,7 +298,7 @@
 </script>
 <title>Papan Operasi - Salon Kak Nina</title>
 <style>
-:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#d4a373;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b;--zb-panel:var(--panel);--zb-line:var(--line);--zb-text:var(--text);--zb-muted:var(--muted);--zb-bg:var(--bg);--zb-accent:var(--accent);--zb-on-accent:var(--on-accent)}
+:root{--bg:#0b0f17;--panel:#131a26;--panel2:#1a2333;--line:#263147;--text:#e8edf5;--muted:#8b97ab;--accent:#a86c82;--on-accent:#111827;--pend:#f5a524;--prog:#4da3ff;--ready:#3ddc97;--bad:#ff6b6b;--zb-panel:var(--panel);--zb-line:var(--line);--zb-text:var(--text);--zb-muted:var(--muted);--zb-bg:var(--bg);--zb-accent:var(--accent);--zb-on-accent:var(--on-accent)}
 html[data-theme=light]{--bg:#f4f7f6;--panel:#ffffff;--panel2:#eef2f1;--line:#dde3e1;--text:#111827;--muted:#6b7280;--pend:#d97706;--prog:#2563eb;--ready:#059669;--bad:#dc2626;color-scheme:light}
 html[data-theme=light] header{background:rgba(255,255,255,.95)}
 html[data-theme=light] .card{background:#fff;box-shadow:0 1px 4px rgba(15,23,42,.06)}
