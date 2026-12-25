@@ -1,907 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LamanNiaga.io — 0% Commission Food Village &amp; Halal Travel Planner</title>
-  <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com" />
-  <style>
-    :root {
-      --bg-ivory: #FAF8F5;
-      --bg-card: #FFFFFF;
-      --bg-tint: #F3EFE8;
-      --emerald: #064E3B;
-      --gold: #B48A3E;
-      --gold-soft: #FDF8EE;
-      --text-main: #1C1917;
-      --text-muted: #57534E;
-      --border: #E7E2D8;
-      --radius-arch: 22px 22px 14px 14px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg-ivory); color: var(--text-main); line-height: 1.5; }
-    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
-
-    header {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(250, 248, 245, 0.96); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 12px 20px;
-    }
-    .nav-wrap { max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between; }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--emerald); }
-    .brand-crest {
-      width: 36px; height: 36px; border-radius: 50%; background: var(--emerald); color: #FAF8F5;
-      display: grid; place-items: center; font-weight: 700; border: 2px solid var(--gold);
-    }
-    .brand-title { font-size: 24px; font-weight: 700; }
-    .mode-switch { display: flex; background: var(--bg-tint); padding: 4px; border-radius: 999px; border: 1px solid var(--border); }
-    .mode-btn {
-      border: none; background: transparent; padding: 7px 14px; border-radius: 999px;
-      font-weight: 600; font-size: 13px; cursor: pointer; color: var(--text-muted);
-    }
-    .mode-btn.active { background: var(--emerald); color: #FFF; }
-    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn {
-      border: 1px solid var(--border); background: #FFF; color: var(--text-main);
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
-    }
-    .btn-gold { background: var(--gold); color: #FFF; border-color: var(--gold); }
-    .btn-emerald { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
-    .btn-wa { background: #16A34A; color: #FFF; border-color: #16A34A; }
-
-    .sub-bar { max-width: 1360px; margin: 14px auto 0; padding: 0 20px; display: flex; flex-direction: column; gap: 10px; }
-    .search-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    .search-box { flex: 1; min-width: 240px; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--border); background: #FFF; font-size: 14px; }
-    .pill-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
-    .pill-strip::-webkit-scrollbar { display: none; }
-    .pill {
-      white-space: nowrap; padding: 7px 15px; border-radius: 999px;
-      border: 1px solid var(--border); background: #FFF; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text-muted);
-    }
-    .pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--emerald); }
-    .chip {
-      white-space: nowrap; padding: 5px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg-tint); font-size: 12px; font-weight: 600; cursor: pointer;
-    }
-    .chip.active { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
-
-    main { max-width: 1360px; margin: 16px auto 60px; padding: 0 20px; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; margin-bottom: 26px; }
-    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
-    .map-card { background: #FFF; border: 1px solid var(--border); border-radius: 20px; overflow: hidden; position: relative; min-height: 360px; }
-    #villageMap { width: 100%; height: 100%; min-height: 360px; z-index: 1; }
-    .leaflet-tile-pane { filter: sepia(0.24) saturate(0.85) brightness(1.02); }
-    .map-overlay-badge {
-      position: absolute; top: 12px; left: 12px; z-index: 500;
-      background: rgba(250, 248, 245, 0.94); border: 1px solid var(--gold);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--emerald);
-    }
-
-    .reels-panel { background: #FFF; border: 1px solid var(--border); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .section-head h2 { font-size: 24px; color: var(--emerald); }
-    .reels-carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
-    .reel-card { flex: 0 0 175px; height: 295px; border-radius: 16px; overflow: hidden; position: relative; scroll-snap-align: start; border: 1px solid var(--gold); background: #1C1917; }
-    .reel-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.88; }
-    .reel-grad {
-      position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.88) 12%, rgba(0,0,0,0.1) 55%);
-      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; color: #FFF;
-    }
-    .reel-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
-    .reel-tag { background: rgba(6,78,59,0.9); padding: 3px 8px; border-radius: 999px; border: 1px solid var(--gold); }
-    .reel-title { font-size: 13px; font-weight: 700; line-height: 1.25; margin-bottom: 4px; }
-    .reel-creator { font-size: 11px; color: #E7E5E4; margin-bottom: 8px; }
-    .reel-cta { width: 100%; text-align: center; background: var(--gold); color: #FFF; padding: 7px 8px; border-radius: 10px; font-size: 12px; font-weight: 700; text-decoration: none; display: block; }
-
-    .planner-box { display: none; background: #FFF; border: 2px solid var(--gold); border-radius: 22px; padding: 20px; margin-bottom: 26px; }
-    .planner-box.open { display: block; }
-    .planner-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0; }
-    .field-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
-    .field-group select, .field-group input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-ivory); font-size: 13px; font-weight: 600; }
-    .day-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
-    .day-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-tint); font-size: 13px; font-weight: 700; cursor: pointer; }
-    .day-tab.active { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
-    .timeline-list { display: flex; flex-direction: column; gap: 10px; }
-    .stop-card { background: var(--bg-ivory); border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: 14px; padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
-    .leg-connector { font-size: 12px; font-weight: 700; color: var(--emerald); padding-left: 16px; }
-
-    .merchant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-    .m-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-arch); overflow: hidden; display: flex; flex-direction: column; }
-    .m-img-wrap { position: relative; height: 175px; background: linear-gradient(135deg, #F3EFE8, #E7E2D8); }
-    .m-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .m-badges { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 6px; }
-    .badge-halal { background: var(--emerald); color: #FFF; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-    .badge-dist { background: rgba(255,255,255,0.95); color: var(--text-main); font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); }
-    .m-body { padding: 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-    .m-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .m-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
-    .savings-pill { background: var(--gold-soft); border: 1px solid var(--gold); color: #78350F; font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 10px; margin-bottom: 12px; }
-    .m-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-
-    .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(28,25,23,0.65); place-items: center; padding: 16px; }
-    .modal-backdrop.open { display: grid; }
-    .modal-box { background: #FFF; border-radius: 20px; max-width: 480px; width: 100%; padding: 22px; border: 2px solid var(--gold); max-height: 90vh; overflow-y: auto; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>LamanNiaga.io — Global Halal & Viral Food Discovery (0% Commission)</title>
+<link rel="stylesheet" href="https://unpkg.com" />
+<script src="https://unpkg.com"></script>
+<script src="https://unpkg.com"></script>
+<style>
+  :root {
+    --cream: #FBF8F1; --parchment: #F3EDE0; --card: #FFFFFF;
+    --forest: #1B4332; --forest-light: #2D6A4F; --gold: #C59B27;
+    --gold-soft: #F7EFD8; --ink: #1F2923; --muted: #5C6B61; --border: #E2D9C5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--cream); color: var(--ink); overflow-x: hidden; }
+  .screen { display: none; min-height: 100dvh; flex-direction: column; }
+  .screen.active { display: flex; }
+  .topbar {
+    position: sticky; top: 0; z-index: 900; background: rgba(251,248,241,0.96);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .brand { font-weight: 800; font-size: 16px; color: var(--forest); display: flex; align-items: center; gap: 6px; text-decoration: none; }
+  .btn {
+    border: none; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; white-space: nowrap;
+  }
+  .btn-forest { background: var(--forest); color: #fff; }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-outline { background: var(--card); color: var(--forest); border: 1px solid var(--border); }
+  .btn-wa { background: #16A34A; color: #fff; }
+  #globe-stage { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  #globe-canvas { width: 100%; height: 62dvh; cursor: grab; }
+  .country-pills { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; width: 100%; max-width: 780px; scrollbar-width: none; }
+  .country-pills::-webkit-scrollbar { display: none; }
+  .discover-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px; padding: 12px 14px; flex: 1; }
+  .map-box { height: calc(100dvh - 120px); min-height: 360px; border-radius: 16px; border: 1px solid var(--border); overflow: hidden; position: relative; background: var(--parchment); }
+  .feed-col { display: flex; flex-direction: column; gap: 12px; overflow-y: auto; max-height: calc(100dvh - 120px); padding-right: 2px; }
+  .reels-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+  .reel-card { min-width: 145px; max-width: 145px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; flex-shrink: 0; }
+  .merchant-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; gap: 10px; align-items: center; }
+  .planner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 12px 14px; flex: 1; }
+  .stop-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+  @media (max-width: 820px) {
+    .discover-grid, .planner-grid { grid-template-columns: 1fr; }
+    .map-box { height: 42dvh; min-height: 280px; }
+    .feed-col { max-height: none; overflow-y: visible; }
+    .btn { padding: 7px 11px; font-size: 11.5px; }
+  }
+</style>
 </head>
 <body>
+<link rel="stylesheet" href="https://unpkg.com" />
+<script src="https://unpkg.com"></script>
+<script src="https://unpkg.com"></script>
 
-<header>
-  <div class="nav-wrap">
-    <a href="index.html" class="brand">
-      <div class="brand-crest serif">LN</div>
-      <div>
-        <div class="brand-title serif">LamanNiaga.io</div>
-        <div style="font-size:11px;color:var(--text-muted);font-weight:600;">0% Commission Food Village &amp; Halal Travel</div>
-      </div>
-    </a>
-
-    <div class="mode-switch">
-      <button class="mode-btn active" id="modeMalaysia" onclick="switchRegion('Malaysia')">🇲🇾 Malaysia Local (0% Fee)</button>
-      <button class="mode-btn" id="modeOverseas" onclick="switchRegion('Overseas')">✈️ Halal Travel Abroad</button>
+<section id="view-globe" class="screen active">
+  <header class="topbar">
+    <a href="#globe" class="brand" onclick="showScreen('globe')">🌴 LamanNiaga.io</a>
+    <div style="display:flex;gap:6px;">
+      <a href="merchants.html" class="btn btn-gold">RM0 Merchant Listing</a>
     </div>
-
-    <div class="nav-actions">
-      <button class="btn btn-gold" onclick="openRandomizer()">🎲 Makan Apa Hari Ini?</button>
-      <button class="btn btn-emerald" onclick="togglePlanner()">🗺️ Halal Trip Planner</button>
-      <button class="btn" onclick="openModal('tiktokModal')">+ Submit TikTok Review</button>
-      <a href="merchants.html" class="btn" style="border-color:var(--emerald);color:var(--emerald);">For Restaurants</a>
+  </header>
+  <div id="globe-stage">
+    <div style="text-align:center;padding:10px 16px 0;">
+      <h1 style="font-size:clamp(22px,4.5vw,34px);color:var(--forest);font-weight:900;line-height:1.15;">
+        Explore Global Halal &amp; Viral Food
+      </h1>
+      <p id="detected-banner" style="font-size:12.5px;color:var(--muted);margin-top:4px;">
+        📍 Tap any flag or spin the 3D globe to explore 0% commission spots
+      </p>
     </div>
+    <div id="globe-canvas"></div>
+    <div class="country-pills" id="country-pills"></div>
   </div>
-</header>
+</section>
 
-<div class="sub-bar">
-  <div class="search-row">
-    <input type="search" id="searchInput" class="search-box" placeholder="Search Nasi Lemak, Wagyu Ramen, Tomyam, Cafe, or City..." oninput="renderAll()" />
-    <button class="btn" id="gpsBtn" onclick="requestUserGPS()">📍 Sort Near Me (GPS)</button>
-  </div>
-  <div class="pill-strip" id="villageStrip"></div>
-  <div class="pill-strip" id="filterStrip">
-    <button class="chip active" data-filter="all" onclick="setFilter('all', this)">All Spots</button>
-    <button class="chip" data-filter="halal" onclick="setFilter('halal', this)">✅ Halal Certified</button>
-    <button class="chip" data-filter="muslim" onclick="setFilter('muslim', this)">🕌 Muslim-Owned</button>
-    <button class="chip" data-filter="open" onclick="setFilter('open', this)">🟢 Open Now</button>
-    <button class="chip" data-filter="direct" onclick="setFilter('direct', this)">⚡ 0% Commission Storefront</button>
-  </div>
-</div>
-
-<main>
-  <section class="planner-box" id="plannerBox">
-    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-      <div>
-        <h2 style="font-size:26px;color:var(--emerald);">✈️ Multi-Day Halal Route &amp; Itinerary Builder</h2>
-        <p style="font-size:13px;color:var(--text-muted);">Whole-country Halal planner • Auto-saves in your browser • Share a live link so family can view &amp; edit together.</p>
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <span id="saveStatusBadge" style="font-size:12px;font-weight:700;color:#16A34A;background:#ECFDF5;padding:5px 10px;border-radius:999px;">✓ Auto-Saved</span>
-        <button class="btn btn-gold" onclick="copyFamilyShareLink()">🔗 Copy Family Share &amp; Edit Link</button>
-        <button class="btn btn-wa" onclick="shareItineraryWhatsApp()">📲 Send to WhatsApp</button>
-        <button class="btn" onclick="togglePlanner()">✕ Close</button>
-      </div>
-    </div>
-
-    <div class="planner-controls">
-      <div class="field-group">
-        <label>1. Destination Country</label>
-        <select id="planCountry" onchange="onPlanCountryChange()">
-          <option value="Thailand">🇹🇭 Thailand</option>
-          <option value="Japan">🇯🇵 Japan</option>
-          <option value="South Korea">🇰🇷 South Korea</option>
-          <option value="Indonesia">🇮🇩 Indonesia</option>
-          <option value="Vietnam">🇻🇳 Vietnam</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label>2. City (Pick or Type Any City)</label>
-        <input id="planCity" list="citySuggestions" placeholder="e.g. Bangkok, Kyoto, Busan..." onchange="onPlanCityChange()" />
-        <datalist id="citySuggestions"></datalist>
-      </div>
-      <div class="field-group">
-        <label>3. Hotel Area / Suggested Hub</label>
-        <select id="planHotelHub" onchange="buildItinerary(true)"></select>
-      </div>
-      <div class="field-group">
-        <label>4. Trip Duration (Days)</label>
-        <select id="planDays" onchange="buildItinerary(true)">
-          <option value="1">1 Day Trip</option>
-          <option value="2">2 Days / 1 Night</option>
-          <option value="3" selected>3 Days / 2 Nights</option>
-          <option value="4">4 Days / 3 Nights</option>
-          <option value="5">5 Days / 4 Nights</option>
-          <option value="7">7 Days / 6 Nights</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label>5. Transportation Mode</label>
-        <select id="planTransport" onchange="buildItinerary(true)">
-          <option value="transit">🚆 Train / Metro + Walk</option>
-          <option value="walking">🚶 Walking / Stroller Friendly</option>
-          <option value="driving">🚕 Grab / Taxi / Private Car</option>
-        </select>
-      </div>
-    </div>
-
-    <div id="hotelHubAdvice" style="background:var(--gold-soft);border:1px solid var(--gold);padding:10px 14px;border-radius:12px;font-size:13px;margin-bottom:12px;"></div>
-    <div class="day-tabs" id="dayTabs"></div>
-    <div class="timeline-list" id="timelineList"></div>
-    <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
-      <div id="daySummaryStats" style="font-size:13px;font-weight:700;color:var(--emerald);"></div>
-      <a id="openGmapsRouteBtn" href="#" target="_blank" class="btn btn-emerald">📍 Open Full Day Route in Google Maps</a>
-    </div>
-  </section>
-
-  <section class="hero-grid">
-    <div class="map-card">
-      <div class="map-overlay-badge" id="mapBadge">📍 Kuala Lumpur &amp; Selangor Boutique Food Map</div>
-      <div id="villageMap"></div>
-    </div>
-
-    <div class="reels-panel">
-      <div class="section-head">
-        <h2>✨ Curated TikTok Food Reels</h2>
-        <span style="font-size:12px;color:var(--text-muted);font-weight:600;">Watch &amp; Order Direct</span>
-      </div>
-      <div class="reels-carousel" id="reelsCarousel"></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="section-head">
-      <h2 id="gridHeading">Curated Village Merchants • Direct Order (0% Commission)</h2>
-      <span id="resultCount" style="font-size:13px;font-weight:600;color:var(--text-muted);"></span>
-    </div>
-    <div class="merchant-grid" id="merchantGrid"></div>
-  </section>
-</main>
-<!-- Randomizer Modal: Makan Apa Hari Ini? -->
-<div class="modal-backdrop" id="randomModal">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 class="serif" style="font-size:26px;color:var(--emerald);">🎲 Makan Apa Hari Ini?</h3>
-      <button class="btn" onclick="closeModal('randomModal')">✕</button>
-    </div>
-    <div id="randomResult"></div>
-    <div style="margin-top:14px;display:flex;gap:8px;">
-      <button class="btn btn-gold" style="flex:1;justify-content:center;" onclick="spinRandomDish()">🔄 Spin Again</button>
-    </div>
-  </div>
-</div>
-
-<!-- Customer TikTok Video Review Submission Modal -->
-<div class="modal-backdrop" id="tiktokModal">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 class="serif" style="font-size:26px;color:var(--emerald);">🎬 Submit TikTok Food Review</h3>
-      <button class="btn" onclick="closeModal('tiktokModal')">✕</button>
-    </div>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">Share a Halal restaurant in Malaysia or abroad so fellow foodies can find it on LamanNiaga.io.</p>
-    <form onsubmit="submitTikTokReview(event)" style="display:flex;flex-direction:column;gap:10px;">
-      <input required id="subName" class="search-box" style="border-radius:10px;" placeholder="Restaurant / Stall Name" />
-      <select id="subCountry" class="search-box" style="border-radius:10px;">
-        <option value="Malaysia">🇲🇾 Malaysia</option>
-        <option value="Thailand">🇹🇭 Thailand</option>
-        <option value="Japan">🇯🇵 Japan</option>
-        <option value="South Korea">🇰🇷 South Korea</option>
-        <option value="Indonesia">🇮🇩 Indonesia</option>
-        <option value="Vietnam">🇻🇳 Vietnam</option>
-      </select>
-      <input required id="subCity" class="search-box" style="border-radius:10px;" placeholder="City / Neighborhood (e.g. Bangsar, Bangkok, Kyoto)" />
-      <input required id="subTikTok" class="search-box" style="border-radius:10px;" placeholder="TikTok Video URL (https://tiktok.com...)" />
-      <input id="subMaps" class="search-box" style="border-radius:10px;" placeholder="Google Maps Link (optional)" />
-      <button type="submit" class="btn btn-emerald" style="justify-content:center;padding:11px;">Submit for Directory Listing</button>
-    </form>
-  </div>
-</div>
-
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-const ADMIN_WA = "60123456789"; // Replace with your real LamanNiaga admin WhatsApp number
-const CITY_FETCH_WEBHOOK = ""; // Optional: your Cloudflare Worker URL to trigger fetch_city_halal.py
-
-let ALL_RESTAURANTS = [];
-let HOTEL_HUBS = [];
-let COUNTRY_CITIES = {};
-let currentRegion = "Malaysia";
-let currentVillage = "ALL";
-let currentFilter = "all";
-let userCoords = null;
-let map, markersLayer, routeLayer;
-let activeTrip = null;
-let activeDayIdx = 0;
-
-const FALLBACK_SPOTS = [
-  {
-    id: "miyakori-coffee", slug: "miyakori-coffee", name: "Miyakori Coffee",
-    region: "Malaysia", country: "Malaysia", city: "Kuala Lumpur & Selangor", village: "Bangsar Village",
-    is_active_client: true, package: "Package B", storefront_url: "miyakori-coffee.html?src=directory&mode=takeaway",
-    google_maps_url: "https://google.com",
-    whatsapp: "60123456789", address: "Kuala Lumpur", lat: 3.1301, lng: 101.6712,
-    cuisine: "Specialty Coffee & Bakery", halal_status: "Muslim-Owned", halal_body: "Muslim-Owned",
-    hours: "08:00-22:00", rating: 4.9, reviews_count: 240, avg_price_rm: 14.0, avg_savings_rm: 4.50,
-    cover_image: "https://unsplash.com",
-    featured_reels: [{ tiktok_url: "miyakori-coffee.html?src=directory", creator: "@klfoodie", dish_name: "Signature Iced Spanish Latte", dish_price: "RM12.90", thumbnail_url: "https://unsplash.com" }]
-  },
-  {
-    id: "yana-mbk", slug: "thailand-bangkok-yana", name: "Yana Restaurant (MBK Center)",
-    region: "Overseas", country: "Thailand", city: "Bangkok", village: "Bangkok, Thailand",
-    is_active_client: false, package: "TRAVEL_GUIDE", storefront_url: "",
-    google_maps_url: "https://google.com",
-    whatsapp: "", address: "5th Floor, MBK Center, Bangkok", lat: 13.7445, lng: 100.5299,
-    cuisine: "Thai Halal", halal_status: "Halal Certified", halal_body: "CICOT Thailand",
-    nearest_station: "BTS National Stadium (2 min)", nearby_prayer: "MBK Prayer Room (Level 6)",
-    hours: "10:30-21:00", rating: 4.8, reviews_count: 420, avg_price_rm: 25.0, avg_savings_rm: 0,
-    cover_image: "https://unsplash.com", featured_reels: []
-  }
+const HUBS = [
+  { code:"MY", flag:"🇲🇾", name:"Malaysia", city:"Kuala Lumpur", lat:3.1390, lng:101.6869, zoom:12, tz:"Asia/Kuala_Lumpur" },
+  { code:"TH", flag:"🇹🇭", name:"Thailand", city:"Bangkok", lat:13.7563, lng:100.5018, zoom:12, tz:"Asia/Bangkok" },
+  { code:"JP", flag:"🇯🇵", name:"Japan", city:"Tokyo", lat:35.6762, lng:139.6503, zoom:12, tz:"Asia/Tokyo" },
+  { code:"KR", flag:"🇰🇷", name:"South Korea", city:"Seoul", lat:37.5665, lng:126.9780, zoom:12, tz:"Asia/Seoul" },
+  { code:"ID", flag:"🇮🇩", name:"Indonesia", city:"Jakarta", lat:-6.2088, lng:106.8456, zoom:12, tz:"Asia/Jakarta" },
+  { code:"VN", flag:"🇻🇳", name:"Vietnam", city:"Ho Chi Minh City", lat:10.8231, lng:106.6297, zoom:12, tz:"Asia/Ho_Chi_Minh" }
 ];
+let activeHub = HUBS[0], globeInstance = null;
 
-const FALLBACK_SPOTS = [
-  {
-    id: "miyakori-coffee", slug: "miyakori-coffee", name: "Miyakori Coffee",
-    region: "Malaysia", country: "Malaysia", city: "Kuala Lumpur & Selangor", village: "Bangsar Village",
-    is_active_client: true, package: "Package B", storefront_url: "miyakori-coffee.html?src=directory&mode=takeaway",
-    google_maps_url: "https://www." + "https://google.com",
-    whatsapp: "60123456789", address: "Kuala Lumpur", lat: 3.1301, lng: 101.6712,
-    cuisine: "Specialty Coffee & Bakery", halal_status: "Muslim-Owned", halal_body: "Muslim-Owned",
-    hours: "08:00-22:00", rating: 4.9, reviews_count: 240, avg_price_rm: 14.0, avg_savings_rm: 4.50,
-    cover_image: "https://images." + "https://unsplash.com",
-    featured_reels: [{ tiktok_url: "miyakori-coffee.html?src=directory", creator: "@klfoodie", dish_name: "Signature Iced Spanish Latte", dish_price: "RM12.90", thumbnail_url: "https://images." + "https://unsplash.com" }]
-  },
-  {
-    id: "yana-mbk", slug: "thailand-bangkok-yana", name: "Yana Restaurant (MBK Center)",
-    region: "Overseas", country: "Thailand", city: "Bangkok", village: "Bangkok, Thailand",
-    is_active_client: false, package: "TRAVEL_GUIDE", storefront_url: "",
-    google_maps_url: "https://www." + "https://google.com",
-    whatsapp: "", address: "5th Floor, MBK Center, Bangkok", lat: 13.7445, lng: 100.5299,
-    cuisine: "Thai Halal", halal_status: "Halal Certified", halal_body: "CICOT Thailand",
-    nearest_station: "BTS National Stadium (2 min)", nearby_prayer: "MBK Prayer Room (Level 6)",
-    hours: "10:30-21:00", rating: 4.8, reviews_count: 420, avg_price_rm: 25.0, avg_savings_rm: 0,
-    cover_image: "https://images." + "https://unsplash.com", featured_reels: []
+function showScreen(name) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("view-" + name).classList.add("active");
+  history.replaceState(null, "", "#" + name);
+  if (name === "discover" && window.initDiscoverMap) window.initDiscoverMap(activeHub);
+  if (name === "planner" && window.renderPlanner) window.renderPlanner();
+}
+
+function selectHub(hub) {
+  activeHub = hub;
+  showScreen("discover");
+}
+
+function initGlobe() {
+  const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  const matched = HUBS.find(h => userTz.includes(h.tz.split("/")[1]));
+  if (matched) {
+    activeHub = matched;
+    document.getElementById("detected-banner").innerHTML =
+      `📍 Auto-detected: <b>${matched.flag} ${matched.city}, ${matched.name}</b> • Tap to explore`;
   }
-];
+  const pillsEl = document.getElementById("country-pills");
+  pillsEl.innerHTML = HUBS.map(h =>
+    `<button class="btn btn-outline" onclick='selectHub(${JSON.stringify(h)})'>${h.flag} ${h.city}</button>`
+  ).join("");
 
-window.addEventListener("DOMContentLoaded", async () => {
-  map = L.map("villageMap").setView([3.1390, 101.6869], 12);
-  const tileHost = "https://{s}.basemaps." + "https://cartocdn.com{z}/{x}/{y}{r}.png";
-  L.tileLayer(tileHost, {
-    attribution: "&copy; OpenStreetMap &copy; CARTO"
-  }).addTo(map);
-  markersLayer = L.layerGroup().addTo(map);
-  routeLayer = L.layerGroup().addTo(map);
-
-  try {
-    const res = await fetch("restaurants.json?v=" + Date.now());
-    const data = await res.json();
-    ALL_RESTAURANTS = (data.restaurants && data.restaurants.length) ? data.restaurants : FALLBACK_SPOTS;
-    HOTEL_HUBS = data.hotel_hubs || [];
-    COUNTRY_CITIES = data.countries || { Thailand: ["Bangkok", "Hat Yai"], Japan: ["Tokyo", "Osaka"], "South Korea": ["Seoul"], Indonesia: ["Jakarta"], Vietnam: ["Ho Chi Minh City"] };
-  } catch (e) {
-    ALL_RESTAURANTS = FALLBACK_SPOTS;
-    COUNTRY_CITIES = { Thailand: ["Bangkok", "Hat Yai"], Japan: ["Tokyo", "Osaka"], "South Korea": ["Seoul"], Indonesia: ["Jakarta"], Vietnam: ["Ho Chi Minh City"] };
-  }
-
-  onPlanCountryChange(false);
-  restoreSavedTripOrHash();
-  buildVillagePills();
-  renderAll();
-});
-
-function switchRegion(region) {
-  currentRegion = region;
-  currentVillage = "ALL";
-  document.getElementById("modeMalaysia").classList.toggle("active", region === "Malaysia");
-  document.getElementById("modeOverseas").classList.toggle("active", region === "Overseas");
-  document.getElementById("mapBadge").textContent = region === "Malaysia"
-    ? "📍 Kuala Lumpur & Selangor Boutique Food Map"
-    : "✈️ Overseas Halal Travel Map (Thailand, Japan, Korea, Indonesia, Vietnam)";
-  document.getElementById("gridHeading").textContent = region === "Malaysia"
-    ? "Curated Village Merchants • Direct Order (0% Commission)"
-    : "Verified Halal Travel Spots • Google Maps & TikTok Guides";
-
-  if (region === "Overseas") {
-    document.getElementById("plannerBox").classList.add("open");
-    if (!activeTrip) buildItinerary(false);
-  }
-  buildVillagePills();
-  renderAll();
-}
-
-function buildVillagePills() {
-  const strip = document.getElementById("villageStrip");
-  const subset = ALL_RESTAURANTS.filter(r => r.region === currentRegion);
-  const groups = ["ALL", ...new Set(subset.map(r => currentRegion === "Malaysia" ? r.village : r.country))];
-  strip.innerHTML = groups.map(g => `
-    <button class="pill ${currentVillage === g ? "active" : ""}" onclick="selectVillage('${g.replace(/'/g, "\\'")}')">
-      ${g === "ALL" ? (currentRegion === "Malaysia" ? "All Villages" : "All Countries") : g}
-    </button>
-  `).join("");
-}
-
-function selectVillage(v) {
-  currentVillage = v;
-  buildVillagePills();
-  renderAll();
-}
-
-function setFilter(f, btn) {
-  currentFilter = f;
-  document.querySelectorAll("#filterStrip .chip").forEach(c => c.classList.remove("active"));
-  btn.classList.add("active");
-  renderAll();
-}
-
-function haversineKm(lat1, lon1, lat2, lon2) {
-  const R = 6371;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLon = (lon2 - lon1) * Math.PI / 180;
-  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-  return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
-
-function formatLegInfo(km, mode) {
-  const roadKm = km * 1.3;
-  const distStr = roadKm < 1 ? `${Math.round(roadKm * 1000)}m` : `${roadKm.toFixed(1)} km`;
-  if (mode === "walking") {
-    const mins = Math.max(2, Math.round((roadKm / 4.5) * 60));
-    return `${distStr} (~${mins} min walk)`;
-  } else if (mode === "transit") {
-    const mins = roadKm < 1 ? Math.round((roadKm / 4.5) * 60) : Math.round((roadKm / 22) * 60) + 5;
-    return `${distStr} (~${mins} min ${roadKm < 1 ? "walk" : "via Train/Metro"})`;
-  }
-  const mins = Math.max(4, Math.round((roadKm / 25) * 60));
-  return `${distStr} (~${mins} min by Grab/Car)`;
-}
-
-function isOpenNow(hoursStr) {
-  if (!hoursStr || !hoursStr.includes("-")) return true;
-  const [start, end] = hoursStr.split("-");
-  const now = new Date();
-  const cur = now.getHours() * 60 + now.getMinutes();
-  const [sh, sm] = start.split(":").map(Number);
-  const [eh, em] = end.split(":").map(Number);
-  return cur >= (sh * 60 + sm) && cur <= (eh * 60 + em);
-}
-
-function requestUserGPS() {
-  if (!navigator.geolocation) return alert("GPS not supported on this browser.");
-  document.getElementById("gpsBtn").textContent = "⏳ Locating...";
-  navigator.geolocation.getCurrentPosition(pos => {
-    userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-    document.getElementById("gpsBtn").textContent = "📍 Sorted Near You";
-    renderAll();
-  }, () => {
-    document.getElementById("gpsBtn").textContent = "📍 Sort Near Me (GPS)";
-    alert("Could not access GPS. Showing default order.");
-  });
-}
-
-function getFilteredRestaurants() {
-  const q = document.getElementById("searchInput").value.trim().toLowerCase();
-  let list = ALL_RESTAURANTS.filter(r => r.region === currentRegion);
-
-  if (currentVillage !== "ALL") {
-    list = list.filter(r => (currentRegion === "Malaysia" ? r.village : r.country) === currentVillage);
-  }
-  if (q) {
-    list = list.filter(r =>
-      r.name.toLowerCase().includes(q) ||
-      r.cuisine.toLowerCase().includes(q) ||
-      r.village.toLowerCase().includes(q) ||
-      r.address.toLowerCase().includes(q)
-    );
-  }
-  if (currentFilter === "halal") list = list.filter(r => r.halal_status.toLowerCase().includes("halal"));
-  if (currentFilter === "muslim") list = list.filter(r => r.halal_status.toLowerCase().includes("muslim"));
-  if (currentFilter === "open") list = list.filter(r => isOpenNow(r.hours));
-  if (currentFilter === "direct") list = list.filter(r => r.is_active_client);
-
-  list = list.map(r => ({
-    ...r,
-    _distKm: userCoords ? haversineKm(userCoords.lat, userCoords.lng, r.lat, r.lng) : null
-  }));
-  if (userCoords) list.sort((a, b) => a._distKm - b._distKm);
-  return list;
-}
-
-function renderAll() {
-  const list = getFilteredRestaurants();
-  document.getElementById("resultCount").textContent = `${list.length} curated spots`;
-  renderMerchantGrid(list);
-  renderTikTokReels(list);
-  if (!document.getElementById("plannerBox").classList.contains("open") || currentRegion === "Malaysia") {
-    renderMapPins(list);
-  }
-}
-
-function renderMerchantGrid(list) {
-  const grid = document.getElementById("merchantGrid");
-  if (!list.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--text-muted);">No matching spots found. Try clearing filters or switching villages.</div>`;
-    return;
-  }
-  grid.innerHTML = list.map(r => {
-    const distTag = r._distKm !== null ? `${r._distKm.toFixed(1)} km` : r.village;
-    const openBadge = isOpenNow(r.hours) ? "🟢 Open" : "🔴 Closed";
-    const gmapsLink = r.google_maps_url || `https://google.com{r.lat},${r.lng}`;
-
-    let primaryBtn = "";
-    if (r.is_active_client && r.storefront_url) {
-      primaryBtn = `<a href="${r.storefront_url}" class="btn btn-emerald" style="justify-content:center;">🛍️ View Menu &amp; Order</a>`;
-    } else if (r.region === "Malaysia" && r.whatsapp) {
-      const waMsg = encodeURIComponent(`Hi ${r.name}, saya jumpa kedai anda di LamanNiaga.io (0% Commission Directory). Boleh saya buat pesanan takeaway?`);
-      primaryBtn = `<a href="https://wa.me{r.whatsapp}?text=${waMsg}" target="_blank" class="btn btn-wa" style="justify-content:center;">📲 Order via WhatsApp</a>`;
-    } else {
-      primaryBtn = `<a href="${gmapsLink}" target="_blank" class="btn btn-emerald" style="justify-content:center;">📍 Open in Google Maps</a>`;
-    }
-
-    const savingsHtml = r.region === "Malaysia"
-      ? `<div class="savings-pill">✨ Save ~RM${Number(r.avg_savings_rm || 4).toFixed(2)} vs Delivery Apps • 0% Markup</div>`
-      : `<div class="savings-pill">🕌 ${r.halal_body || "Halal Verified"} ${r.nearest_station ? "• 🚉 " + r.nearest_station : ""}</div>`;
-
-    const imgTag = r.cover_image
-      ? `<img src="${r.cover_image}" alt="${r.name}" loading="lazy" onerror="this.style.display='none'" />`
-      : "";
-
-    return `
-      <article class="m-card">
-        <div class="m-img-wrap">
-          ${imgTag}
-          <div class="m-badges">
-            <span class="badge-halal">${r.halal_status}</span>
-            <span class="badge-dist">${openBadge} • ${distTag}</span>
-          </div>
-        </div>
-        <div class="m-body">
-          <div>
-            <h3 class="m-title serif">${r.name}</h3>
-            <div class="m-meta">⭐ ${r.rating} (${r.reviews_count}+) • ${r.cuisine}</div>
-            ${savingsHtml}
-          </div>
-          <div class="m-actions">
-            ${primaryBtn}
-            <a href="${gmapsLink}" target="_blank" class="btn" title="Navigate via Google Maps">🗺️ Map</a>
-          </div>
-        </div>
-      </article>`;
-  }).join("");
-}
-
-function renderTikTokReels(list) {
-  const carousel = document.getElementById("reelsCarousel");
-  const reels = [];
-  list.forEach(r => (r.featured_reels || []).forEach(reel => reels.push({ ...reel, restaurant: r })));
-  if (!reels.length) {
-    list.slice(0, 6).forEach(r => reels.push({
-      tiktok_url: r.google_maps_url || "#",
-      creator: "@lamanniaga_eats",
-      dish_name: r.name,
-      dish_price: `~RM${r.avg_price_rm}`,
-      thumbnail_url: r.cover_image,
-      restaurant: r
-    }));
-  }
-  carousel.innerHTML = reels.map(item => {
-    const r = item.restaurant;
-    const orderHref = r.is_active_client && r.storefront_url
-      ? `${r.storefront_url}&dish=${encodeURIComponent(item.dish_name)}`
-      : (item.tiktok_url || r.google_maps_url);
-    const thumb = item.thumbnail_url || r.cover_image;
-    const imgHtml = thumb ? `<img src="${thumb}" alt="${item.dish_name}" loading="lazy" onerror="this.style.display='none'" />` : "";
-    return `
-      <div class="reel-card">
-        ${imgHtml}
-        <div class="reel-grad">
-          <div class="reel-top">
-            <span class="reel-tag">${r.halal_status}</span>
-            <span>${item.dish_price || ""}</span>
-          </div>
-          <div>
-            <div class="reel-title">${item.dish_name}</div>
-            <div class="reel-creator">${item.creator} • ${r.village}</div>
-            <a href="${orderHref}" target="${r.is_active_client ? "_self" : "_blank"}" class="reel-cta">
-              ${r.is_active_client ? "🛍️ Order This Dish" : "🎬 Watch &amp; Locate"}
-            </a>
-          </div>
-        </div>
-      </div>`;
-  }).join("");
-}
-
-function renderMapPins(list) {
-  markersLayer.clearLayers();
-  routeLayer.clearLayers();
-  if (!list.length) return;
-  const bounds = [];
-  list.forEach(r => {
-    const pinIcon = L.divIcon({
-      className: "",
-      html: `<div style="background:#064E3B;color:#FAF8F5;border:2px solid #B48A3E;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;">${r.name}</div>`
+  const container = document.getElementById("globe-canvas");
+  globeInstance = Globe()(container)
+    .backgroundColor("rgba(0,0,0,0)")
+    .globeImageUrl("https://unpkg.com")
+    .atmosphereColor("#2D6A4F")
+    .atmosphereAltitude(0.16)
+    .htmlElementsData(HUBS)
+    .htmlElement(d => {
+      const el = document.createElement("button");
+      el.className = "btn btn-forest";
+      el.style.cssText = "padding:5px 10px;font-size:11px;box-shadow:0 4px 12px rgba(0,0,0,0.2);border:1.5px solid #C59B27;";
+      el.innerHTML = `${d.flag} ${d.city}`;
+      el.onclick = () => selectHub(d);
+      return el;
     });
-    L.marker([r.lat, r.lng], { icon: pinIcon })
-      .bindPopup(`<b>${r.name}</b><br>${r.halal_status} • ${r.village}<br><a href="${r.is_active_client ? r.storefront_url : r.google_maps_url}" target="_blank">Open &rarr;</a>`)
-      .addTo(markersLayer);
-    bounds.push([r.lat, r.lng]);
+  globeInstance.pointOfView({ lat: activeHub.lat, lng: activeHub.lng, altitude: 1.9 }, 800);
+  globeInstance.controls().autoRotate = true;
+  globeInstance.controls().autoRotateSpeed = 0.6;
+  window.addEventListener("resize", () => {
+    globeInstance.width(container.clientWidth).height(container.clientHeight);
   });
-  const padBox =;
-  if (bounds.length) map.fitBounds(bounds, { padding: padBox, maxZoom: 14 });
 }
-// 5. Whole-Country + Custom City Multi-Day Halal Itinerary Builder
-function togglePlanner() {
-  const box = document.getElementById("plannerBox");
-  box.classList.toggle("open");
-  if (box.classList.contains("open") && !activeTrip) buildItinerary(false);
-}
-
-function onPlanCountryChange(rebuild = true) {
-  const country = document.getElementById("planCountry").value;
-  const cities = COUNTRY_CITIES[country] || [];
-  const dl = document.getElementById("citySuggestions");
-  dl.innerHTML = cities.map(c => `<option value="${c}">`).join("");
-  document.getElementById("planCity").value = cities[0] || "";
-  populateHotelHubsForCity(country, cities[0] || "");
-  if (rebuild) buildItinerary(true);
-}
-
-function onPlanCityChange() {
-  const country = document.getElementById("planCountry").value;
-  const city = document.getElementById("planCity").value.trim();
-  populateHotelHubsForCity(country, city);
-  buildItinerary(true);
-}
-
-function populateHotelHubsForCity(country, city) {
-  const cityLower = (city || "").toLowerCase();
-  let hubs = HOTEL_HUBS.filter(h => h.country === country && (!cityLower || h.city.toLowerCase() === cityLower));
-  if (!hubs.length) hubs = HOTEL_HUBS.filter(h => h.country === country);
-  const sel = document.getElementById("planHotelHub");
-  sel.innerHTML = hubs.map(h => `<option value="${h.id}">${h.name} (${h.city})</option>`).join("") +
-    `<option value="CUSTOM_CITY">📍 Custom City Center (${city || country})</option>`;
-}
-
-function triggerRepoCityPull(city, country) {
-  if (!CITY_FETCH_WEBHOOK || !city) return;
-  fetch(CITY_FETCH_WEBHOOK, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ action: "fetch_city_halal", city, country })
-  }).catch(() => {});
-}
-
-function buildItinerary(forceRebuild) {
-  const country = document.getElementById("planCountry").value;
-  const city = document.getElementById("planCity").value.trim() || "Bangkok";
-  const hubId = document.getElementById("planHotelHub").value;
-  const numDays = parseInt(document.getElementById("planDays").value, 10) || 3;
-  const transport = document.getElementById("planTransport").value;
-
-  let hub = HOTEL_HUBS.find(h => h.id === hubId);
-  let spots = ALL_RESTAURANTS.filter(r => r.country === country && r.city.toLowerCase() === city.toLowerCase());
-
-  if (!spots.length) {
-    triggerRepoCityPull(city, country);
-    spots = ALL_RESTAURANTS.filter(r => r.country === country);
-    const liveSearchUrl = `https://google.com{encodeURIComponent("Halal food in " + city + " " + country)}`;
-    document.getElementById("hotelHubAdvice").innerHTML =
-      `✨ <b>New City Selected (${city}, ${country}):</b> We queued <b>${city}</b> for our repo cache! Meanwhile, browse live <a href="${liveSearchUrl}" target="_blank" style="color:var(--emerald);font-weight:700;">Halal Restaurants in ${city} on Google Maps &rarr;</a>`;
-  } else {
-    document.getElementById("hotelHubAdvice").innerHTML = hub
-      ? `🏨 <b>Recommended Base: ${hub.name}</b> — ${hub.note}`
-      : `🏨 <b>Base: ${city}, ${country}</b> — Matched ${spots.length} verified Halal spots nearby.`;
-  }
-
-  if (!hub) {
-    const seed = spots[0] || { lat: 13.7563, lng: 100.5018 };
-    hub = {
-      id: "CUSTOM_CITY", country, city, name: `${city} Central Hub`,
-      lat: seed.lat, lng: seed.lng,
-      attractions: [{ name: `${city} City Center & Night Market`, lat: seed.lat + 0.004, lng: seed.lng + 0.004, prayer: "Check local mosque / surau" }]
-    };
-  }
-
-  if (forceRebuild || !activeTrip) {
-    const attractions = hub.attractions || [];
-    const days = [];
-    for (let d = 0; d < numDays; d++) {
-      const stops = [];
-      if (spots.length) stops.push({ slot: "☕ Breakfast", type: "food", item: spots[d % spots.length] });
-      if (attractions.length) stops.push({ slot: "🏛️ Attraction Stop", type: "attraction", item: attractions[d % attractions.length] });
-      if (spots.length) stops.push({ slot: "🍛 Lunch + Prayer Break", type: "food", item: spots[(d + 1) % spots.length] });
-      if (spots.length) stops.push({ slot: "🍲 Dinner", type: "food", item: spots[(d + 2) % spots.length] });
-      days.push({ dayNumber: d + 1, stops });
-    }
-    activeTrip = { country, city, hubId: hub.id, hubName: hub.name, hubLat: hub.lat, hubLng: hub.lng, numDays, transport, days };
-    activeDayIdx = 0;
-  }
-
-  saveTripState();
-  renderItineraryUI();
-}
-function swapMealSpot(dayIdx, stopIdx) {
-  let spots = ALL_RESTAURANTS.filter(r => r.country === activeTrip.country && r.city.toLowerCase() === activeTrip.city.toLowerCase());
-  if (spots.length < 2) spots = ALL_RESTAURANTS.filter(r => r.country === activeTrip.country);
-  if (spots.length < 2) return;
-  const curId = activeTrip.days[dayIdx].stops[stopIdx].item.id;
-  const pos = spots.findIndex(s => s.id === curId);
-  activeTrip.days[dayIdx].stops[stopIdx].item = spots[(pos + 1) % spots.length];
-  saveTripState();
-  renderItineraryUI();
-}
-
-function renderItineraryUI() {
-  if (!activeTrip) return;
-  document.getElementById("dayTabs").innerHTML = activeTrip.days.map((d, idx) => `
-    <button class="day-tab ${idx === activeDayIdx ? "active" : ""}" onclick="activeDayIdx=${idx};renderItineraryUI();">Day ${d.dayNumber}</button>
-  `).join("");
-
-  const day = activeTrip.days[activeDayIdx] || activeTrip.days[0];
-  let prevLat = activeTrip.hubLat, prevLng = activeTrip.hubLng, totalKm = 0;
-  const routeCoords = [[prevLat, prevLng]], waypointCoords = [];
-
-  let html = `
-    <div class="stop-card" style="background:var(--gold-soft);">
-      <div><b>🏨 START BASE: ${activeTrip.hubName}</b><div style="font-size:12px;color:var(--text-muted);">${activeTrip.city}, ${activeTrip.country}</div></div>
+window.addEventListener("DOMContentLoaded", initGlobe);
+</script>
+<section id="view-discover" class="screen">
+  <header class="topbar">
+    <button class="btn btn-outline" onclick="showScreen('globe')">🌐 <span id="hub-label">Malaysia</span></button>
+    <button class="btn btn-forest" onclick="showScreen('planner')">🗺️ Trip Planner (<span id="trip-count">0</span>) →</button>
+  </header>
+  <div style="padding:8px 14px 0;display:flex;gap:6px;overflow-x:auto;">
+    <button class="btn btn-forest" onclick="filterSpots('all',this)">All</button>
+    <button class="btn btn-outline" onclick="filterSpots('tiktok',this)">🎵 Viral TikTok</button>
+    <button class="btn btn-outline" onclick="filterSpots('direct',this)">⚡ 0% Commission</button>
+    <button class="btn btn-outline" onclick="filterSpots('halal',this)">✅ Halal</button>
+  </div>
+  <div class="discover-grid">
+    <div id="discover-map" class="map-box"></div>
+    <div class="feed-col">
+      <div style="font-size:13px;font-weight:800;color:var(--forest);">✨ Curated TikTok Reels</div>
+      <div class="reels-row" id="reels-list"></div>
+      <div style="font-size:13px;font-weight:800;color:var(--forest);">🏪 Directory &amp; 0% Commission Spots</div>
+      <div id="merchants-list"></div>
     </div>
-  `;
+  </div>
+</section>
 
-  day.stops.forEach((st, idx) => {
-    const it = st.item;
-    const legKm = haversineKm(prevLat, prevLng, it.lat, it.lng);
-    totalKm += legKm;
-    const legLabel = formatLegInfo(legKm, activeTrip.transport);
-    prevLat = it.lat; prevLng = it.lng;
-    routeCoords.push([it.lat, it.lng]);
-    waypointCoords.push(`${it.lat},${it.lng}`);
+<script>
+let allSpots = [], discoverMap = null, pinLayer = null, activeFilter = "all";
+let tripStops = JSON.parse(localStorage.getItem("ln_trip_v1") || "[]");
 
-    const mapUrl = it.google_maps_url || `https://google.com{it.lat},${it.lng}`;
-    const meta = st.type === "food"
-      ? `✅ ${it.halal_status} ${it.nearby_prayer ? "• 🕌 " + it.nearby_prayer : ""}`
-      : `🕌 ${it.prayer || "Nearby Prayer Room"}`;
+const FALLBACK_SPOTS = [
+  { id:"kl1", name:"Nasi Lemak Burung Hantu", city:"Kuala Lumpur", country:"Malaysia", lat:3.1642, lng:101.7031, halal:"Halal Certified", tiktok:"https://tiktok.com", creator:"@klfoodie", dish:"Nasi Lemak Ayam", price:"RM12", direct_url:"" },
+  { id:"kl2", name:"Warung Heritage Bangsar", city:"Kuala Lumpur", country:"Malaysia", lat:3.1292, lng:101.6715, halal:"Muslim-Owned", tiktok:"", dish:"Laksa Johor", price:"RM15", direct_url:"https://github.io" }
+];
 
-    html += `
-      <div class="leg-connector">↳ ${legLabel} to Stop ${idx + 1}</div>
-      <div class="stop-card">
-        <div>
-          <div style="font-size:11px;font-weight:700;color:var(--gold);">${st.slot}</div>
-          <div style="font-size:15px;font-weight:700;">${idx + 1}. ${it.name}</div>
-          <div style="font-size:12px;color:var(--text-muted);">${meta}</div>
-        </div>
-        <div style="display:flex;gap:6px;align-items:center;">
-          ${st.type === "food" ? `<button class="btn" onclick="swapMealSpot(activeDayIdx, ${idx})">🔄 Swap</button>` : ""}
-          <a href="${mapUrl}" target="_blank" class="btn btn-emerald">📍 Map</a>
-        </div>
+function makePinIcon(spot) {
+  const isTikTok = !!spot.tiktok, isDirect = !!spot.direct_url;
+  const bg = isTikTok ? "#111827" : (isDirect ? "#C59B27" : "#1B4332");
+  const emoji = isTikTok ? "🎵" : (isDirect ? "⚡" : "🕌");
+  return L.divIcon({
+    className: "",
+    html: `<div style="background:${bg};color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,0.3);">${emoji}</div>`,
+    iconSize:, iconAnchor: [15, 15]
+  });
+}
+
+function addToTrip(id) {
+  const spot = allSpots.find(s => s.id === id);
+  if (!spot || tripStops.some(t => t.id === id)) return;
+  tripStops.push({ ...spot, time: "12:30", day: 1 });
+  localStorage.setItem("ln_trip_v1", JSON.stringify(tripStops));
+  document.getElementById("trip-count").textContent = tripStops.length;
+}
+
+function filterSpots(type, btn) {
+  activeFilter = type;
+  if (btn) {
+    btn.parentElement.querySelectorAll(".btn").forEach(b => b.className = "btn btn-outline");
+    btn.className = "btn btn-forest";
+  }
+  renderDiscoverData();
+}
+
+function renderDiscoverData() {
+  if (!discoverMap) return;
+  pinLayer.clearLayers();
+  const list = allSpots.filter(s => {
+    const matchCountry = !s.country || s.country.toLowerCase().includes(activeHub.name.toLowerCase());
+    if (!matchCountry) return false;
+    if (activeFilter === "tiktok") return !!s.tiktok;
+    if (activeFilter === "direct") return !!s.direct_url;
+    return true;
+  });
+  list.forEach(s => {
+    if (s.lat && s.lng) {
+      L.marker([s.lat, s.lng], { icon: makePinIcon(s) }).addTo(pinLayer)
+        .bindPopup(`<b>${s.name}</b><br><small>${s.dish || s.halal || ""}</small><br><button class="btn btn-forest" style="margin-top:5px;" onclick="addToTrip('${s.id}')">+ Add to Trip</button>`);
+    }
+  });
+  document.getElementById("reels-list").innerHTML = list.filter(s => s.tiktok).map(s => `
+    <div class="reel-card">
+      <div style="height:105px;background:#1F2923 url('${s.thumbnail || ""}') center/cover;display:flex;align-items:flex-end;padding:6px;color:#fff;font-size:11px;font-weight:700;">${s.creator || "TikTok"}</div>
+      <div style="padding:8px;"><div style="font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.name}</div>
+      <button class="btn btn-forest" style="width:100%;justify-content:center;margin-top:6px;" onclick="addToTrip('${s.id}')">+ Trip</button></div>
+    </div>`).join("") || "<small style='color:var(--muted)'>No TikTok reels in this view yet.</small>";
+  document.getElementById("merchants-list").innerHTML = list.map(s => `
+    <div class="merchant-card" style="margin-bottom:8px;">
+      <div style="flex:1;"><div style="font-size:13px;font-weight:800;">${s.name} ${s.direct_url ? "⚡" : ""}</div>
+      <div style="font-size:11.5px;color:var(--muted);">${s.halal || "Halal"} • ${s.dish || "Local Favorite"} ${s.price ? "• " + s.price : ""}</div></div>
+      <button class="btn btn-outline" onclick="addToTrip('${s.id}')">+ Trip</button>
+      ${s.direct_url ? `<a href="${s.direct_url}" class="btn btn-gold">Order</a>` : ""}
+    </div>`).join("");
+}
+
+window.initDiscoverMap = async function(hub) {
+  document.getElementById("hub-label").textContent = `${hub.flag} ${hub.city}`;
+  document.getElementById("trip-count").textContent = tripStops.length;
+  if (!allSpots.length) {
+    try {
+      const r = await fetch("restaurants.json?v=" + Date.now());
+      const d = await r.json();
+      allSpots = Array.isArray(d) ? d : (d.restaurants || FALLBACK_SPOTS);
+    } catch { allSpots = FALLBACK_SPOTS; }
+  }
+  if (!discoverMap) {
+    discoverMap = L.map("discover-map").setView([hub.lat, hub.lng], hub.zoom);
+    L.tileLayer("https://{s}about:sanitized{z}/{x}/{y}{r}.png", { attribution: "&copy; OpenStreetMap &copy; CARTO" }).addTo(discoverMap);
+    pinLayer = L.layerGroup().addTo(discoverMap);
+  } else {
+    discoverMap.setView([hub.lat, hub.lng], hub.zoom);
+  }
+  setTimeout(() => { discoverMap.invalidateSize(); renderDiscoverData(); }, 120);
+};
+</script>
+<section id="view-planner" class="screen">
+  <header class="topbar">
+    <button class="btn btn-outline" onclick="showScreen('discover')">← Back to Map</button>
+    <div style="display:flex;gap:6px;">
+      <button class="btn btn-outline" onclick="copyTripLink()">🔗 Share Link</button>
+      <button class="btn btn-wa" onclick="exportWhatsApp()">📲 WhatsApp</button>
+    </div>
+  </header>
+  <div style="padding:10px 14px 0;display:flex;gap:6px;overflow-x:auto;" id="day-tabs">
+    <button class="btn btn-forest" onclick="setDay(1,this)">Day 1</button>
+    <button class="btn btn-outline" onclick="setDay(2,this)">Day 2</button>
+    <button class="btn btn-outline" onclick="setDay(3,this)">Day 3</button>
+    <button class="btn btn-outline" onclick="setDay(4,this)">Day 4</button>
+    <button class="btn btn-outline" onclick="setDay(5,this)">Day 5</button>
+  </div>
+  <div class="planner-grid">
+    <div id="planner-map" class="map-box"></div>
+    <div class="feed-col">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:14px;font-weight:800;color:var(--forest);" id="day-title">Day 1 Halal Route</div>
+        <button class="btn btn-outline" onclick="addCustomStop()">+ Custom Stop</button>
       </div>
-    `;
-  });
+      <div id="stops-list"></div>
+    </div>
+  </div>
+</section>
 
-  document.getElementById("timelineList").innerHTML = html;
-  document.getElementById("daySummaryStats").textContent = `Day ${day.dayNumber} Total: ${day.stops.length} Stops • ~${(totalKm * 1.3).toFixed(1)} km route`;
+<script>
+let plannerMap = null, routeLayer = null, activeDay = 1;
 
-  const dest = waypointCoords.length ? waypointCoords[waypointCoords.length - 1] : `${activeTrip.hubLat},${activeTrip.hubLng}`;
-  const wps = waypointCoords.slice(0, -1).join("|");
-  document.getElementById("openGmapsRouteBtn").href =
-    `https://google.com{activeTrip.hubLat},${activeTrip.hubLng}&destination=${dest}&waypoints=${encodeURIComponent(wps)}&travelmode=${activeTrip.transport}`;
+function setDay(d, btn) {
+  activeDay = d;
+  document.getElementById("day-title").textContent = `Day ${d} Halal Route`;
+  btn.parentElement.querySelectorAll(".btn").forEach(b => b.className = "btn btn-outline");
+  btn.className = "btn btn-forest";
+  renderPlanner();
+}
 
-  markersLayer.clearLayers();
+function saveTrip() {
+  localStorage.setItem("ln_trip_v1", JSON.stringify(tripStops));
+  document.getElementById("trip-count").textContent = tripStops.length;
+  renderPlanner();
+}
+
+function moveStop(idx, dir) {
+  const target = idx + dir;
+  if (target < 0 || target >= tripStops.length) return;
+  [tripStops[idx], tripStops[target]] = [tripStops[target], tripStops[idx]];
+  saveTrip();
+}
+
+function removeStop(idx) {
+  tripStops.splice(idx, 1);
+  saveTrip();
+}
+
+function addCustomStop() {
+  const name = prompt("Enter stop name (e.g., Hotel, Masjid, Attraction):");
+  if (!name) return;
+  tripStops.push({ id: "c" + Date.now(), name, day: activeDay, time: "15:00", lat: activeHub.lat, lng: activeHub.lng, halal: "Custom Stop" });
+  saveTrip();
+}
+
+function copyTripLink() {
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(tripStops))));
+  const url = `${location.origin}${location.pathname}#trip=${encoded}`;
+  navigator.clipboard?.writeText(url);
+  alert("Family Share & Edit Link copied!");
+}
+
+function exportWhatsApp() {
+  const dayStops = tripStops.filter(s => (s.day || 1) === activeDay);
+  const lines = dayStops.map((s, i) => `${i + 1}. [${s.time || "12:00"}] ${s.name} (${s.halal || "Halal"})`);
+  const msg = `🕌 *LamanNiaga.io — ${activeHub.city} Day ${activeDay} Halal Trip*\n\n` + (lines.join("\n") || "No stops yet.") + `\n\nPlan yours free: https://lamanniaga.io`;
+  window.open("https://wa.me" + encodeURIComponent(msg), "_blank");
+}
+
+window.renderPlanner = function() {
+  if (!plannerMap) {
+    plannerMap = L.map("planner-map").setView([activeHub.lat, activeHub.lng], 13);
+    L.tileLayer("https://{s}about:sanitized{z}/{x}/{y}{r}.png", { attribution: "&copy; OpenStreetMap &copy; CARTO" }).addTo(plannerMap);
+    routeLayer = L.layerGroup().addTo(plannerMap);
+  }
   routeLayer.clearLayers();
-  routeCoords.forEach((pt, i) => {
-    const label = i === 0 ? "🏨 Hotel" : `${i}. ${day.stops[i - 1].item.name}`;
-    const icon = L.divIcon({
-      className: "",
-      html: `<div style="background:${i === 0 ? "#B48A3E" : "#064E3B"};color:#FFF;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap;border:2px solid #FFF;">${label}</div>`
-    });
-    L.marker(pt, { icon }).addTo(markersLayer);
-  });
-  L.polyline(routeCoords, { color: "#B48A3E", weight: 4, dashArray: "8, 8" }).addTo(routeLayer);
-  map.fitBounds(routeCoords, { padding: [40, 40] });
-}
-
-// 6. Auto-Save to localStorage & Live Family Share/Edit Link (#trip=)
-function saveTripState() {
-  if (!activeTrip) return;
-  localStorage.setItem("lamanniaga_saved_trip", JSON.stringify(activeTrip));
-  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(activeTrip))));
-  history.replaceState(null, "", "#trip=" + encoded);
-  const badge = document.getElementById("saveStatusBadge");
-  if (badge) badge.textContent = "✓ Auto-Saved";
-}
-
-function restoreSavedTripOrHash() {
-  try {
-    const hash = window.location.hash;
-    if (hash.startsWith("#trip=")) {
-      activeTrip = JSON.parse(decodeURIComponent(escape(atob(hash.replace("#trip=", "")))));
-      syncPlannerSelectors();
-      document.getElementById("plannerBox").classList.add("open");
-      renderItineraryUI();
-      return;
+  const dayStops = tripStops.filter(s => (s.day || 1) === activeDay);
+  const coords = [];
+  dayStops.forEach((s, i) => {
+    if (s.lat && s.lng) {
+      coords.push([s.lat, s.lng]);
+      const icon = L.divIcon({ className: "", html: `<div style="background:#1B4332;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;border:2px solid #C59B27;">${i + 1}</div>`, iconSize:, iconAnchor: [13, 13] });
+      L.marker([s.lat, s.lng], { icon }).addTo(routeLayer).bindPopup(`<b>${i + 1}. ${s.name}</b>`);
     }
-    const saved = localStorage.getItem("lamanniaga_saved_trip");
-    if (saved) {
-      activeTrip = JSON.parse(saved);
-      syncPlannerSelectors();
-    }
-  } catch (e) {}
-}
-
-function syncPlannerSelectors() {
-  if (!activeTrip) return;
-  document.getElementById("planCountry").value = activeTrip.country;
-  onPlanCountryChange(false);
-  document.getElementById("planCity").value = activeTrip.city;
-  populateHotelHubsForCity(activeTrip.country, activeTrip.city);
-  document.getElementById("planHotelHub").value = activeTrip.hubId;
-  document.getElementById("planDays").value = String(activeTrip.numDays);
-  document.getElementById("planTransport").value = activeTrip.transport;
-}
-
-function copyFamilyShareLink() {
-  saveTripState();
-  navigator.clipboard.writeText(window.location.href).then(() => {
-    alert("✅ Family Share & Edit Link copied! Send it on WhatsApp—anyone who opens it can view and edit the exact same itinerary.");
   });
-}
+  if (coords.length > 1) {
+    L.polyline(coords, { color: "#C59B27", weight: 3, dashArray: "6,6" }).addTo(routeLayer);
+    plannerMap.fitBounds(coords, { padding: [30, 30] });
+  }
+  document.getElementById("stops-list").innerHTML = dayStops.map((s, i) => {
+    const realIdx = tripStops.indexOf(s);
+    return `<div class="stop-card"><div style="display:flex;justify-content:space-between;align-items:center;">
+      <b>${i + 1}. ${s.name}</b><div><button class="btn btn-outline" onclick="moveStop(${realIdx},-1)">↑</button> <button class="btn btn-outline" onclick="removeStop(${realIdx})">✕</button></div>
+    </div><div style="font-size:11.5px;color:var(--muted);margin-top:4px;">🕒 ${s.time || "12:00"} • ${s.halal || "Halal"}</div></div>`;
+  }).join("") || "<p style='color:var(--muted);font-size:13px;'>Tap <b>+ Trip</b> on any restaurant in the map view to add stops here.</p>";
+  setTimeout(() => plannerMap.invalidateSize(), 120);
+};
 
-function shareItineraryWhatsApp() {
-  if (!activeTrip) return;
-  saveTripState();
-  const lines = [
-    `✈️ *HALAL FOOD & TRIP ITINERARY (${activeTrip.numDays} DAYS)*`,
-    `📍 *${activeTrip.city}, ${activeTrip.country}* • Base: *${activeTrip.hubName}*`,
-    `🔗 *View & Edit Live Plan:* ${window.location.href}`,
-    `━━━━━━━━━━━━━━━━━━`
-  ];
-  activeTrip.days.forEach(d => {
-    lines.push(`\n📅 *DAY ${d.dayNumber}*`);
-    let pLat = activeTrip.hubLat, pLng = activeTrip.hubLng;
-    d.stops.forEach((st, i) => {
-      const it = st.item;
-      const leg = formatLegInfo(haversineKm(pLat, pLng, it.lat, it.lng), activeTrip.transport);
-      pLat = it.lat; pLng = it.lng;
-      lines.push(`   ↳ _${leg} to Stop ${i + 1}_`);
-      lines.push(`${st.slot}: *${it.name}*`);
-      lines.push(`📍 https://google.com{it.lat},${it.lng}`);
-    });
-  });
-  lines.push(`\n✨ _Planned FREE on LamanNiaga.io_`);
-  window.open(`https://wa.me{encodeURIComponent(lines.join("\n"))}`, "_blank");
-}
-
-// 7. Randomizer & TikTok Submission Modals
-function openModal(id) { document.getElementById(id).classList.add("open"); }
-function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-function openRandomizer() { openModal("randomModal"); spinRandomDish(); }
-
-function spinRandomDish() {
-  const pool = getFilteredRestaurants();
-  const box = document.getElementById("randomResult");
-  if (!pool.length) { box.innerHTML = `<p>No spots available in current filter.</p>`; return; }
-  const pick = pool[Math.floor(Math.random() * pool.length)];
-  const href = pick.is_active_client ? pick.storefront_url : pick.google_maps_url;
-  const imgHtml = pick.cover_image
-    ? `<img src="${pick.cover_image}" style="width:100%;height:180px;object-fit:cover;border-radius:14px;margin-bottom:10px;" onerror="this.style.display='none'" />`
-    : "";
-  box.innerHTML = `
-    ${imgHtml}
-    <h4 class="serif" style="font-size:24px;color:var(--emerald);">${pick.name}</h4>
-    <p style="font-size:13px;color:var(--text-muted);margin:4px 0 12px;">${pick.halal_status} • ${pick.village} • ⭐ ${pick.rating}</p>
-    <a href="${href}" target="${pick.is_active_client ? "_self" : "_blank"}" class="btn btn-emerald" style="width:100%;justify-content:center;padding:11px;">
-      ${pick.is_active_client ? "🛍️ View Menu &amp; Order Direct" : "📍 Open in Google Maps"}
-    </a>
-  `;
-}
-
-function submitTikTokReview(e) {
-  e.preventDefault();
-  const msg = [
-    `🎬 *NEW TIKTOK HALAL SPOT SUBMISSION*`,
-    `• Name: ${document.getElementById("subName").value}`,
-    `• Country: ${document.getElementById("subCountry").value}`,
-    `• City: ${document.getElementById("subCity").value}`,
-    `• TikTok: ${document.getElementById("subTikTok").value}`,
-    `• Google Maps: ${document.getElementById("subMaps").value || "N/A"}`
-  ].join("\n");
-  window.open(• `https://wa.me{ADMIN_WA}?text=${encodeURIComponent(msg)}`, "_blank");
-  closeModal("tiktokModal");
+if (location.hash.startsWith("#trip=")) {
+  try { tripStops = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6))))); saveTrip(); showScreen("planner"); } catch {}
 }
 </script>
 </body>
