@@ -312,6 +312,31 @@ let map, markersLayer, routeLayer;
 let activeTrip = null;
 let activeDayIdx = 0;
 
+const FALLBACK_SPOTS = [
+  {
+    id: "miyakori-coffee", slug: "miyakori-coffee", name: "Miyakori Coffee",
+    region: "Malaysia", country: "Malaysia", city: "Kuala Lumpur & Selangor", village: "Bangsar Village",
+    is_active_client: true, package: "Package B", storefront_url: "miyakori-coffee.html?src=directory&mode=takeaway",
+    google_maps_url: "https://google.com",
+    whatsapp: "60123456789", address: "Kuala Lumpur", lat: 3.1301, lng: 101.6712,
+    cuisine: "Specialty Coffee & Bakery", halal_status: "Muslim-Owned", halal_body: "Muslim-Owned",
+    hours: "08:00-22:00", rating: 4.9, reviews_count: 240, avg_price_rm: 14.0, avg_savings_rm: 4.50,
+    cover_image: "https://unsplash.com",
+    featured_reels: [{ tiktok_url: "miyakori-coffee.html?src=directory", creator: "@klfoodie", dish_name: "Signature Iced Spanish Latte", dish_price: "RM12.90", thumbnail_url: "https://unsplash.com" }]
+  },
+  {
+    id: "yana-mbk", slug: "thailand-bangkok-yana", name: "Yana Restaurant (MBK Center)",
+    region: "Overseas", country: "Thailand", city: "Bangkok", village: "Bangkok, Thailand",
+    is_active_client: false, package: "TRAVEL_GUIDE", storefront_url: "",
+    google_maps_url: "https://google.com",
+    whatsapp: "", address: "5th Floor, MBK Center, Bangkok", lat: 13.7445, lng: 100.5299,
+    cuisine: "Thai Halal", halal_status: "Halal Certified", halal_body: "CICOT Thailand",
+    nearest_station: "BTS National Stadium (2 min)", nearby_prayer: "MBK Prayer Room (Level 6)",
+    hours: "10:30-21:00", rating: 4.8, reviews_count: 420, avg_price_rm: 25.0, avg_savings_rm: 0,
+    cover_image: "https://unsplash.com", featured_reels: []
+  }
+];
+
 window.addEventListener("DOMContentLoaded", async () => {
   map = L.map("villageMap").setView([3.1390, 101.6869], 12);
   L.tileLayer("https://{s}about:sanitized{z}/{x}/{y}{r}.png", {
@@ -323,11 +348,12 @@ window.addEventListener("DOMContentLoaded", async () => {
   try {
     const res = await fetch("restaurants.json?v=" + Date.now());
     const data = await res.json();
-    ALL_RESTAURANTS = data.restaurants || [];
+    ALL_RESTAURANTS = (data.restaurants && data.restaurants.length) ? data.restaurants : FALLBACK_SPOTS;
     HOTEL_HUBS = data.hotel_hubs || [];
-    COUNTRY_CITIES = data.countries || {};
+    COUNTRY_CITIES = data.countries || { Thailand: ["Bangkok", "Hat Yai"], Japan: ["Tokyo", "Osaka"], "South Korea": ["Seoul"], Indonesia: ["Jakarta"], Vietnam: ["Ho Chi Minh City"] };
   } catch (e) {
-    console.warn("Waiting for restaurants.json build:", e);
+    ALL_RESTAURANTS = FALLBACK_SPOTS;
+    COUNTRY_CITIES = { Thailand: ["Bangkok", "Hat Yai"], Japan: ["Tokyo", "Osaka"], "South Korea": ["Seoul"], Indonesia: ["Jakarta"], Vietnam: ["Ho Chi Minh City"] };
   }
 
   onPlanCountryChange(false);
