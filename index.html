@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LamanNiaga.io — Cari Makanan Halal & Rancang Trip Halal Berbilang Hari</title>
+<meta name="description" content="Direktori restoran halal & muslim-owned di Malaysia dengan pesanan terus 0% komisen, TikTok reels pilihan, dan perancang itinerari trip halal berbilang hari (Thailand, Jepun, Korea, Indonesia, Vietnam).">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--cream:#f7f1e6;--paper:#fffdf8;--ink:#2a2118;--mut:#7a6c58;--line:#e4d8c3;--gold:#b8893a;--gold2:#d6a851;--forest:#1f4d3a;--forest2:#143828;--bad:#b42318;--ok:#15803d;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--cream);color:var(--ink);line-height:1.45;overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}[hidden]{display:none!important}
+.sans,button,input,select,.chip,.tag,.btn,nav,small{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html[lang=ms] .en,html[lang=en] .ms{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 14px}
+/* header */
+header{position:sticky;top:0;z-index:60;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em}.logo i{font-style:normal;font-size:22px}.logo small{display:block;font-size:10.5px;color:var(--mut);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:-3px}
+.modes{display:flex;background:#efe5d2;border-radius:999px;padding:3px;margin:0 auto}
+.modes button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut);white-space:nowrap}
+.modes button[aria-selected=true]{background:var(--forest);color:#fff;box-shadow:0 2px 8px rgba(31,77,58,.3)}
+.hr{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:var(--gold);color:#fff}.btn.green{background:var(--forest);border-color:var(--forest);color:#fff}.btn.wa{background:#16a34a;border-color:#16a34a;color:#fff}
+.btn.sm{padding:6px 11px;font-size:12.5px}.btn:disabled{opacity:.5}
+@media(max-width:760px){.top{height:auto;flex-wrap:wrap;padding:8px 0}.modes{order:3;width:100%}.modes button{flex:1}.hr .hide-m{display:none}}
+/* common */
+h1{font-size:clamp(26px,5vw,42px);line-height:1.08;letter-spacing:-.02em}h2{font-size:21px;margin:0 0 4px}
+.eyebrow{font-family:system-ui,sans-serif;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.lead{color:var(--mut);max-width:640px;margin-top:6px}
+.hero{padding:22px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font-weight:700;font-size:13px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.vtabs .chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.search{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:11px 14px}
+/* local layout */
+.lgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
+.map{height:480px;border-radius:var(--r);border:1px solid var(--line);overflow:hidden;background:#e9dfc9;position:sticky;top:76px;display:grid;place-items:center;color:var(--mut);font-family:system-ui;text-align:center;padding:14px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 0 8px}
+.reels{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.reel{flex:none;width:158px;aspect-ratio:9/16;border-radius:20px;border:3px solid #fff;box-shadow:0 8px 22px rgba(60,40,10,.22);position:relative;overflow:hidden;background:#3a2c1a center/cover;scroll-snap-align:start;text-decoration:none;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}
+.reel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 35%,rgba(0,0,0,.78))}
+.reel>*{position:relative;padding:0 10px}.reel .play{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:0;font-size:12px}
+.reel b{font-size:13px;line-height:1.2}.reel small{font-size:11px;opacity:.85}.reel .go{margin:8px 10px 10px;padding:7px;border-radius:10px;background:linear-gradient(135deg,var(--gold2),var(--gold));text-align:center;font-weight:800;font-size:11.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px 22px 14px 14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 12px rgba(60,40,10,.06)}
+.cimg{height:132px;background:#d9ccb2 center/cover;position:relative}
+.tags{position:absolute;left:8px;top:8px;display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.93);border-radius:999px;padding:3px 8px;color:var(--forest)}.tag.open{background:#dcfce7;color:var(--ok)}.tag.direct{background:var(--forest);color:#fff}
+.cbody{padding:11px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}.cbody h3{font-size:16px;line-height:1.2}.meta{font-family:system-ui;font-size:12.5px;color:var(--mut)}.save{font-family:system-ui;font-size:12px;color:var(--ok);font-weight:700}
+.cact{display:flex;gap:6px;margin-top:auto;padding-top:8px}.cact .btn{flex:1}
+.empty{padding:30px;text-align:center;color:var(--mut);font-family:system-ui}
+.cta{margin:26px 0;background:linear-gradient(135deg,var(--forest),var(--forest2));color:#fff;border-radius:22px;padding:22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cta p{color:#cfe3d8;font-family:system-ui;max-width:560px}
+@media(max-width:900px){.lgrid{grid-template-columns:1fr}.map{position:static;height:300px;order:-1}}
+/* travel */
+.tctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+.tctl label{display:block;font-family:system-ui;font-size:11.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.tctl select{width:100%;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:10px}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days .chip{padding:9px 14px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:14px;min-width:0}
+.dtabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin-bottom:10px;overflow-x:auto}.dtabs button{border:0;background:none;padding:9px 12px;font-weight:800;font-size:13.5px;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}.dtabs button[aria-selected=true]{color:var(--forest);border-color:var(--forest)}
+.base{display:flex;align-items:center;gap:10px;background:#f3ead8;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-family:system-ui;font-size:13.5px}
+.stop{display:grid;grid-template-columns:30px 1fr;gap:10px;margin-bottom:4px}
+.num{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font:800 13px system-ui;margin-top:8px}
+.sbox{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}.sbox.meal{border-color:#bcd7c6;background:#f4fbf6}
+.sbox b{font-size:15px;line-height:1.2;display:block}.sbox .m{font-family:system-ui;font-size:12.5px;color:var(--mut);margin-top:2px}
+.sacts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.leg{font-family:system-ui;font-size:12px;color:var(--mut);margin:3px 0 6px 40px}
+.pbar{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--paper);border-top:1px solid var(--line);padding:10px 0;margin-top:10px;font-family:system-ui;font-size:13px}.pbar .grow{flex:1;min-width:140px}
+@media(max-width:900px){.tgrid{grid-template-columns:1fr}}
+/* modal */
+.mbg{position:fixed;inset:0;z-index:100;background:rgba(30,20,10,.6);display:grid;place-items:center;padding:14px}.mbox{background:var(--paper);border-radius:22px;max-width:420px;width:100%;padding:22px;text-align:center}
+.wheel{font-size:26px;font-weight:700;min-height:70px;display:grid;place-items:center;margin:14px 0}
+footer{background:var(--forest2);color:#b9d1c4;padding:26px 0;margin-top:30px;font-family:system-ui;font-size:13.5px}footer a{color:#fff}
+@media print{header,.hero,#local,.pbar,.btn,.sacts,footer,.map,#tctl,.cta{display:none!important}body{background:#fff}.tgrid{display:block}.plan{border:0}#travel{display:block!important}.dtabs{display:none}.dayblock{display:block!important;page-break-inside:avoid;margin-bottom:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="./"><i>🍽️</i><span>LamanNiaga<span style="color:var(--gold)">.io</span><small><span class="ms">Makan Halal & Travel</span><span class="en">Halal Food & Travel</span></small></span></a>
+  <div class="modes" role="tablist" id="modes">
+    <button role="tab" id="m-local" aria-selected="true" type="button">🍜 <span class="ms">Makan Sini</span><span class="en">Eat Local</span></button>
+    <button role="tab" id="m-travel" aria-selected="false" type="button">✈️ <span class="ms">Trip Halal</span><span class="en">Halal Trip</span></button>
+  </div>
+  <div class="hr"><button class="btn gold" id="spin" type="button">🎡 <span class="ms hide-m">Makan apa hari ini?</span><span class="en hide-m">What to eat?</span></button><button class="btn" id="lang" type="button">EN</button></div>
+</div></header>
+
+<main>
+<!-- ============ LOCAL: village directory ============ -->
+<section id="local"><div class="wrap">
+  <div class="hero">
+    <div class="eyebrow"><span class="ms">Direktori kampung makan</span><span class="en">Village food directory</span></div>
+    <h1><span class="ms">Makanan halal, pilihan tempatan, <em style="color:var(--gold);font-style:normal">pesan terus 0% komisen</em></span><span class="en">Local halal food, <em style="color:var(--gold);font-style:normal">order direct, 0% commission</em></span></h1>
+    <p class="lead"><span class="ms">Pilih kampung anda, tonton reels pilihan, dan pesan terus dari restoran — tanpa caj platform penghantaran.</span><span class="en">Pick your village, watch curated reels and order straight from the restaurant — no delivery-app fees.</span></p>
+  </div>
+  <div class="chips vtabs" id="vtabs" role="tablist"></div>
+  <input class="search" id="q" type="search" placeholder="Cari kafe, warung, nasi lemak... / Search cafes, warung, nasi lemak..." autocomplete="off" aria-label="Search">
+  <div class="chips" id="filters">
+    <button class="chip" data-f="halal" aria-pressed="false" type="button">✓ Halal</button>
+    <button class="chip" data-f="muslim" aria-pressed="false" type="button">☪ Muslim-Owned</button>
+    <button class="chip" data-f="open" aria-pressed="false" type="button">🟢 <span class="ms">Buka Sekarang</span><span class="en">Open Now</span></button>
+    <button class="chip" data-f="direct" aria-pressed="false" type="button">0% <span class="ms">Pesan Terus</span><span class="en">Order Direct</span></button>
+    <button class="chip" data-f="near" aria-pressed="false" type="button">📍 <span class="ms">Berdekatan</span><span class="en">Near Me</span></button>
+    <button class="chip" data-f="cheap" aria-pressed="false" type="button"><span class="ms">Bawah RM15</span><span class="en">Under RM15</span></button>
+  </div>
+  <div class="sec-h"><h2 id="reels-h"></h2></div>
+  <div class="reels" id="reels"></div>
+  <div class="lgrid">
+    <div>
+      <div class="sec-h"><h2>🏪 <span class="ms">Peniaga pilihan</span><span class="en">Curated merchants</span> <small id="count" style="color:var(--mut);font-weight:600"></small></h2></div>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div class="map" id="lmap"><span class="ms">Memuat peta…</span><span class="en">Loading map…</span></div>
+  </div>
+  <div class="cta"><div><h2 style="color:#fff">🧑‍🍳 <span class="ms">Anda pemilik restoran?</span><span class="en">Own a restaurant?</span></h2><p><span class="ms">Dapatkan laman web, menu QR &amp; papan dapur langsung dari RM199 — tiada yuran bulanan. Senarai anda di sini percuma.</span><span class="en">Get a website, QR menu &amp; live kitchen board from RM199 — no monthly fees. Your listing here is free.</span></p></div><a class="btn gold" href="merchants.html"><span class="ms">Untuk Peniaga →</span><span class="en">For Merchants →</span></a></div>
+</div></section>
+
+<!-- ============ TRAVEL: multi-day halal itinerary builder ============ -->
+<section id="travel" hidden><div class="wrap">
+  <div class="hero">
+    <div class="eyebrow"><span class="ms">Perancang itinerari</span><span class="en">Itinerary builder</span></div>
+    <h1><span class="ms">Rancang trip halal berbilang hari dalam 10 saat</span><span class="en">Plan a multi-day halal trip in 10 seconds</span></h1>
+    <p class="lead"><span class="ms">Pilih bandar &amp; hari. Kami susun sarapan, tempat menarik, makan tengah hari + surau, dan makan malam — semuanya berdekatan, semuanya halal.</span><span class="en">Pick a city and days. We line up breakfast, sights, lunch + surau and dinner — all close together, all halal.</span></p>
+  </div>
+  <div class="tctl" id="tctl">
+    <div><label for="t-country"><span class="ms">Negara</span><span class="en">Country</span></label><select id="t-country"></select></div>
+    <div><label for="t-city"><span class="ms">Bandar</span><span class="en">City</span></label><select id="t-city"></select></div>
+    <div><label><span class="ms">Bilangan hari</span><span class="en">Days</span></label><div class="days" id="t-days"></div></div>
+    <div><label for="t-hub"><span class="ms">Pangkalan hotel</span><span class="en">Hotel base</span></label><select id="t-hub"></select></div>
+  </div>
+  <div class="tgrid">
+    <div class="plan printable" id="plan"></div>
+    <div class="map" id="tmap"><span class="ms">Memuat peta…</span><span class="en">Loading map…</span></div>
+  </div>
+  <div class="pbar" id="pbar" hidden>
+    <span class="grow" id="ptotal"></span>
+    <a class="btn green sm" id="p-gmaps" target="_blank" rel="noopener">🗺️ <span class="ms">Buka laluan</span><span class="en">Open route</span></a>
+    <a class="btn wa sm" id="p-wa" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <button class="btn sm" id="p-link" type="button">🔗 <span class="ms">Salin pautan</span><span class="en">Copy link</span></button>
+    <button class="btn sm" id="p-pdf" type="button">⬇ <span class="ms">Cetak / PDF</span><span class="en">Print / PDF</span></button>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© LamanNiaga.io · <span class="ms">Maklumat halal dikumpul dari pemilik &amp; carian peta; sila sahkan dengan restoran sebelum makan.</span><span class="en">Halal info comes from owners and map search; please confirm with the restaurant before you eat.</span> · <a href="merchants.html"><span class="ms">Untuk Peniaga</span><span class="en">For Merchants</span></a> · <span id="updated"></span></div></footer>
+
+<div class="mbg" id="wheel" hidden><div class="mbox"><h2>🎡 <span class="ms">Makan apa hari ini?</span><span class="en">What should we eat?</span></h2><div class="wheel" id="wheel-out">…</div><div id="wheel-act" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"></div><button class="btn sm" id="wheel-close" type="button" style="margin-top:12px">✕</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var DATA = { restaurants: [], hotel_hubs: [], countries: {} }, lang = 'ms', mode = 'local';
+  var LS = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  function safeUrl(u) { u = String(u || ''); return /^(https:\/\/|[a-z0-9\-_.\/]+\.html)/i.test(u) && !/^javascript:/i.test(u) ? u : ''; }
+  function wa(num, text) { num = String(num || '').replace(/\D/g, ''); return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text); }
+  function T(ms, en) { return lang === 'en' ? en : ms; }
+  function km(a, b, c, d) { var R = 6371, r = Math.PI / 180, dl = (c - a) * r, dn = (d - b) * r, x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dn / 2) * Math.sin(dn / 2); return 2 * R * Math.asin(Math.sqrt(x)); }
+
+  /* ---------- language + mode ---------- */
+  var sl = LS.get('ln_lang'); lang = sl || ((navigator.language || '').toLowerCase().indexOf('ms') === 0 ? 'ms' : 'en');
+  function setLang(l) { lang = l; document.documentElement.lang = l; $('#lang').textContent = l === 'ms' ? 'EN' : 'BM'; LS.set('ln_lang', l); if (DATA.restaurants.length) { renderLocal(); renderPlan(); } }
+  $('#lang').addEventListener('click', function () { setLang(lang === 'ms' ? 'en' : 'ms'); });
+  function setMode(m) {
+    mode = m; LS.set('ln_mode', m);
+    $('#local').hidden = m !== 'local'; $('#travel').hidden = m !== 'travel';
+    $('#m-local').setAttribute('aria-selected', m === 'local'); $('#m-travel').setAttribute('aria-selected', m === 'travel');
+    history.replaceState(null, '', m === 'travel' ? '#travel' + (location.hash.indexOf('plan=') > -1 ? '' : '') : location.pathname + location.search);
+    if (m === 'travel') { initTravel(); setTimeout(function () { drawTmap(); if (tmap) tmap.invalidateSize(); }, 80); } else setTimeout(function () { if (lmap) lmap.invalidateSize(); }, 80);
+  }
+  $('#m-local').addEventListener('click', function () { setMode('local'); }); $('#m-travel').addEventListener('click', function () { setMode('travel'); });
+
+  /* ---------- data ---------- */
+  var local = [], vil = 'all', filt = {}, userPos = null, lmap = null, lmarkers = [];
+  fetch('restaurants.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+    DATA = d || DATA; DATA.restaurants = Array.isArray(DATA.restaurants) ? DATA.restaurants : [];
+    local = DATA.restaurants.filter(function (x) { return x.region !== 'Overseas'; });
+    $('#updated').textContent = DATA.updated_at ? (T('Dikemas kini ', 'Updated ') + DATA.updated_at.slice(0, 10)) : '';
+    start();
+  }).catch(function () { $('#cards').appendChild(el('div', 'empty', T('Tidak dapat memuat senarai restoran. Cuba muat semula.', 'Could not load the restaurant list. Please refresh.'))); });
+
+  function openNow(h) {
+    var m = /^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/.exec(String(h || '')); if (!m) return null;
+    var now = new Date(), mins = now.getHours() * 60 + now.getMinutes(), a = +m[1] * 60 + +m[2], b = +m[3] * 60 + +m[4];
+    return b > a ? (mins >= a && mins < b) : (mins >= a || mins < b);
+  }
+  function villages() {
+    var c = {}; local.forEach(function (x) { c[x.village || 'KL & Selangor'] = (c[x.village || 'KL & Selangor'] || 0) + 1; });
+    return Object.keys(c).sort(function (a, b) { return c[b] - c[a]; }).map(function (k) { return [k, c[k]]; });
+  }
+  function renderTabs() {
+    var box = $('#vtabs'); box.innerHTML = '';
+    var all = el('button', 'chip', T('Semua', 'All') + ' (' + local.length + ')'); all.type = 'button'; all.setAttribute('aria-pressed', vil === 'all'); all.addEventListener('click', function () { vil = 'all'; renderLocal(); }); box.appendChild(all);
+    villages().forEach(function (v) { var b = el('button', 'chip', v[0] + ' (' + v[1] + ')'); b.type = 'button'; b.setAttribute('aria-pressed', vil === v[0]); b.addEventListener('click', function () { vil = v[0]; renderLocal(); }); box.appendChild(b); });
+  }
+  function list() {
+    var q = $('#q').value.trim().toLowerCase();
+    var L = local.filter(function (x) {
+      if (vil !== 'all' && (x.village || 'KL & Selangor') !== vil) return false;
+      if (q && (x.name + ' ' + x.cuisine + ' ' + x.address).toLowerCase().indexOf(q) < 0) return false;
+      if (filt.halal && !/halal/i.test(x.halal_status || '')) return false;
+      if (filt.muslim && !/muslim/i.test((x.halal_status || '') + ' ' + (x.halal_body || ''))) return false;
+      if (filt.open && openNow(x.hours) !== true) return false;
+      if (filt.direct && !x.storefront_url) return false;
+      if (filt.cheap && !(Number(x.avg_price_rm) < 15)) return false;
+      return true;
+    });
+    if (userPos) { L.forEach(function (x) { x._d = km(userPos[0], userPos[1], x.lat, x.lng); }); }
+    if (filt.near && userPos) { L = L.filter(function (x) { return x._d <= 2; }); }
+    L.sort(function (a, b) { return (userPos ? a._d - b._d : 0) || (b.is_active_client - a.is_active_client) || (b.rating - a.rating); });
+    return L;
+  }
+  function direct(x) { return x.storefront_url ? safeUrl(x.storefront_url) : ''; }
+  function orderBtn(x, cls) {
+    var d = direct(x), a;
+    if (d) { a = el('a', 'btn green sm ' + (cls || ''), '🍽️ ' + T('Pesan Terus', 'Order Direct')); a.href = d; }
+    else if (x.whatsapp) { a = el('a', 'btn wa sm ' + (cls || ''), '💬 WhatsApp'); a.href = wa(x.whatsapp, T('Hai ' + x.name + ', saya jumpa anda di LamanNiaga.io. Boleh saya tempah?', 'Hi ' + x.name + ', I found you on LamanNiaga.io. Can I order?')); a.target = '_blank'; a.rel = 'noopener'; }
+    else { a = el('a', 'btn sm ' + (cls || ''), '🗺️ ' + T('Peta', 'Map')); a.href = safeUrl(x.google_maps_url) || '#'; a.target = '_blank'; a.rel = 'noopener'; }
+    return a;
+  }
+  function renderCards(L) {
+    var box = $('#cards'); box.innerHTML = '';
+    $('#count').textContent = '(' + L.length + ')';
+    if (!L.length) { box.appendChild(el('div', 'empty', T('Tiada padanan. Cuba longgarkan penapis.', 'No matches. Try loosening the filters.'))); return; }
+    L.slice(0, 60).forEach(function (x) {
+      var c = el('div', 'card'), im = el('div', 'cimg'); im.style.backgroundImage = 'url("' + (safeUrl(x.cover_image) || '') + '")';
+      var tg = el('div', 'tags'); if (/halal/i.test(x.halal_status || '')) tg.appendChild(el('span', 'tag', 'Halal')); else if (/muslim/i.test(x.halal_status || '')) tg.appendChild(el('span', 'tag', 'Muslim-Owned'));
+      if (openNow(x.hours) === true) tg.appendChild(el('span', 'tag open', T('Buka', 'Open'))); if (direct(x)) tg.appendChild(el('span', 'tag direct', '0%')); im.appendChild(tg); c.appendChild(im);
+      var b = el('div', 'cbody'); b.appendChild(el('h3', '', x.name));
+      b.appendChild(el('div', 'meta', '★ ' + Number(x.rating || 0).toFixed(1) + ' (' + (x.reviews_count || 0) + ') · ' + (x.cuisine || '') + (x._d != null ? ' · ' + x._d.toFixed(1) + ' km' : '')));
+      b.appendChild(el('div', 'meta', '📍 ' + (x.village || x.address || '') + ' · RM' + Number(x.avg_price_rm || 0).toFixed(0) + (x.hours ? ' · ' + x.hours : '')));
+      if (Number(x.avg_savings_rm) > 0 && direct(x)) b.appendChild(el('div', 'save', T('Jimat ~RM' + Number(x.avg_savings_rm).toFixed(2) + ' vs apl penghantaran', 'Save ~RM' + Number(x.avg_savings_rm).toFixed(2) + ' vs delivery apps')));
+      var act = el('div', 'cact'); act.appendChild(orderBtn(x)); var m = el('a', 'btn sm', '🗺️'); m.href = safeUrl(x.google_maps_url) || '#'; m.target = '_blank'; m.rel = 'noopener'; m.setAttribute('aria-label', 'Google Maps'); m.style.flex = '0 0 auto'; act.appendChild(m);
+      b.appendChild(act); c.appendChild(b); box.appendChild(c);
+    });
+  }
+  function reelItems(L) {                                  /* real TikTok reels when present, otherwise top-rated "curated pick" cards */
+    var out = [];
+    L.forEach(function (x) { (x.featured_reels || []).forEach(function (r) { var o = typeof r === 'string' ? { url: r } : r; if (o && safeUrl(o.url)) out.push({ x: x, url: safeUrl(o.url), handle: o.handle || '', views: o.views || '', dish: o.dish || '', img: safeUrl(o.thumb) || safeUrl(x.cover_image) }); }); });
+    if (out.length) return out.slice(0, 12);
+    return L.filter(function (x) { return safeUrl(x.cover_image); }).sort(function (a, b) { return b.rating - a.rating; }).slice(0, 10).map(function (x) { return { x: x, url: '', pick: true, img: safeUrl(x.cover_image), sub: (x.cuisine || '') + ' · ★ ' + Number(x.rating || 0).toFixed(1), dish: x.name }; });
+  }
+  function renderReels(L) {
+    var box = $('#reels'); box.innerHTML = ''; var R = reelItems(L), real = R.some(function (r) { return !r.pick; }); $('#reels-h').innerHTML = real ? '✨ <span class="ms">Reels TikTok pilihan — tonton &amp; pesan terus</span><span class="en">Curated TikTok reels — watch &amp; order direct</span>' : '✨ <span class="ms">Pilihan editor — pesan terus</span><span class="en">Editor\'s picks — order direct</span>';
+    if (!R.length) { box.appendChild(el('div', 'empty', T('Reels akan muncul di sini.', 'Reels will appear here.'))); return; }
+    R.forEach(function (r) {
+      var a = el(r.url ? 'a' : 'div', 'reel'); a.style.backgroundImage = 'url("' + r.img + '")'; if (r.url) { a.href = r.url; a.target = '_blank'; a.rel = 'noopener'; }
+      var pl = el('span', 'play', '▶'); a.appendChild(pl); a.appendChild(el('b', '', r.dish || r.x.name)); a.appendChild(el('small', '', r.pick ? r.sub : ((r.handle ? '@' + String(r.handle).replace(/^@/, '') + ' · ' : '') + (r.views || r.x.name))));
+      var g = el('div', 'go', direct(r.x) ? T('Pesan hidangan ini · 0%', 'Order this dish · 0%') : T('Lihat peniaga', 'View merchant')); a.appendChild(g);
+      if (!r.url) { var t = direct(r.x) || safeUrl(r.x.google_maps_url); if (t) { a = (function (n, u) { var w = el('a', 'reel'); w.style.backgroundImage = n.style.backgroundImage; w.href = u; while (n.firstChild) w.appendChild(n.firstChild); if (/^https/.test(u)) { w.target = '_blank'; w.rel = 'noopener'; } return w; })(a, t); } }
+      box.appendChild(a);
+    });
+  }
+  function renderMap(L) {
+    var box = $('#lmap'); if (!window.L) { box.textContent = T('Peta tidak tersedia (tiada sambungan).', 'Map unavailable (offline).'); return; }
+    if (!lmap) { box.innerHTML = ''; box.style.display = 'block'; lmap = L_.map(box).setView([3.139, 101.687], 12); L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(lmap); }
+    lmarkers.forEach(function (m) { lmap.removeLayer(m); }); lmarkers = [];
+    var pts = [];
+    L.slice(0, 80).forEach(function (x) { if (!x.lat || !x.lng) return; var m = L_.marker([x.lat, x.lng]).addTo(lmap); var pop = el('div'); pop.appendChild(el('b', '', x.name)); pop.appendChild(el('div', '', '★ ' + Number(x.rating || 0).toFixed(1))); m.bindPopup(pop); lmarkers.push(m); pts.push([x.lat, x.lng]); });
+    if (pts.length) lmap.fitBounds(pts, { padding: [24, 24], maxZoom: 15 });
+  }
+  var L_ = window.L;
+  function renderLocal() { renderTabs(); var L = list(); renderCards(L); renderReels(L.length ? L : local); renderMap(L); }
+  $('#q').addEventListener('input', function () { renderLocal(); });
+  $$('#filters .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      if (f === 'near' && !filt.near) { if (!navigator.geolocation) return; navigator.geolocation.getCurrentPosition(function (p) { userPos = [p.coords.latitude, p.coords.longitude]; filt.near = true; b.setAttribute('aria-pressed', 'true'); renderLocal(); }, function () { b.disabled = true; }, { timeout: 8000 }); return; }
+      filt[f] = !filt[f]; b.setAttribute('aria-pressed', !!filt[f]); renderLocal();
+    });
+  });
+
+  /* ---------- "Makan apa hari ini?" ---------- */
+  $('#spin').addEventListener('click', function () {
+    var pool = list(); if (!pool.length) pool = local; if (!pool.length) return;
+    $('#wheel').hidden = false; var out = $('#wheel-out'), act = $('#wheel-act'); act.innerHTML = ''; var n = 0, pick;
+    var t = setInterval(function () { pick = pool[Math.floor(Math.random() * pool.length)]; out.textContent = pick.name; if (++n > 16) { clearInterval(t); out.textContent = '🎉 ' + pick.name; act.appendChild(orderBtn(pick)); var m = el('a', 'btn sm', '🗺️ ' + T('Peta', 'Map')); m.href = safeUrl(pick.google_maps_url) || '#'; m.target = '_blank'; m.rel = 'noopener'; act.appendChild(m); var again = el('button', 'btn sm', '🔁'); again.type = 'button'; again.addEventListener('click', function () { $('#spin').click(); }); act.appendChild(again); } }, 90);
+  });
+  $('#wheel-close').addEventListener('click', function () { $('#wheel').hidden = true; });
+  $('#wheel').addEventListener('click', function (e) { if (e.target === this) $('#wheel').hidden = true; });
+
+  /* ---------- travel: multi-day halal itinerary ---------- */
+  var SLOTS = [['08:30', 'meal', 'Breakfast', 'Sarapan', 'Breakfast'], ['10:30', 'attr', '', 'Tempat menarik 1', 'Sight 1'], ['12:45', 'meal', 'Lunch', 'Makan tengah hari + surau', 'Lunch + surau'], ['15:30', 'attr', '', 'Tempat menarik 2', 'Sight 2'], ['18:30', 'meal', 'Dinner', 'Makan malam', 'Dinner']];
+  var tInit = false, st = { country: '', city: '', days: 3, hub: '', picks: [] }, curDay = 0, tmap = null, tlayer = null;
+  function over() { return DATA.restaurants.filter(function (x) { return x.region === 'Overseas'; }); }
+  function citySpots() { return over().filter(function (x) { return x.country === st.country && x.city === st.city; }); }
+  function hubsFor() { return (DATA.hotel_hubs || []).filter(function (h) { return h.country === st.country && h.city === st.city; }); }
+  function curHub() {
+    var hs = hubsFor(), h = hs.filter(function (x) { return x.id === st.hub; })[0] || hs[0];
+    if (h) return h;
+    var S = citySpots(); if (!S.length) return null;
+    var la = 0, ln = 0; S.forEach(function (s) { la += s.lat; ln += s.lng; });
+    return { id: 'auto', name: st.city + ' ' + T('Pusat', 'Centre'), lat: la / S.length, lng: ln / S.length, attractions: [] };
+  }
+  function fill(sel, opts, val) { sel.innerHTML = ''; opts.forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; sel.appendChild(op); }); if (val != null) sel.value = val; }
+  function initTravel() {
+    if (tInit) return; tInit = true;
+    var cs = DATA.countries || {}, names = Object.keys(cs);
+    if (!names.length) { $('#plan').appendChild(el('div', 'empty', T('Data trip belum tersedia.', 'Trip data not available yet.'))); return; }
+    var q = new URLSearchParams(location.search), shared = null;
+    try { var m = /plan=([^&]+)/.exec(location.hash); if (m) shared = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]))))); } catch (e) {}
+    var saved = null; try { saved = JSON.parse(LS.get('ln_plan') || 'null'); } catch (e) {}
+    var s0 = shared || saved || {};
+    st.country = (cs[q.get('country')] ? q.get('country') : null) || (cs[s0.country] ? s0.country : names[0]);
+    if (q.get('city')) { names.forEach(function (n) { if ((cs[n] || []).indexOf(q.get('city')) > -1) st.country = n; }); }
+    st.city = (q.get('city') && cs[st.country].indexOf(q.get('city')) > -1) ? q.get('city') : (cs[st.country].indexOf(s0.city) > -1 ? s0.city : firstCityWithSpots());
+    st.days = Math.min(5, Math.max(1, Number(s0.days) || 3)); st.hub = s0.hub || ''; st.picks = (s0.picks && s0.country === st.country && s0.city === st.city && s0.days === st.days) ? s0.picks : [];
+    fill($('#t-country'), names.map(function (n) { return [n, n]; }), st.country); fillCities(); fillHubs(); drawDays();
+    $('#t-country').addEventListener('change', function () { st.country = this.value; st.city = firstCityWithSpots(); st.hub = ''; st.picks = []; fillCities(); fillHubs(); replan(); });
+    $('#t-city').addEventListener('change', function () { st.city = this.value; st.hub = ''; st.picks = []; fillHubs(); replan(); });
+    $('#t-hub').addEventListener('change', function () { st.hub = this.value; st.picks = []; replan(); });
+    replan(!!st.picks.length);
+  }
+  function firstCityWithSpots() { var cs = DATA.countries[st.country] || []; var w = cs.filter(function (c) { return over().some(function (x) { return x.country === st.country && x.city === c; }); }); return (w[0] || cs[0] || ''); }
+  function fillCities() { var cs = DATA.countries[st.country] || [], have = {}; over().forEach(function (x) { if (x.country === st.country) have[x.city] = 1; }); fill($('#t-city'), cs.map(function (c) { return [c, c + (have[c] ? '' : T(' (tiada data)', ' (no data yet)'))]; }), st.city); }
+  function fillHubs() { var hs = hubsFor(); fill($('#t-hub'), hs.length ? hs.map(function (h) { return [h.id, h.name]; }) : [['auto', T('Pusat bandar (auto)', 'City centre (auto)')]], st.hub || (hs[0] && hs[0].id) || 'auto'); st.hub = $('#t-hub').value; }
+  function drawDays() { var b = $('#t-days'); b.innerHTML = ''; for (var i = 1; i <= 5; i++) (function (n) { var c = el('button', 'chip', n + (lang === 'en' ? 'd' : 'h')); c.type = 'button'; c.setAttribute('aria-pressed', st.days === n); c.addEventListener('click', function () { st.days = n; st.picks = []; curDay = 0; drawDays(); replan(); }); b.appendChild(c); })(i); }
+
+  function build() {                                       /* nearest-neighbour: each stop is the closest unused halal pick to the previous one */
+    var S = citySpots(), hub = curHub(), used = {}, picks = []; if (!hub) return [];
+    var attrs = hub.attractions || [];
+    for (var d = 0; d < st.days; d++) {
+      var day = [], at = [hub.lat, hub.lng];
+      SLOTS.forEach(function (sl, si) {
+        if (sl[1] === 'meal') {
+          var c = S.filter(function (x) { return (x.meal_types || ['Lunch', 'Dinner']).indexOf(sl[2]) > -1; });
+          var fresh = c.filter(function (x) { return !used[x.id]; }); if (fresh.length) c = fresh; if (!c.length) c = S;
+          c = c.slice().sort(function (a, b) { return km(at[0], at[1], a.lat, a.lng) - km(at[0], at[1], b.lat, b.lng); });
+          if (c[0]) { used[c[0].id] = 1; day.push({ k: 's', id: c[0].id }); at = [c[0].lat, c[0].lng]; }
+        } else if (attrs.length) {
+          var n = (d * 2 + (si === 1 ? 0 : 1)) % attrs.length; day.push({ k: 'a', i: n }); at = [attrs[n].lat, attrs[n].lng];
+        }
+      });
+      picks.push(day);
+    }
+    return picks;
+  }
+  function resolve(p) { if (p.k === 'a') { var a = (curHub().attractions || [])[p.i]; return a ? { type: 'attr', name: a.name, lat: a.lat, lng: a.lng, prayer: a.prayer } : null; } var s = DATA.restaurants.filter(function (x) { return x.id === p.id; })[0]; return s ? { type: 'meal', spot: s, name: s.name, lat: s.lat, lng: s.lng } : null; }
+  function valid() { return st.picks.length === st.days && st.picks.every(function (d) { return d.every(function (p) { return !!resolve(p); }); }); }
+  function replan(keep) { if (!keep || !st.picks.length || !valid()) st.picks = build(); curDay = Math.min(curDay, Math.max(0, st.picks.length - 1)); persist(); renderPlan(); }
+  function persist() { LS.set('ln_plan', JSON.stringify({ country: st.country, city: st.city, days: st.days, hub: st.hub, picks: st.picks })); }
+  function legText(a, b) { var d = km(a[0], a[1], b[0], b[1]), walk = d / 4.8 * 60; return d.toFixed(1) + ' km · ' + (walk <= 25 ? '~' + Math.max(1, Math.round(walk)) + ' min ' + T('jalan kaki', 'walk') : '~' + Math.max(5, Math.round(d / 22 * 60)) + ' min ' + T('transit / teksi', 'transit / taxi')); }
+  function dayStops(di) { var hub = curHub(), out = [{ type: 'base', name: hub.name, lat: hub.lat, lng: hub.lng }]; (st.picks[di] || []).forEach(function (p, si) { var r = resolve(p); if (r) { r.slot = p; out.push(r); } }); return out; }
+  function dayKm(di) { var s = dayStops(di), t = 0; for (var i = 1; i < s.length; i++) t += km(s[i - 1].lat, s[i - 1].lng, s[i].lat, s[i].lng); return t; }
+  function swap(di, si) {
+    var p = st.picks[di][si]; if (p.k !== 's') return;
+    var cur = DATA.restaurants.filter(function (x) { return x.id === p.id; })[0], slotName = SLOTS.filter(function (s) { return s[1] === 'meal'; })[ st.picks[di].slice(0, si + 1).filter(function (q, i) { return q.k === 's'; }).length - 1 ][2];
+    var prev = dayStops(di)[si] || curHub(), S = citySpots().filter(function (x) { return x.id !== p.id && (x.meal_types || ['Lunch', 'Dinner']).indexOf(slotName) > -1; });
+    if (!S.length) S = citySpots().filter(function (x) { return x.id !== p.id; });
+    if (!S.length) return; S.sort(function (a, b) { return km(prev.lat, prev.lng, a.lat, a.lng) - km(prev.lat, prev.lng, b.lat, b.lng); });
+    var idx = (Number((p.sw || 0)) + 1) % S.length; st.picks[di][si] = { k: 's', id: S[idx].id, sw: idx }; persist(); renderPlan();
+  }
+  function renderPlan() {
+    var box = $('#plan'); if (!tInit) return; box.innerHTML = ''; $('#pbar').hidden = true;
+    var S = citySpots();
+    if (!S.length) {
+      box.appendChild(el('div', 'empty', T('Belum ada tempat halal untuk bandar ini.', 'No halal spots cached for this city yet.')));
+      var rq = el('a', 'btn gold', '➕ ' + T('Mohon bandar ini', 'Request this city')); rq.href = wa('', T('Hai LamanNiaga, boleh tambah bandar ' + st.city + ', ' + st.country + ' dalam Perancang Trip Halal?', 'Hi LamanNiaga, please add ' + st.city + ', ' + st.country + ' to the Halal Trip Planner.')); rq.target = '_blank'; rq.rel = 'noopener'; box.appendChild(rq); drawTmap(); return;
+    }
+    var need = st.days * 3;
+    if (S.length < Math.min(need, 6)) { var nt = el('div', 'base'); nt.style.background = '#fdf1d6'; nt.appendChild(el('span', '', 'ℹ️')); var ntx = el('div', '', T('Hanya ' + S.length + ' tempat halal disimpan untuk bandar ini, jadi pilihan makan berulang. ', 'Only ' + S.length + ' halal spot(s) cached for this city, so meals repeat. ')); var ml = el('a', '', T('Mohon lebih banyak tempat', 'Request more spots')); ml.href = wa('', T('Hai LamanNiaga, tolong tambah lebih banyak tempat halal untuk ' + st.city + ', ' + st.country, 'Hi LamanNiaga, please add more halal spots for ' + st.city + ', ' + st.country)); ml.target = '_blank'; ml.rel = 'noopener'; ml.style.fontWeight = '800'; ntx.appendChild(ml); nt.appendChild(ntx); box.appendChild(nt); }
+    var tabs = el('div', 'dtabs'); st.picks.forEach(function (d, i) { var b = el('button', '', T('Hari ', 'Day ') + (i + 1)); b.type = 'button'; b.setAttribute('aria-selected', i === curDay); b.addEventListener('click', function () { curDay = i; renderPlan(); }); tabs.appendChild(b); }); box.appendChild(tabs);
+    st.picks.forEach(function (day, di) {
+      var blk = el('div', 'dayblock'); blk.hidden = di !== curDay; if (di !== curDay) blk.style.display = 'none';
+      var hub = curHub(), base = el('div', 'base'); base.appendChild(el('span', '', '🏨')); var bt = el('div'); bt.appendChild(el('b', '', T('Pangkalan: ', 'Base: ') + hub.name)); if (hub.note) bt.appendChild(el('div', 'meta', hub.note)); base.appendChild(bt); blk.appendChild(base);
+      var stops = dayStops(di), prev = [hub.lat, hub.lng], n = 0;
+      stops.slice(1).forEach(function (r, i) {
+        var leg = el('div', 'leg', '↳ ' + legText(prev, [r.lat, r.lng])); blk.appendChild(leg); prev = [r.lat, r.lng]; n++;
+        var row = el('div', 'stop'); row.appendChild(el('div', 'num', String(n)));
+        var slotIdx = (st.picks[di] || []).indexOf(r.slot), slotMeta = SLOTS[Math.max(0, SLOTS.findIndex(function (s, k) { return true; }))];
+        var box2 = el('div', 'sbox' + (r.type === 'meal' ? ' meal' : ''));
+        var time = timeFor(di, r.slot);
+        box2.appendChild(el('b', '', time + ' · ' + r.name));
+        if (r.type === 'meal') { var s = r.spot; box2.appendChild(el('div', 'm', (s.cuisine || '') + ' · ★ ' + Number(s.rating || 0).toFixed(1) + ' · ' + (s.halal_status || ''))); box2.appendChild(el('div', 'm', '🕌 ' + (s.nearby_prayer || T('Semak surau berdekatan', 'Check a nearby surau')) + (s.nearest_station ? ' · 🚆 ' + s.nearest_station : '')));
+          var ac = el('div', 'sacts'), g = el('a', 'btn sm', '🗺️ Maps'); g.href = safeUrl(s.google_maps_url) || '#'; g.target = '_blank'; g.rel = 'noopener'; ac.appendChild(g); if (S.length > 1) { var sw = el('button', 'btn sm', '🔄 ' + T('Tukar', 'Swap')); sw.type = 'button'; sw.addEventListener('click', function () { swap(di, slotIdx); }); ac.appendChild(sw); } box2.appendChild(ac); }
+        else box2.appendChild(el('div', 'm', '🕌 ' + (r.prayer || T('Semak surau berdekatan', 'Check a nearby surau'))));
+        row.appendChild(box2); blk.appendChild(row);
+      });
+      blk.appendChild(el('div', 'meta', '🧭 ' + T('Jumlah laluan: ', 'Total route: ') + dayKm(di).toFixed(1) + ' km'));
+      box.appendChild(blk);
+    });
+    var pb = $('#pbar'); pb.hidden = false; $('#ptotal').textContent = T('Hari ' + (curDay + 1) + ': ', 'Day ' + (curDay + 1) + ': ') + dayKm(curDay).toFixed(1) + ' km · ' + citySpots().length + ' ' + T('tempat halal', 'halal spots');
+    var ds = dayStops(curDay), o = ds[0], dst = ds[ds.length - 1], wp = ds.slice(1, -1).map(function (x) { return x.lat + ',' + x.lng; }).join('|');
+    $('#p-gmaps').href = 'https://www.google.com/maps/dir/?api=1&origin=' + o.lat + ',' + o.lng + '&destination=' + dst.lat + ',' + dst.lng + (wp ? '&waypoints=' + encodeURIComponent(wp) : '') + '&travelmode=walking';
+    $('#p-wa').href = 'https://wa.me/?text=' + encodeURIComponent(summary());
+    drawTmap(); renderTabsOnly();
+  }
+  function renderTabsOnly() { drawDays(); }
+  function timeFor(di, slot) { var day = st.picks[di] || [], i = day.indexOf(slot), s = 0, mealsSeen = 0; var arr = []; var meals = ['08:30', '12:45', '18:30'], attrs = ['10:30', '15:30'], mi = 0, ai = 0; for (var k = 0; k <= i; k++) { var t = day[k].k === 's' ? meals[mi++] : attrs[ai++]; if (k === i) return t || ''; } return ''; }
+  function summary() {
+    var L = ['🕌 ' + T('Rancangan Trip Halal', 'Halal Trip Plan') + ': ' + st.city + ', ' + st.country + ' (' + st.days + ' ' + T('hari', 'days') + ')', ''];
+    st.picks.forEach(function (d, di) { L.push('*' + T('Hari ', 'Day ') + (di + 1) + '*'); dayStops(di).slice(1).forEach(function (r) { L.push('• ' + timeFor(di, r.slot) + ' ' + r.name); }); L.push(''); });
+    L.push(T('Dirancang dengan LamanNiaga.io', 'Planned with LamanNiaga.io') + ' ' + location.origin + location.pathname + '#plan=' + planToken()); return L.join('\n');
+  }
+  function planToken() { return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify({ country: st.country, city: st.city, days: st.days, hub: st.hub, picks: st.picks }))))); }
+  $('#p-link').addEventListener('click', function () { var u = location.origin + location.pathname + '#plan=' + planToken(), b = this; try { navigator.clipboard.writeText(u); b.textContent = '✅'; setTimeout(function () { b.innerHTML = '🔗 <span class="ms">Salin pautan</span><span class="en">Copy link</span>'; }, 1300); } catch (e) { prompt('Link', u); } });
+  $('#p-pdf').addEventListener('click', function () { $$('.dayblock').forEach(function (b) { b.dataset.d = b.style.display; }); window.print(); });
+  window.addEventListener('beforeprint', function () { $$('.dayblock').forEach(function (b) { b.style.display = 'block'; }); }); window.addEventListener('afterprint', function () { $$('.dayblock').forEach(function (b, i) { b.style.display = i === curDay ? '' : 'none'; }); });
+  function drawTmap() {
+    var box = $('#tmap'); if (!window.L) { box.textContent = T('Peta tidak tersedia (tiada sambungan).', 'Map unavailable (offline).'); return; }
+    if (!tmap) { box.innerHTML = ''; box.style.display = 'block'; tmap = L_.map(box).setView([13.75, 100.5], 12); L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(tmap); }
+    if (tlayer) tmap.removeLayer(tlayer); tlayer = L_.layerGroup().addTo(tmap);
+    if (!st.picks.length) return; var ds = dayStops(curDay), pts = ds.map(function (x) { return [x.lat, x.lng]; });
+    ds.forEach(function (x, i) { L_.marker([x.lat, x.lng], { title: x.name }).addTo(tlayer).bindPopup((i === 0 ? '🏨 ' : i + '. ') + x.name); });
+    L_.polyline(pts, { color: '#b8893a', weight: 4, dashArray: '8 8' }).addTo(tlayer); tmap.fitBounds(pts, { padding: [28, 28], maxZoom: 15 });
+  }
+
+  /* ---------- start ---------- */
+  function start() {
+    var m = LS.get('ln_mode'), want = /travel|plan=/.test(location.hash) || /[?&](city|country)=/.test(location.search) ? 'travel' : (m === 'travel' ? 'travel' : 'local');
+    renderLocal(); setMode(want);
+  }
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
