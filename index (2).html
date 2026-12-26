@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LamanNiaga.io — Explore Global Halal &amp; Viral Food</title>
+<meta name="description" content="Interactive 3D global Halal food discovery, viral TikTok reels, 0% commission merchants and a multi-day Halal travel planner.">
+<meta name="theme-color" content="#064E3B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --ivory:#FAF8F5; --card:#FFFFFF; --tint:#F3EFE8; --emerald:#064E3B; --emerald-2:#0B6B52; --emerald-soft:#E8F2EE;
+  --gold:#B48A3E; --gold-2:#D4A653; --gold-soft:#FDF8EE; --ink:#1C1917; --muted:#57534E; --line:#E7E2D8;
+  --shadow:0 10px 30px rgba(28,25,23,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.5;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+img{max-width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(28,25,23,.08)}
+.btn-emerald{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:#fff;border-color:var(--gold)}
+.btn-wa{background:#16A34A;color:#fff;border-color:#16A34A}
+.btn-ghost{background:rgba(255,255,255,.65);border-color:var(--line);color:var(--emerald)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--emerald);min-width:0}
+.brand-crest{width:38px;height:38px;border-radius:50%;background:var(--emerald);color:#FDF8EE;display:grid;place-items:center;border:2px solid var(--gold);font-size:18px;flex:none}
+.brand-name{display:block;font-size:23px;font-weight:700;line-height:1.05}
+.brand-sub{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.brand-compact .brand-crest{width:30px;height:30px;font-size:14px}
+.brand-compact .brand-name{font-size:19px}
+.topbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 18px;background:rgba(250,248,245,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(8px);min-height:58px;z-index:30;flex-wrap:wrap}
+.topbar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.bar-left,.bar-right,.bar-mid{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.dest-pill{display:inline-flex;align-items:center;gap:5px;background:var(--gold-soft);border:1px solid var(--gold);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--emerald);white-space:nowrap}
+.saved-badge{font-size:11px;font-weight:700;color:#15803D;background:#ECFDF5;border:1px solid #BBF7D0;padding:5px 9px;border-radius:999px;white-space:nowrap}
+
+/* Views */
+.view{display:none;height:100vh;height:100dvh;flex-direction:column;overflow:hidden;background:var(--ivory)}
+.view.active{display:flex;animation:viewIn .32s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Screen 1: Globe */
+#view-globe{background:radial-gradient(1100px 560px at 50% 4%,#FFFDF8 0%,#FAF8F5 48%,#EFE6D4 100%)}
+.globe-hero{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding:4px 18px 14px;text-align:center}
+.globe-copy{flex:none;padding:6px 0 2px}
+.globe-copy h1{font-size:clamp(28px,4.3vw,54px);line-height:1.02;letter-spacing:-.01em;color:var(--ink);font-weight:700}
+.globe-copy p{font-size:clamp(12px,1.3vw,16px);color:var(--emerald);font-weight:600;margin-top:5px}
+.globe-stage{flex:1;min-height:0;width:100%;max-width:1060px;display:flex;flex-direction:column;align-items:center}
+.globe-wrap{position:relative;flex:1;width:100%;min-height:190px}
+#globeCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#globeCanvas:active{cursor:grabbing}
+.globe-chips{flex:none;display:flex;flex-wrap:wrap;gap:7px;justify-content:center;padding:4px 0 6px}
+.globe-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:rgba(255,255,255,.88);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--emerald);cursor:pointer;box-shadow:0 2px 8px rgba(28,25,23,.05);transition:.15s}
+.globe-chip:hover,.globe-chip.active{border-color:var(--gold);background:var(--gold-soft);transform:translateY(-1px)}
+.globe-chip .count{font-weight:600;color:var(--muted)}
+.globe-detect{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.92);border-radius:999px;padding:7px 15px;font-size:12px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px rgba(28,25,23,.06);margin-top:2px}
+
+/* Screen 2: Discover */
+.discover-controls{flex:none;padding:8px 16px 7px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.55)}
+.search-row{display:flex;gap:7px;align-items:center}
+.search-box{flex:1;min-width:0;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px}
+.search-box:focus{outline:2px solid rgba(180,138,62,.35);border-color:var(--gold)}
+.pill-strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.pill-strip::-webkit-scrollbar{display:none}
+.pill{white-space:nowrap;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:600;cursor:pointer;color:var(--muted)}
+.pill.active{background:var(--gold-soft);border-color:var(--gold);color:var(--emerald)}
+.chip{white-space:nowrap;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--tint);font-size:11px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.discover-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.68fr) minmax(300px,1fr);grid-template-areas:"map reels merchants";gap:11px;padding:11px 14px 13px;overflow:hidden}
+.map-pane{grid-area:map}.reels-pane{grid-area:reels}.merchants-pane{grid-area:merchants}
+.map-pane,.reels-pane,.merchants-pane{min-height:0;display:flex;flex-direction:column}
+.pane-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px;flex:none}
+.pane-head h2{font-size:19px;color:var(--emerald);line-height:1.1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pane-head span{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.map-card{position:relative;flex:1;min-height:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+#discoverMap{position:absolute;inset:0;z-index:1}
+.leaflet-tile-pane{filter:sepia(.42) saturate(.78) brightness(1.03) contrast(.95)}
+.map-badge{position:absolute;top:9px;left:9px;z-index:500;background:rgba(250,248,245,.94);border:1px solid var(--gold);padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:700;color:var(--emerald);max-width:68%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.map-legend{position:absolute;bottom:9px;left:9px;z-index:500;display:flex;flex-wrap:wrap;gap:5px 8px;background:rgba(250,248,245,.94);border:1px solid var(--line);padding:5px 8px;border-radius:11px;font-size:10px;font-weight:600;color:var(--ink)}
+.map-legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.legend-dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.reels-carousel{flex:none;display:flex;gap:9px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding-bottom:5px}
+.reel-card{flex:0 0 200px;height:clamp(260px,46vh,370px);border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:start;border:1px solid var(--gold);background:#1C1917;box-shadow:var(--shadow)}
+.reel-card img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.reel-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.9) 12%,rgba(0,0,0,.06) 62%);padding:9px;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.reel-top{display:flex;justify-content:space-between;gap:4px;font-size:9.5px;font-weight:700}
+.reel-tag{background:rgba(6,78,59,.9);padding:2px 6px;border-radius:999px;border:1px solid var(--gold);white-space:nowrap}
+.reel-title{font-size:12px;font-weight:700;line-height:1.22;margin-bottom:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reel-creator{font-size:9.5px;color:#E7E5E4;margin-bottom:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reel-cta{width:100%;text-align:center;background:var(--gold);color:#fff;padding:5px 7px;border-radius:9px;font-size:10.5px;font-weight:700;text-decoration:none;display:block}
+.reel-add{width:100%;text-align:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);color:#fff;padding:4px 7px;border-radius:9px;font-size:10px;font-weight:700;margin-top:4px;cursor:pointer}
+.merchant-grid{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:3px}
+.m-card{display:flex;gap:9px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:8px;box-shadow:0 3px 12px rgba(28,25,23,.04)}
+.m-img-wrap{position:relative;width:88px;height:108px;flex:none;border-radius:11px;overflow:hidden;background:var(--tint)}
+.m-img-wrap img{width:100%;height:100%;object-fit:cover}
+.m-badges{position:absolute;top:4px;left:4px;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.badge-halal{background:rgba(6,78,59,.92);color:#fff;font-size:8.5px;font-weight:700;padding:2px 5px;border-radius:999px}
+.badge-crest{background:rgba(180,138,62,.95);color:#fff;font-size:8.5px;font-weight:700;padding:2px 5px;border-radius:999px}
+.m-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.m-title{font-size:16px;font-weight:700;line-height:1.12;color:var(--ink)}
+.m-meta{font-size:10px;color:var(--muted);line-height:1.35;margin-top:2px}
+.savings-pill{background:var(--gold-soft);border:1px solid rgba(180,138,62,.55);color:#78350F;font-size:9.5px;font-weight:700;padding:3px 6px;border-radius:7px;margin-top:4px;display:inline-block;line-height:1.3}
+.m-actions{display:flex;flex-wrap:wrap;gap:4px}
+.m-actions .btn{font-size:10.5px;padding:5px 8px;border-radius:9px}
+.m-actions .primary-action{flex:1 1 100%}
+.m-actions .map-action{flex:0 0 auto}
+.m-actions .add-btn{flex:1 1 auto}
+
+/* Screen 3: Planner */
+.planner-bar{gap:8px}
+.planner-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(360px,46%) 1fr;overflow:hidden}
+.planner-panel{min-height:0;overflow-y:auto;padding:12px 14px 18px;border-right:1px solid var(--line);background:var(--ivory)}
+.planner-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border:1px solid var(--line);background:#fff;border-radius:16px;padding:11px 13px;margin-bottom:9px}
+.planner-head h2{font-size:22px;color:var(--emerald);line-height:1.08}
+.planner-head p{font-size:11px;color:var(--muted);margin-top:2px}
+.planner-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-bottom:8px}
+.field-group label{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-bottom:3px;text-transform:uppercase;letter-spacing:.03em}
+.field-group select,.field-group input{width:100%;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--ink)}
+.advice{background:var(--gold-soft);border:1px solid var(--gold);padding:7px 11px;border-radius:11px;font-size:11.5px;margin-bottom:8px;line-height:1.4}
+.day-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.day-tab{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--tint);font-size:11px;font-weight:700;cursor:pointer;color:var(--muted)}
+.day-tab.active{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+.planner-stats{font-size:11.5px;font-weight:700;color:var(--emerald);margin:2px 0 7px}
+.timeline-list{display:flex;flex-direction:column;gap:5px}
+.base-card{background:var(--gold-soft);border:1px solid var(--gold);border-radius:13px;padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.stop-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:13px;padding:8px 10px;display:flex;gap:8px;align-items:flex-start}
+.stop-num{width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none;margin-top:1px}
+.stop-main{flex:1;min-width:0}
+.stop-slot{font-size:9.5px;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.stop-title{font-size:13px;font-weight:700;line-height:1.25;color:var(--ink)}
+.stop-meta{font-size:10px;color:var(--muted);margin-top:1px;line-height:1.35}
+.stop-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.stop-actions .btn{padding:3px 7px;font-size:10px;border-radius:8px;min-height:24px}
+.stop-actions .icon-btn{padding:3px 6px;justify-content:center;min-width:24px}
+.leg-connector{font-size:10px;font-weight:700;color:var(--emerald);padding-left:32px}
+.planner-tip{font-size:10px;color:var(--muted);margin-top:9px;line-height:1.45;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:6px 9px}
+.route-map-pane{position:relative;min-height:0;background:#EFE7D7}
+#routeMap{position:absolute;inset:0;z-index:1}
+.route-summary-card{position:absolute;left:12px;bottom:12px;z-index:500;background:rgba(250,248,245,.96);border:1px solid var(--line);border-radius:13px;padding:8px 12px;font-size:10.5px;color:var(--ink);box-shadow:var(--shadow);max-width:230px;line-height:1.45}
+.route-summary-card b{font-size:12px;color:var(--emerald);display:block;margin-bottom:2px}
+.route-float-btn{position:absolute;right:12px;bottom:12px;z-index:500;background:var(--emerald);color:#fff;border-color:var(--emerald);box-shadow:0 10px 24px rgba(6,78,59,.35);padding:9px 13px;font-size:11.5px}
+
+/* Map pins */
+.map-pin-wrap,.route-pin-wrap{background:transparent!important;border:none!important}
+.map-pin{position:absolute;left:0;top:0;transform:translate(-14px,-14px);display:flex;align-items:center;gap:5px;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif}
+.map-pin-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);flex:none}
+.pin-crest .map-pin-dot{background:linear-gradient(135deg,#D4A653,#9A6B22);color:#fff}
+.pin-tiktok .map-pin-dot{background:#111827;color:#fff}
+.pin-halal .map-pin-dot{background:#064E3B;color:#FDF8EE}
+.map-pin-label{background:rgba(250,248,245,.94);border:1px solid #E0D6C2;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;color:#064E3B;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.route-pin-inner{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif}
+.route-pin{min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:var(--emerald);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.route-pin.base{background:linear-gradient(135deg,#D4A653,#9A6B22)}
+.route-pin-name{margin-top:3px;background:rgba(250,248,245,.94);border:1px solid #E0D6C2;padding:1px 6px;border-radius:999px;font-size:9.5px;font-weight:700;color:#064E3B;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.popup-card{font-family:'Plus Jakarta Sans',sans-serif;min-width:170px}
+.popup-card strong{font-size:12.5px;color:var(--emerald)}
+.popup-card div{font-size:10.5px;color:var(--muted);margin-top:2px}
+.popup-actions{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.popup-actions a,.popup-actions button{font:inherit;font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--emerald);text-decoration:none;cursor:pointer}
+.popup-actions button{background:var(--gold);border-color:var(--gold);color:#fff}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,16px);background:#1C1917;color:#fff;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:600;z-index:4000;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.leaflet-control-attribution{font-size:9px!important}
+
+@media(max-width:1000px){
+  .discover-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.95fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"map reels" "map merchants"}
+  .reel-card{height:300px}
+}
+@media(max-width:760px){
+  .view{height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+  .view.active{display:flex}
+  .globe-hero{padding-bottom:10px}
+  .globe-wrap{min-height:300px}
+  .topbar{padding:8px 12px}
+  .brand-sub{display:none}
+  .discover-controls{padding:8px 12px 7px}
+  .discover-grid{display:flex;flex-direction:column;gap:12px;padding:10px 12px 16px;overflow:visible}
+  .map-card{height:46vh;min-height:300px;flex:none}
+  .reels-carousel{overflow-x:auto}
+  .merchant-grid{overflow:visible}
+  .planner-grid{display:flex;flex-direction:column;overflow:visible}
+  .planner-panel{overflow:visible;border-right:none;border-bottom:1px solid var(--line)}
+  .route-map-pane{height:56vh;min-height:340px;flex:none}
+  .planner-bar .bar-mid{order:3;flex-basis:100%}
+}
+@media(prefers-reduced-motion:reduce){.view.active{animation:none}}
+</style>
+</head>
+<body>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= SCREEN 1: 3D GLOBE LANDING ================= -->
+<section id="view-globe" class="view active" aria-label="Explore global halal food">
+  <header class="topbar">
+    <a class="brand" href="#globe" onclick="showView('globe');return false;">
+      <span class="brand-crest">🌴</span>
+      <span><span class="brand-name serif">LamanNiaga.io</span><span class="brand-sub">RM0/month Halal &amp; Viral Food Discovery</span></span>
+    </a>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" type="button" onclick="showView('discover')">🗺️ Explore Map</button>
+      <a class="btn btn-gold" href="merchants.html">Claim RM0 Listing / Live POS</a>
+    </div>
+  </header>
+  <div class="globe-hero">
+    <div class="globe-copy">
+      <h1 class="serif">EXPLORE GLOBAL<br>HALAL &amp; VIRAL FOOD</h1>
+      <p>Interactive 3D Halal Discovery · Zero-Commission F&amp;B Network</p>
+    </div>
+    <div class="globe-stage">
+      <div class="globe-wrap"><canvas id="globeCanvas" aria-label="Interactive 3D globe with country pins"></canvas></div>
+      <div class="globe-chips" id="globeChips"></div>
+    </div>
+    <div class="globe-detect" id="detectedBadge">📍 Detecting your location…</div>
+  </div>
+</section>
+
+<!-- ================= SCREEN 2: DISCOVERY ================= -->
+<section id="view-discover" class="view" aria-label="Discover halal food">
+  <header class="topbar">
+    <div class="bar-left">
+      <button class="btn btn-emerald" type="button" onclick="showView('globe')">🌐 Change Country (Back to Globe)</button>
+      <span class="dest-pill" id="destinationPill">📍 Malaysia</span>
+    </div>
+    <a class="brand brand-compact" href="#globe" onclick="showView('globe');return false;">
+      <span class="brand-crest">🌴</span><span class="brand-name serif">LamanNiaga.io</span>
+    </a>
+    <div class="bar-right">
+      <button class="btn btn-emerald" type="button" id="plannerBtn" onclick="showView('planner')">🗺️ Trip Planner (<span id="plannerBadge">0</span> Stops)</button>
+    </div>
+  </header>
+  <div class="discover-controls">
+    <div class="search-row">
+      <input type="search" id="searchInput" class="search-box" placeholder="Search viral food, halal spots in Kuala Lumpur…" oninput="renderAll()" />
+      <button class="btn" type="button" id="gpsBtn" onclick="requestUserGPS()">📍 Near Me</button>
+    </div>
+    <div class="pill-strip" id="villageStrip"></div>
+    <div class="pill-strip" id="filterStrip">
+      <button class="chip active" type="button" data-filter="all" onclick="setFilter('all', this)">All Spots</button>
+      <button class="chip" type="button" data-filter="halal" onclick="setFilter('halal', this)">✅ Halal Certified</button>
+      <button class="chip" type="button" data-filter="muslim" onclick="setFilter('muslim', this)">🕌 Muslim-Owned</button>
+      <button class="chip" type="button" data-filter="open" onclick="setFilter('open', this)">🟢 Open Now</button>
+      <button class="chip" type="button" data-filter="direct" onclick="setFilter('direct', this)">⚡ 0% Commission</button>
+    </div>
+  </div>
+  <main class="discover-grid">
+    <section class="map-pane">
+      <div class="pane-head"><h2 class="serif" id="discoverTitle">Halal &amp; Viral Food</h2><span>Parchment Halal Map</span></div>
+      <div class="map-card">
+        <div id="discoverMap"></div>
+        <div class="map-badge" id="mapBadge">📍 Curated Halal Map</div>
+        <div class="map-legend">
+          <span><i class="legend-dot" style="background:linear-gradient(135deg,#D4A653,#9A6B22)"></i>0% Commission</span>
+          <span><i class="legend-dot" style="background:#111827"></i>TikTok Pick</span>
+          <span><i class="legend-dot" style="background:#064E3B"></i>Halal Spot</span>
+        </div>
+      </div>
+    </section>
+    <section class="reels-pane">
+      <div class="pane-head"><h2 class="serif">🎵 Curated TikTok Reels</h2><span>Watch &amp; Order Direct</span></div>
+      <div class="reels-carousel" id="reelsCarousel"></div>
+    </section>
+    <section class="merchants-pane">
+      <div class="pane-head"><h2 class="serif">👑 0% Commission Merchants</h2><span id="resultCount"></span></div>
+      <div class="merchant-grid" id="merchantGrid"></div>
+    </section>
+  </main>
+</section>
+
+<!-- ================= SCREEN 3: MULTI-DAY PLANNER ================= -->
+<section id="view-planner" class="view" aria-label="Halal trip planner">
+  <header class="topbar planner-bar">
+    <div class="bar-left">
+      <button class="btn btn-emerald" type="button" onclick="showView('discover')">← Back to Map &amp; TikTok Discovery</button>
+      <a class="brand brand-compact" href="#globe" onclick="showView('globe');return false;">
+        <span class="brand-crest">🌴</span><span class="brand-name serif">LamanNiaga.io</span>
+      </a>
+    </div>
+    <div class="bar-mid"><span class="dest-pill" id="plannerDestPill">📍 Trip</span></div>
+    <div class="bar-right">
+      <span class="saved-badge" id="saveStatusBadge">✓ Auto-Saved</span>
+      <button class="btn" type="button" onclick="copyFamilyShareLink()">🔗 Copy Family Share &amp; Edit Link</button>
+      <button class="btn btn-wa" type="button" onclick="shareItineraryWhatsApp()">📲 Share to WhatsApp</button>
+    </div>
+  </header>
+  <div class="planner-grid">
+    <aside class="planner-panel" id="plannerBox">
+      <div class="planner-head">
+        <div>
+          <h2 class="serif">Multi-Day Halal Route &amp; Itinerary Builder</h2>
+          <p id="plannerSubtitle">Auto-saves in your browser • Share a live link so family can view and edit together.</p>
+        </div>
+      </div>
+      <div class="planner-controls">
+        <div class="field-group">
+          <label for="planCountry">1. Destination Country</label>
+          <select id="planCountry" onchange="onPlanCountryChange()">
+            <option value="Malaysia">🇲🇾 Malaysia</option>
+            <option value="Thailand">🇹🇭 Thailand</option>
+            <option value="Japan">🇯🇵 Japan</option>
+            <option value="South Korea">🇰🇷 South Korea</option>
+            <option value="Indonesia">🇮🇩 Indonesia</option>
+            <option value="Vietnam">🇻🇳 Vietnam</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="planCity">2. City (Pick or Type)</label>
+          <input id="planCity" list="citySuggestions" placeholder="e.g. Bangkok, Tokyo…" onchange="onPlanCityChange()" />
+          <datalist id="citySuggestions"></datalist>
+        </div>
+        <div class="field-group">
+          <label for="planHotelHub">3. Hotel Area / Base</label>
+          <select id="planHotelHub" onchange="buildItinerary(true)"></select>
+        </div>
+        <div class="field-group">
+          <label for="planDays">4. Trip Duration</label>
+          <select id="planDays" onchange="buildItinerary(true)">
+            <option value="1">1 Day Trip</option>
+            <option value="2">2 Days / 1 Night</option>
+            <option value="3" selected>3 Days / 2 Nights</option>
+            <option value="4">4 Days / 3 Nights</option>
+            <option value="5">5 Days / 4 Nights</option>
+            <option value="6">6 Days / 5 Nights</option>
+            <option value="7">7 Days / 6 Nights</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="planTransport">5. Transport Mode</label>
+          <select id="planTransport" onchange="buildItinerary(true)">
+            <option value="transit">🚆 Train / Metro + Walk</option>
+            <option value="walking">🚶 Walking / Stroller Friendly</option>
+            <option value="driving">🚕 Grab / Taxi / Private Car</option>
+          </select>
+        </div>
+      </div>
+      <div id="hotelHubAdvice" class="advice"></div>
+      <div class="day-tabs" id="dayTabs"></div>
+      <div class="planner-stats" id="daySummaryStats"></div>
+      <div class="timeline-list" id="timelineList"></div>
+      <p class="planner-tip">💡 Tap <b>＋ Add to Itinerary</b> on Discover cards to add more stops. Use <b>↑ ↓</b> to reorder, <b>🔄 Swap</b> to change a meal and <b>✕</b> to remove a stop. Your plan auto-saves, and the share link lets family view and edit it.</p>
+    </aside>
+    <section class="route-map-pane">
+      <div id="routeMap"></div>
+      <div class="route-summary-card" id="routeSummaryOverlay"></div>
+      <a id="openGmapsRouteBtn" href="#" target="_blank" rel="noopener" class="btn route-float-btn">📍 Open Full Route in Google Maps</a>
+    </section>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+"use strict";
+const ADMIN_WA = "60123456789"; // Replace with the admin WhatsApp number.
+const CITY_FETCH_WEBHOOK = ""; // Optional endpoint to request a new city cache.
+
+const COUNTRIES = [
+  { name: "Malaysia", flag: "🇲🇾", lat: 3.139, lng: 101.6869, city: "Kuala Lumpur", tz: ["Asia/Kuala_Lumpur", "Asia/Kuching"] },
+  { name: "Thailand", flag: "🇹🇭", lat: 13.7563, lng: 100.5018, city: "Bangkok", tz: ["Asia/Bangkok"] },
+  { name: "Japan", flag: "🇯🇵", lat: 35.6762, lng: 139.6503, city: "Tokyo", tz: ["Asia/Tokyo"] },
+  { name: "South Korea", flag: "🇰🇷", lat: 37.5665, lng: 126.978, city: "Seoul", tz: ["Asia/Seoul"] },
+  { name: "Indonesia", flag: "🇮🇩", lat: -6.2088, lng: 106.8456, city: "Jakarta", tz: ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"] },
+  { name: "Vietnam", flag: "🇻🇳", lat: 10.8231, lng: 106.6297, city: "Ho Chi Minh City", tz: ["Asia/Ho_Chi_Minh", "Asia/Saigon"] }
+];
+const GLOBE_LABEL_SIDE = { Malaysia: "left", Thailand: "right", Vietnam: "right", Japan: "right", "South Korea": "top", Indonesia: "bottom" };
+
+// Coarse stylised continent outlines ([lng, lat]) for the canvas globe.
+const LAND_POLYGONS = [
+  [[-168,66],[-150,71],[-120,70],[-95,73],[-78,68],[-58,58],[-55,49],[-66,44],[-72,40],[-76,33],[-82,25],[-91,29],[-97,26],[-105,20],[-111,24],[-117,33],[-124,41],[-126,50],[-136,58],[-152,60],[-165,62]],
+  [[-81,10],[-72,12],[-60,10],[-49,1],[-35,-6],[-39,-17],[-49,-27],[-59,-39],[-66,-55],[-73,-52],[-73,-38],[-70,-18],[-79,-4]],
+  [[-17,15],[-10,31],[0,36],[12,37],[25,32],[33,31],[36,22],[43,12],[51,11],[42,-2],[40,-15],[34,-25],[27,-33],[17,-34],[12,-17],[9,-1],[7,5],[-5,5],[-15,10]],
+  [[-10,36],[-9,43],[-2,43],[0,50],[6,54],[11,55],[13,59],[22,60],[30,60],[40,58],[45,50],[40,45],[30,41],[24,36],[18,40],[12,44],[5,43],[-5,40]],
+  [[30,42],[45,45],[55,50],[62,55],[72,55],[80,50],[92,50],[102,52],[112,50],[122,52],[132,48],[141,50],[143,45],[141,42],[131,35],[122,31],[120,23],[110,20],[105,10],[100,5],[98,10],[96,18],[90,22],[88,21],[80,15],[77,8],[72,20],[65,25],[60,25],[57,22],[50,15],[45,12],[43,20],[40,28],[35,32],[33,38]],
+  [[114,-22],[122,-18],[130,-12],[137,-12],[142,-11],[146,-19],[153,-26],[150,-37],[143,-39],[135,-35],[129,-32],[115,-34],[113,-26]],
+  [[109,1],[115,5],[119,5],[117,-3],[111,-4],[109,-1]],
+  [[95,5],[100,3],[105,-5],[102,-6],[97,1]],
+  [[105,-6],[114,-8],[114,-8.6],[106,-7]],
+  [[131,-1],[141,-3],[150,-9],[143,-8],[134,-4]],
+  [[130,32],[135,34],[139,36],[141,41],[146,44],[141,45],[138,38],[134,34],[130,33]]
+];
+
+let ALL_RESTAURANTS = [];
+let COUNTRY_CITIES = {};
+let HOTEL_HUBS = [];
+let currentRegion = "Malaysia";
+let currentVillage = "ALL";
+let currentFilter = "all";
+let selectedCountry = "Malaysia";
+let userCoords = null;
+let currentView = "globe";
+let activeTrip = null;
+let activeDayIdx = 0;
+let discoverMap = null;
+let discoverMarkers = null;
+let routeMap = null;
+let routeMarkers = null;
+let routeLines = null;
+const globe = { lon: 101.6869, lat: 10, anim: null, dragging: false, hover: false, moved: 0, lastX: 0, lastY: 0, dirty: true, hits: [], loopStarted: false };
+
+/* ===================== Helpers ===================== */
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+const escAttr = esc;
+function countryMeta(name) { return COUNTRIES.find(c => c.name === name) || null; }
+function countByCountry(name) { return ALL_RESTAURANTS.filter(r => r.country === name).length; }
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove("show"), 3200);
+}
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const R = 6371, toRad = d => d * Math.PI / 180;
+  const dLat = toRad(lat2 - lat1), dLng = toRad(lng2 - lng1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+}
+function parseMinutes(s) {
+  const p = String(s || "").split(":").map(Number);
+  if (p.length < 2 || isNaN(p[0]) || isNaN(p[1])) return null;
+  return (p[0] % 24) * 60 + p[1];
+}
+function isOpenNow(hours) {
+  if (!hours || String(hours).indexOf("-") === -1) return true;
+  const parts = String(hours).split("-");
+  const open = parseMinutes(parts[0]), close = parseMinutes(parts[1]);
+  if (open === null || close === null) return true;
+  const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  if (close <= open) return mins >= open || mins < close;
+  return mins >= open && mins < close;
+}
+function formatLegInfo(km, transport) {
+  if (!isFinite(km) || km < 0.05) return "🏨 At base";
+  const mode = transport === "walking" ? { speed: 4.8, icon: "🚶", label: "walk" }
+    : transport === "driving" ? { speed: 24, icon: "🚕", label: "drive" }
+    : { speed: 17, icon: "🚆", label: "transit" };
+  const mins = Math.max(2, Math.round((km / mode.speed) * 60 + (transport === "transit" ? 4 : 0)));
+  return `${km.toFixed(1)} km • ~${mins} min ${mode.icon} ${mode.label}`;
+}
+function spreadPoints(items) {
+  const seen = new Map();
+  return items.map(it => {
+    const lat = Number(it.lat), lng = Number(it.lng);
+    const key = lat.toFixed(4) + "," + lng.toFixed(4);
+    const n = seen.get(key) || 0;
+    seen.set(key, n + 1);
+    if (n === 0) return [lat, lng];
+    const angle = n * 2.39996323, r = 0.0014 * Math.sqrt(n);
+    return [lat + r * Math.sin(angle), lng + (r * Math.cos(angle)) / Math.max(0.3, Math.cos(lat * Math.PI / 180))];
+  });
+}
+function encodeTrip() { return btoa(unescape(encodeURIComponent(JSON.stringify(activeTrip)))); }
+function tripShareUrl() { return location.origin + location.pathname + "#trip=" + encodeTrip(); }
+
+/* ===================== Boot & Views ===================== */
+function ensureExtras() {
+  COUNTRIES.forEach(c => { if (!Array.isArray(COUNTRY_CITIES[c.name]) || !COUNTRY_CITIES[c.name].length) COUNTRY_CITIES[c.name] = [c.name === "Malaysia" ? "Kuala Lumpur & Selangor" : c.city]; });
+  if (!COUNTRY_CITIES.Malaysia) COUNTRY_CITIES.Malaysia = ["Kuala Lumpur & Selangor"];
+  if (!HOTEL_HUBS.some(h => h.country === "Malaysia")) {
+    HOTEL_HUBS.unshift({
+      id: "kul-klcc", country: "Malaysia", city: "Kuala Lumpur & Selangor", name: "KLCC / Bukit Bintang Hub",
+      note: "Halal-friendly shopping & MRT access • 40+ curated spots nearby", lat: 3.1579, lng: 101.7116,
+      attractions: [
+        { name: "Petronas Twin Towers & KLCC Park", lat: 3.1579, lng: 101.7116, prayer: "Surau KLCC (Suria Level 4)" },
+        { name: "Bukit Bintang & Pavilion", lat: 3.1466, lng: 101.7134, prayer: "Surau Pavilion (Level 1)" },
+        { name: "Merdeka Square & Masjid Jamek", lat: 3.1478, lng: 101.6953, prayer: "Masjid Jamek (on-site)" }
+      ]
+    });
+  }
+}
+
+async function boot() {
+  try {
+    const res = await fetch("restaurants.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    ALL_RESTAURANTS = Array.isArray(data.restaurants) ? data.restaurants : [];
+    COUNTRY_CITIES = (data.countries && typeof data.countries === "object") ? data.countries : {};
+    HOTEL_HUBS = Array.isArray(data.hotel_hubs) ? data.hotel_hubs : [];
+  } catch (err) {
+    console.error("restaurants.json failed to load", err);
+    showToast("Could not load restaurants.json. Open this page through http(s).");
+  }
+  ensureExtras();
+  initGlobe();
+  const restoredFromHash = restoreSavedTripOrHash();
+  routeInitialView(restoredFromHash);
+  window.addEventListener("resize", () => {
+    globe.dirty = true;
+    if (discoverMap) discoverMap.invalidateSize();
+    if (routeMap) routeMap.invalidateSize();
+  });
+  window.addEventListener("hashchange", onHashChange);
+}
+
+function routeInitialView(restoredFromHash) {
+  if (restoredFromHash) { showView("planner"); return; }
+  const h = location.hash || "";
+  if (h === "#planner") showView("planner");
+  else if (h === "#discover") showView("discover");
+  else showView("globe");
+}
+
+function onHashChange() {
+  const h = location.hash || "";
+  if (h.indexOf("#trip=") === 0) {
+    try {
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(h.slice(6)))));
+      if (!parsed || !Array.isArray(parsed.days)) return;
+      activeTrip = parsed; activeDayIdx = 0;
+      syncPlannerSelectors(); updatePlannerBadge(); showView("planner");
+    } catch (e) { /* ignore bad share link */ }
+  } else if (h === "#discover" && currentView !== "discover") showView("discover");
+  else if (h === "#globe" && currentView !== "globe") showView("globe");
+}
+
+function showView(name) {
+  if (["globe", "discover", "planner"].indexOf(name) === -1) name = "globe";
+  currentView = name;
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  if (name === "globe") {
+    renderGlobeChips();
+    globe.dirty = true;
+    const meta = countryMeta(selectedCountry) || COUNTRIES[0];
+    rotateGlobeTo(meta.lng, meta.lat, 1200);
+    history.replaceState(null, "", "#globe");
+  } else if (name === "discover") {
+    ensureDiscoverMap();
+    updateDiscoverHeader();
+    renderVillageStrip();
+    renderAll();
+    history.replaceState(null, "", "#discover");
+    setTimeout(() => { if (discoverMap) { discoverMap.invalidateSize(); renderMapPins(getFilteredRestaurants()); } }, 90);
+  } else {
+    ensurePlannerMap();
+    if (!activeTrip) {
+      initPlannerForCountry(selectedCountry);
+    } else {
+      syncPlannerSelectors();
+      renderItineraryUI();
+      saveTripState();
+    }
+    setTimeout(() => { if (routeMap) { routeMap.invalidateSize(); renderItineraryUI(); } }, 90);
+  }
+}
+
+function selectDestination(country) {
+  const meta = countryMeta(country);
+  if (!meta) return;
+  selectedCountry = meta.name;
+  currentRegion = meta.name === "Malaysia" ? "Malaysia" : "Overseas";
+  currentVillage = "ALL";
+  currentFilter = "all";
+  const input = document.getElementById("searchInput");
+  if (input) input.value = "";
+  document.querySelectorAll("#filterStrip .chip").forEach(c => c.classList.toggle("active", c.getAttribute("data-filter") === "all"));
+  showView("discover");
+  showToast(`Exploring ${meta.flag} ${meta.name} — ${countByCountry(meta.name)} curated Halal spots`);
+}
+
+/* ===================== Screen 1: 3D Canvas Globe ===================== */
+function detectCountryFromTimezone() {
+  let tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  return COUNTRIES.find(c => c.tz.indexOf(tz) !== -1) || null;
+}
+
+function initGlobe() {
+  const detected = detectCountryFromTimezone();
+  selectedCountry = detected ? detected.name : "Malaysia";
+  currentRegion = selectedCountry === "Malaysia" ? "Malaysia" : "Overseas";
+  const meta = detected || countryMeta(selectedCountry);
+  const badge = document.getElementById("detectedBadge");
+  if (badge) {
+    if (detected) {
+      badge.textContent = `📍 Auto-detected: ${meta.city}, ${meta.name} • ${countByCountry(meta.name)} curated spots`;
+    } else {
+      badge.textContent = "📍 Tap a country on the globe or a flag below to start exploring";
+    }
+  }
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  globe.lon = meta.lng - (reduce ? 0 : 150);
+  globe.lat = reduce ? meta.lat : -14;
+  globe.dirty = true;
+  renderGlobeChips();
+  bindGlobeEvents();
+  startGlobeLoop();
+}
+
+function renderGlobeChips() {
+  const box = document.getElementById("globeChips");
+  if (!box) return;
+  box.innerHTML = COUNTRIES.map(c => `
+    <button type="button" class="globe-chip ${c.name === selectedCountry ? "active" : ""}" data-country="${escAttr(c.name)}" onclick="selectDestination(this.dataset.country)">
+      <span>${c.flag}</span><span>${esc(c.name)}</span><span class="count">· ${countByCountry(c.name)}</span>
+    </button>`).join("");
+}
+
+function bindGlobeEvents() {
+  const canvas = document.getElementById("globeCanvas");
+  if (!canvas || canvas.dataset.bound === "1") return;
+  canvas.dataset.bound = "1";
+  const point = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  canvas.addEventListener("pointerdown", e => {
+    const p = point(e);
+    globe.dragging = true; globe.moved = 0; globe.lastX = p.x; globe.lastY = p.y; globe.anim = null;
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  canvas.addEventListener("pointermove", e => {
+    const p = point(e);
+    if (globe.dragging) {
+      const dx = p.x - globe.lastX, dy = p.y - globe.lastY;
+      globe.moved += Math.abs(dx) + Math.abs(dy);
+      globe.lastX = p.x; globe.lastY = p.y;
+      globe.lon -= dx * 0.35;
+      globe.lat = Math.max(-68, Math.min(68, globe.lat + dy * 0.28));
+      globe.dirty = true;
+    } else {
+      canvas.style.cursor = globeHitTest(p.x, p.y) ? "pointer" : "grab";
+    }
+  });
+  const endDrag = e => {
+    if (!globe.dragging) return;
+    globe.dragging = false;
+    const p = point(e);
+    if (globe.moved < 6) {
+      const hit = globeHitTest(p.x, p.y);
+      if (hit) selectDestination(hit.country);
+    }
+    try { canvas.releasePointerCapture(e.pointerId); } catch (err) {}
+  };
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", () => { globe.dragging = false; });
+  canvas.addEventListener("pointerenter", () => { globe.hover = true; });
+  canvas.addEventListener("pointerleave", () => { globe.hover = false; canvas.style.cursor = "grab"; });
+}
+
+function globeHitTest(x, y) {
+  for (let i = globe.hits.length - 1; i >= 0; i--) {
+    const h = globe.hits[i];
+    if (h.r) {
+      if ((x - h.x) ** 2 + (y - h.y) ** 2 <= h.r * h.r) return h;
+    } else if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) {
+      return h;
+    }
+  }
+  return null;
+}
+
+function rotateGlobeTo(lon, lat, dur) {
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !dur) { globe.lon = lon; globe.lat = lat; globe.anim = null; globe.dirty = true; return; }
+  let fromLon = globe.lon, toLon = lon;
+  while (toLon - fromLon > 180) toLon -= 360;
+  while (toLon - fromLon < -180) toLon += 360;
+  globe.anim = { t0: performance.now(), dur, fromLon, toLon, fromLat: globe.lat, toLat: lat };
+  globe.dirty = true;
+}
+
+function startGlobeLoop() {
+  if (globe.loopStarted) return;
+  globe.loopStarted = true;
+  function frame(now) {
+    if (currentView === "globe") {
+      if (globe.anim) {
+        const a = globe.anim, t = Math.min(1, (now - a.t0) / a.dur), e = 1 - Math.pow(1 - t, 3);
+        globe.lon = a.fromLon + (a.toLon - a.fromLon) * e;
+        globe.lat = a.fromLat + (a.toLat - a.fromLat) * e;
+        if (t >= 1) globe.anim = null;
+        globe.dirty = true;
+      } else if (!globe.dragging && !globe.hover) {
+        globe.lon += 0.012;
+        globe.dirty = true;
+      }
+      if (globe.dirty) { globe.dirty = false; drawGlobe(); }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+function drawGlobe() {
+  const canvas = document.getElementById("globeCanvas");
+  if (!canvas) return;
+  const wrap = canvas.parentElement;
+  const cssW = Math.max(1, wrap.clientWidth), cssH = Math.max(1, wrap.clientHeight);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pxW = Math.round(cssW * dpr), pxH = Math.round(cssH * dpr);
+  if (canvas.width !== pxW || canvas.height !== pxH) { canvas.width = pxW; canvas.height = pxH; }
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cssW, cssH);
+  const cx = cssW / 2, cy = cssH / 2;
+  const R = Math.max(80, Math.min(cssW * 0.27, cssH * 0.42));
+  const lon0 = globe.lon * Math.PI / 180, lat0 = globe.lat * Math.PI / 180;
+  const sinLat0 = Math.sin(lat0), cosLat0 = Math.cos(lat0);
+  function project(lat, lng) {
+    const phi = lat * Math.PI / 180, lam = (lng - globe.lon) * Math.PI / 180;
+    const cosPhi = Math.cos(phi), sinPhi = Math.sin(phi), cosLam = Math.cos(lam), sinLam = Math.sin(lam);
+    return {
+      x: cx + R * cosPhi * sinLam,
+      y: cy - R * (cosLat0 * sinPhi - sinLat0 * cosPhi * cosLam),
+      z: sinLat0 * sinPhi + cosLat0 * cosPhi * cosLam
+    };
+  }
+  // Orbit ring + halo
+  ctx.save();
+  ctx.translate(cx, cy); ctx.rotate(-0.22);
+  ctx.strokeStyle = "rgba(180,138,62,.42)"; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.ellipse(0, 0, R * 1.3, R * 0.36, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = "#B48A3E"; ctx.beginPath(); ctx.arc(R * 1.27, 0, 3.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  const halo = ctx.createRadialGradient(cx, cy, R * 0.8, cx, cy, R * 1.28);
+  halo.addColorStop(0, "rgba(180,138,62,.18)"); halo.addColorStop(1, "rgba(180,138,62,0)");
+  ctx.fillStyle = halo; ctx.fillRect(0, 0, cssW, cssH);
+  // Ocean
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  const ocean = ctx.createRadialGradient(cx - R * 0.32, cy - R * 0.36, R * 0.08, cx, cy, R);
+  ocean.addColorStop(0, "#FCF6E8"); ocean.addColorStop(0.62, "#F0E4CB"); ocean.addColorStop(1, "#D9C8A4");
+  ctx.fillStyle = ocean; ctx.fill();
+  ctx.clip();
+  // Graticule
+  ctx.strokeStyle = "rgba(180,138,62,.24)"; ctx.lineWidth = 1;
+  for (let lat = -60; lat <= 60; lat += 20) {
+    let started = false; ctx.beginPath();
+    for (let lng = -180; lng <= 180; lng += 4) {
+      const p = project(lat, lng);
+      if (p.z > 0.01) { if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y); }
+      else started = false;
+    }
+    ctx.stroke();
+  }
+  for (let lng = -180; lng < 180; lng += 20) {
+    let started = false; ctx.beginPath();
+    for (let lat = -86; lat <= 86; lat += 4) {
+      const p = project(lat, lng);
+      if (p.z > 0.01) { if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y); }
+      else started = false;
+    }
+    ctx.stroke();
+  }
+  // Equator
+  ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = "rgba(180,138,62,.5)"; ctx.lineWidth = 1.2;
+  let eq = false; ctx.beginPath();
+  for (let lng = -180; lng <= 180; lng += 3) {
+    const p = project(0, lng);
+    if (p.z > 0.01) { if (!eq) { ctx.moveTo(p.x, p.y); eq = true; } else ctx.lineTo(p.x, p.y); }
+    else eq = false;
+  }
+  ctx.stroke(); ctx.restore();
+  // Land
+  ctx.fillStyle = "rgba(124,156,132,.92)"; ctx.strokeStyle = "rgba(63,102,82,.65)"; ctx.lineWidth = 1;
+  LAND_POLYGONS.forEach(poly => {
+    let started = false; ctx.beginPath();
+    poly.forEach(pt => {
+      const p = project(pt[1], pt[0]);
+      if (p.z > 0.02) { if (!started) { ctx.moveTo(p.x, p.y); started = true; } else ctx.lineTo(p.x, p.y); }
+      else started = false;
+    });
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+  });
+  // Gloss + rim
+  const gloss = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.45, R * 0.1, cx, cy, R);
+  gloss.addColorStop(0, "rgba(255,255,255,.38)"); gloss.addColorStop(0.5, "rgba(255,255,255,0)"); gloss.addColorStop(1, "rgba(88,64,28,.16)");
+  ctx.fillStyle = gloss; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = "rgba(180,138,62,.7)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+  // Country pins + labels
+  globe.hits = [];
+  const items = [];
+  COUNTRIES.forEach(c => {
+    const p = project(c.lat, c.lng);
+    if (p.z > 0.05) items.push({ c, p });
+  });
+  items.sort((a, b) => (a.c.name === selectedCountry ? 1 : 0) - (b.c.name === selectedCountry ? 1 : 0));
+  items.forEach(({ c, p }) => {
+    const n = countByCountry(c.name);
+    const title = `${c.flag} ${c.name}: ${c.city}`;
+    const sub = `${n} ${n === 1 ? "Spot" : "Spots"} · Tap to explore`;
+    ctx.font = '700 11.5px "Plus Jakarta Sans", system-ui, sans-serif';
+    const w1 = ctx.measureText(title).width;
+    ctx.font = '600 10px "Plus Jakarta Sans", system-ui, sans-serif';
+    const w2 = ctx.measureText(sub).width;
+    const boxW = Math.max(w1, w2, 106) + 18, boxH = 37;
+    const side = GLOBE_LABEL_SIDE[c.name] || "right";
+    let bx, by;
+    if (side === "left") { bx = p.x - 18 - boxW; by = p.y - boxH / 2 + 5; }
+    else if (side === "right") { bx = p.x + 18; by = p.y - boxH / 2; }
+    else if (side === "top") { bx = p.x + 10; by = p.y - 18 - boxH; }
+    else { bx = p.x - boxW / 2; by = p.y + 21; }
+    bx = Math.max(5, Math.min(cssW - boxW - 5, bx));
+    by = Math.max(5, Math.min(cssH - boxH - 5, by));
+    // Leader line
+    ctx.strokeStyle = "rgba(180,138,62,.65)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y);
+    ctx.lineTo(Math.max(bx, Math.min(bx + boxW, p.x)), Math.max(by, Math.min(by + boxH, p.y)));
+    ctx.stroke();
+    // Label box
+    const isSel = c.name === selectedCountry;
+    ctx.save();
+    ctx.shadowColor = "rgba(28,25,23,.16)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = "rgba(255,253,247,.95)";
+    roundRect(ctx, bx, by, boxW, boxH, 10); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = isSel ? "rgba(180,138,62,.95)" : "rgba(231,226,216,.95)";
+    ctx.lineWidth = isSel ? 1.5 : 1;
+    roundRect(ctx, bx, by, boxW, boxH, 10); ctx.stroke();
+    ctx.fillStyle = "#1C1917"; ctx.font = '700 11.5px "Plus Jakarta Sans", system-ui, sans-serif'; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(title, bx + 9, by + 15);
+    ctx.fillStyle = "#064E3B"; ctx.font = '600 10px "Plus Jakarta Sans", system-ui, sans-serif';
+    ctx.fillText(sub, bx + 9, by + 29);
+    // Pin marker
+    if (isSel) {
+      ctx.beginPath(); ctx.arc(p.x, p.y, 21, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(180,138,62,.18)"; ctx.fill();
+      ctx.strokeStyle = "rgba(180,138,62,.85)"; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(p.x, p.y, 14, 0, Math.PI * 2);
+    ctx.fillStyle = "#FFFFFF"; ctx.fill();
+    ctx.strokeStyle = isSel ? "#B48A3E" : "#064E3B"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.font = '16px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(c.flag, p.x, p.y + 1);
+    globe.hits.push({ x: p.x, y: p.y, r: 25, country: c.name });
+    globe.hits.push({ x: bx, y: by, w: boxW, h: boxH, country: c.name });
+  });
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+}
+
+/* ===================== Screen 2: Discovery ===================== */
+function updateDiscoverHeader() {
+  const meta = countryMeta(selectedCountry) || COUNTRIES[0];
+  const place = currentVillage !== "ALL"
+    ? `${currentVillage}, ${selectedCountry}`
+    : (selectedCountry === "Malaysia" ? "Kuala Lumpur & Selangor, Malaysia" : selectedCountry);
+  const pill = document.getElementById("destinationPill");
+  if (pill) pill.textContent = `📍 ${selectedCountry === "Malaysia" ? "Malaysia: Kuala Lumpur & Selangor" : selectedCountry}`;
+  const title = document.getElementById("discoverTitle");
+  if (title) title.textContent = `Halal & Viral Food in ${place}`;
+  const input = document.getElementById("searchInput");
+  if (input) input.placeholder = `Search viral food, halal spots in ${currentVillage !== "ALL" ? currentVillage : meta.city}…`;
+  const badge = document.getElementById("mapBadge");
+  if (badge) badge.textContent = `📍 ${place} • Curated Halal Map`;
+}
+
+function renderVillageStrip() {
+  const strip = document.getElementById("villageStrip");
+  if (!strip) return;
+  const base = ALL_RESTAURANTS.filter(r => r.region === currentRegion && (currentRegion === "Malaysia" || r.country === selectedCountry));
+  const key = r => currentRegion === "Malaysia" ? r.village : r.city;
+  const values = Array.from(new Set(base.map(key).filter(Boolean)));
+  if (currentRegion === "Overseas" && values.length <= 1) { strip.style.display = "none"; strip.innerHTML = ""; return; }
+  strip.style.display = "";
+  strip.innerHTML = `<button class="pill ${currentVillage === "ALL" ? "active" : ""}" type="button" data-v="ALL" onclick="setVillage(this.dataset.v)">📍 ${currentRegion === "Malaysia" ? "All Villages" : "All Cities"}</button>` +
+    values.map(v => `<button class="pill ${currentVillage === v ? "active" : ""}" type="button" data-v="${escAttr(v)}" onclick="setVillage(this.dataset.v)">${esc(v)}</button>`).join("");
+}
+
+function setVillage(v) {
+  currentVillage = v;
+  renderVillageStrip();
+  updateDiscoverHeader();
+  renderAll();
+}
+
+function setFilter(filter, el) {
+  currentFilter = filter;
+  document.querySelectorAll("#filterStrip .chip").forEach(c => c.classList.toggle("active", c === el));
+  renderAll();
+}
+
+function requestUserGPS() {
+  const btn = document.getElementById("gpsBtn");
+  if (!navigator.geolocation) { showToast("GPS is not available in this browser."); return; }
+  if (btn) btn.textContent = "📍 Locating…";
+  navigator.geolocation.getCurrentPosition(pos => {
+    userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    if (btn) btn.textContent = "📍 Sorted Near You";
+    renderAll();
+    showToast("Sorted by nearest Halal spots from your GPS location.");
+  }, () => {
+    if (btn) btn.textContent = "📍 Near Me";
+    showToast("Location permission denied. Allow GPS to sort by distance.");
+  }, { enableHighAccuracy: false, timeout: 8000 });
+}
+
+function getFilteredRestaurants() {
+  const input = document.getElementById("searchInput");
+  const q = (input ? input.value : "").trim().toLowerCase();
+  let list = ALL_RESTAURANTS.filter(r => r.region === currentRegion);
+  if (currentRegion === "Overseas") {
+    list = list.filter(r => r.country === selectedCountry);
+    if (currentVillage !== "ALL") list = list.filter(r => r.city === currentVillage);
+  } else if (currentVillage !== "ALL") {
+    list = list.filter(r => r.village === currentVillage);
+  }
+  if (q) {
+    list = list.filter(r => [r.name, r.cuisine, r.village, r.city, r.country, r.address || ""]
+      .some(v => String(v || "").toLowerCase().indexOf(q) !== -1));
+  }
+  if (currentFilter === "halal") list = list.filter(r => String(r.halal_status || "").toLowerCase().indexOf("halal") !== -1);
+  if (currentFilter === "muslim") list = list.filter(r => String(r.halal_status || "").toLowerCase().indexOf("muslim") !== -1);
+  if (currentFilter === "open") list = list.filter(r => isOpenNow(r.hours));
+  if (currentFilter === "direct") list = list.filter(r => r.is_active_client);
+  list = list.map(r => ({
+    ...r,
+    _distKm: userCoords ? haversineKm(userCoords.lat, userCoords.lng, Number(r.lat), Number(r.lng)) : null
+  }));
+  if (userCoords) list.sort((a, b) => a._distKm - b._distKm);
+  return list;
+}
+
+function renderAll() {
+  const list = getFilteredRestaurants();
+  const count = document.getElementById("resultCount");
+  if (count) count.textContent = `${list.length} curated ${list.length === 1 ? "spot" : "spots"}`;
+  renderMerchantGrid(list);
+  renderTikTokReels(list);
+  renderMapPins(list);
+}
+
+function ensureDiscoverMap() {
+  if (discoverMap || typeof L === "undefined") return;
+  const el = document.getElementById("discoverMap");
+  if (!el) return;
+  discoverMap = L.map(el, { zoomControl: false }).setView([3.139, 101.6869], 7);
+  L.control.zoom({ position: "bottomright" }).addTo(discoverMap);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(discoverMap);
+  discoverMarkers = L.layerGroup().addTo(discoverMap);
+}
+
+function renderMapPins(list) {
+  ensureDiscoverMap();
+  if (!discoverMap || !discoverMarkers) return;
+  discoverMarkers.clearLayers();
+  const meta = countryMeta(selectedCountry) || COUNTRIES[0];
+  if (!list.length) { discoverMap.setView([meta.lat, meta.lng], 6); return; }
+  const coords = spreadPoints(list);
+  const bounds = [];
+  const dense = list.length > 12;
+  list.forEach((r, i) => {
+    const kind = r.is_active_client ? "crest" : (r.region === "Malaysia" ? "tiktok" : "halal");
+    const glyph = kind === "crest" ? "👑" : kind === "tiktok" ? "🎵" : "☪";
+    const icon = L.divIcon({
+      className: "map-pin-wrap", iconSize: [0, 0], iconAnchor: [0, 0],
+      html: `<div class="map-pin pin-${kind}"><span class="map-pin-dot">${glyph}</span>${dense ? "" : `<span class="map-pin-label">${esc(r.name)}</span>`}</div>`
+    });
+    const href = r.is_active_client && r.storefront_url ? r.storefront_url : (r.google_maps_url || `https://www.google.com/maps?q=${r.lat},${r.lng}`);
+    const popup = `<div class="popup-card"><strong>${esc(r.name)}</strong><div>${esc(r.halal_status)} • ${esc(r.village || r.city || r.country)}</div>
+      <div class="popup-actions"><a href="${escAttr(href)}" target="_blank" rel="noopener">Open →</a>
+      <button type="button" onclick="addToItinerary('${escAttr(r.id)}')">＋ Add to Itinerary</button></div></div>`;
+    L.marker(coords[i], { icon }).bindPopup(popup).addTo(discoverMarkers);
+    bounds.push(coords[i]);
+  });
+  if (bounds.length === 1) discoverMap.setView(bounds[0], 14);
+  else discoverMap.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+}
+
+function renderMerchantGrid(list) {
+  const grid = document.getElementById("merchantGrid");
+  if (!grid) return;
+  if (!list.length) {
+    grid.innerHTML = `<div style="text-align:center;padding:34px 14px;color:var(--muted);font-size:12px;">No matching spots found. Try clearing filters or switching villages.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(r => {
+    const distTag = r._distKm !== null && r._distKm !== undefined ? `${r._distKm.toFixed(1)} km away` : (r.village || r.city || r.country);
+    const openBadge = isOpenNow(r.hours) ? "🟢 Open" : "🔴 Closed";
+    const gmapsLink = r.google_maps_url || `https://www.google.com/maps?q=${r.lat},${r.lng}`;
+    let primaryBtn = "";
+    if (r.is_active_client && r.storefront_url) {
+      primaryBtn = `<a href="${escAttr(r.storefront_url)}" class="btn btn-emerald primary-action">🛍️ View Menu &amp; Order</a>`;
+    } else if (r.region === "Malaysia" && r.whatsapp) {
+      const waMsg = encodeURIComponent(`Hi ${r.name}, saya jumpa kedai anda di LamanNiaga.io (0% Commission Directory). Boleh saya buat pesanan takeaway?`);
+      primaryBtn = `<a href="https://wa.me/${encodeURIComponent(r.whatsapp)}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-wa primary-action">📲 Order via WhatsApp</a>`;
+    } else {
+      primaryBtn = `<a href="${escAttr(gmapsLink)}" target="_blank" rel="noopener" class="btn btn-emerald primary-action">📍 Open in Google Maps</a>`;
+    }
+    const savingsHtml = r.region === "Malaysia"
+      ? `<div class="savings-pill">✨ Save ~RM${Number(r.avg_savings_rm || 4).toFixed(2)} vs Delivery Apps • 0% Markup</div>`
+      : `<div class="savings-pill">🕌 ${esc(r.halal_body || "Halal Verified")}${r.nearest_station ? " • 🚉 " + esc(r.nearest_station) : ""}</div>`;
+    const cover = r.cover_image || "";
+    return `
+      <article class="m-card">
+        <div class="m-img-wrap">
+          <img src="${escAttr(cover)}" alt="${escAttr(r.name)}" loading="lazy" onerror="this.style.display='none'" />
+          <div class="m-badges">
+            <span class="badge-halal">${esc(r.halal_status || "Halal")}</span>
+            ${r.is_active_client ? '<span class="badge-crest">👑 0% Fee</span>' : ""}
+          </div>
+        </div>
+        <div class="m-body">
+          <div>
+            <h3 class="m-title serif">${esc(r.name)}</h3>
+            <div class="m-meta">⭐ ${esc(r.rating)} (${esc(r.reviews_count)}+) • ${esc(r.cuisine)} • ${esc(distTag)} ${openBadge}</div>
+            ${savingsHtml}
+          </div>
+          <div class="m-actions">
+            ${primaryBtn}
+            <a href="${escAttr(gmapsLink)}" target="_blank" rel="noopener" class="btn map-action" title="Navigate via Google Maps">🗺️ Map</a>
+            <button class="btn btn-gold add-btn" type="button" data-id="${escAttr(r.id || r.slug || r.name)}" onclick="addToItinerary(this.dataset.id)">＋ Add to Itinerary</button>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function renderTikTokReels(list) {
+  const carousel = document.getElementById("reelsCarousel");
+  if (!carousel) return;
+  const reels = [];
+  list.forEach(r => (r.featured_reels || []).forEach(reel => reels.push({ ...reel, restaurant: r })));
+  if (!reels.length) {
+    list.slice(0, 8).forEach(r => reels.push({
+      tiktok_url: r.google_maps_url || "#",
+      creator: "@lamanniaga_eats",
+      dish_name: r.name,
+      dish_price: `~RM${r.avg_price_rm || 15}`,
+      thumbnail_url: r.cover_image,
+      restaurant: r
+    }));
+  }
+  if (!reels.length) {
+    carousel.innerHTML = `<div style="padding:24px;color:var(--muted);font-size:12px;">No reels for this filter yet.</div>`;
+    return;
+  }
+  carousel.innerHTML = reels.map(item => {
+    const r = item.restaurant;
+    const orderHref = r.is_active_client && r.storefront_url
+      ? `${r.storefront_url}&dish=${encodeURIComponent(item.dish_name || r.name)}`
+      : (item.tiktok_url || r.google_maps_url || "#");
+    return `
+      <div class="reel-card">
+        <img src="${escAttr(item.thumbnail_url || r.cover_image || "")}" alt="${escAttr(item.dish_name || r.name)}" loading="lazy" onerror="this.style.display='none'" />
+        <div class="reel-grad">
+          <div class="reel-top"><span class="reel-tag">${esc(r.halal_status || "Halal")}</span><span>${esc(item.dish_price || "")}</span></div>
+          <div>
+            <div class="reel-title">${esc(item.dish_name || r.name)}</div>
+            <div class="reel-creator">${esc(item.creator || "@lamanniaga")} • ${esc(r.village || r.city || r.country)}</div>
+            <a href="${escAttr(orderHref)}" target="${r.is_active_client ? "_self" : "_blank"}" rel="noopener" class="reel-cta">${r.is_active_client ? "🛍️ Order This Dish" : "🎬 Watch &amp; Locate"}</a>
+            <button class="reel-add" type="button" data-id="${escAttr(r.id || r.slug || r.name)}" onclick="addToItinerary(this.dataset.id)">＋ Add to Itinerary</button>
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+/* ===================== Screen 3: Multi-Day Planner ===================== */
+function ensurePlannerMap() {
+  if (routeMap || typeof L === "undefined") return;
+  const el = document.getElementById("routeMap");
+  if (!el) return;
+  routeMap = L.map(el, { zoomControl: false }).setView([3.15, 101.7], 12);
+  L.control.zoom({ position: "topright" }).addTo(routeMap);
+  if (routeMap.attributionControl) routeMap.attributionControl.setPosition("topright");
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19, attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(routeMap);
+  routeMarkers = L.layerGroup().addTo(routeMap);
+  routeLines = L.layerGroup().addTo(routeMap);
+}
+
+function initPlannerForCountry(country) {
+  const sel = document.getElementById("planCountry");
+  if (!sel) return;
+  const values = Array.from(sel.options).map(o => o.value);
+  sel.value = values.indexOf(country) !== -1 ? country : "Thailand";
+  onPlanCountryChange(false);
+  document.getElementById("planDays").value = "3";
+  document.getElementById("planTransport").value = "transit";
+  activeDayIdx = 0;
+  buildItinerary(true);
+}
+
+function onPlanCountryChange(rebuild) {
+  if (rebuild === undefined) rebuild = true;
+  const country = document.getElementById("planCountry").value;
+  const cities = COUNTRY_CITIES[country] || [];
+  const dl = document.getElementById("citySuggestions");
+  if (dl) dl.innerHTML = cities.map(c => `<option value="${escAttr(c)}">`).join("");
+  document.getElementById("planCity").value = cities[0] || "";
+  populateHotelHubsForCity(country, cities[0] || "");
+  if (rebuild) buildItinerary(true);
+}
+
+function onPlanCityChange() {
+  const country = document.getElementById("planCountry").value;
+  const city = document.getElementById("planCity").value.trim();
+  populateHotelHubsForCity(country, city);
+  buildItinerary(true);
+}
+
+function populateHotelHubsForCity(country, city) {
+  const cityLower = (city || "").toLowerCase();
+  let hubs = HOTEL_HUBS.filter(h => h.country === country && (!cityLower || String(h.city || "").toLowerCase() === cityLower));
+  if (!hubs.length) hubs = HOTEL_HUBS.filter(h => h.country === country);
+  const sel = document.getElementById("planHotelHub");
+  if (!sel) return;
+  sel.innerHTML = hubs.map(h => `<option value="${escAttr(h.id)}">${esc(h.name)} (${esc(h.city)})</option>`).join("") +
+    `<option value="CUSTOM_CITY">📍 Custom City Center (${esc(city || country)})</option>`;
+}
+
+function triggerRepoCityPull(city, country) {
+  if (!CITY_FETCH_WEBHOOK || !city) return;
+  fetch(CITY_FETCH_WEBHOOK, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "fetch_city_halal", city, country })
+  }).catch(() => {});
+}
+
+function buildItinerary(forceRebuild) {
+  const country = document.getElementById("planCountry").value;
+  const cityInput = document.getElementById("planCity");
+  const city = cityInput.value.trim() || ((COUNTRY_CITIES[country] || [])[0]) || "Bangkok";
+  const hubId = document.getElementById("planHotelHub").value;
+  const numDays = Math.max(1, Math.min(7, parseInt(document.getElementById("planDays").value, 10) || 3));
+  const transport = document.getElementById("planTransport").value;
+
+  let hub = HOTEL_HUBS.find(h => h.id === hubId);
+  let spots = ALL_RESTAURANTS.filter(r => r.country === country && String(r.city || "").toLowerCase() === city.toLowerCase());
+
+  const advice = document.getElementById("hotelHubAdvice");
+  if (!spots.length) {
+    triggerRepoCityPull(city, country);
+    spots = ALL_RESTAURANTS.filter(r => r.country === country);
+    const liveSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Halal food in " + city + " " + country)}`;
+    if (advice) advice.innerHTML = `✨ <b>New City Selected (${esc(city)}, ${esc(country)}):</b> We queued <b>${esc(city)}</b> for our cache. Meanwhile, browse live <a href="${escAttr(liveSearchUrl)}" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:700;">Halal Restaurants in ${esc(city)} on Google Maps &rarr;</a>`;
+  } else if (advice) {
+    advice.innerHTML = hub
+      ? `🏨 <b>Recommended Base: ${esc(hub.name)}</b> — ${esc(hub.note || "Near Halal spots and transit")}`
+      : `🏨 <b>Base: ${esc(city)}, ${esc(country)}</b> — Matched ${spots.length} verified Halal spots nearby.`;
+  }
+
+  if (!hub) {
+    const seed = spots[0] || { lat: metaCenter(country).lat, lng: metaCenter(country).lng };
+    hub = {
+      id: "CUSTOM_CITY", country, city, name: `${city} Central Hub`,
+      note: `${city}, ${country}`, lat: Number(seed.lat), lng: Number(seed.lng),
+      attractions: [{ name: `${city} City Center & Night Market`, lat: Number(seed.lat) + 0.004, lng: Number(seed.lng) + 0.004, prayer: "Check local mosque / surau" }]
+    };
+  }
+
+  if (forceRebuild || !activeTrip) {
+    const attractions = hub.attractions || [];
+    const days = [];
+    for (let d = 0; d < numDays; d++) {
+      const stops = [];
+      if (spots.length) stops.push({ slot: "☕ Breakfast", type: "food", item: spots[d % spots.length] });
+      if (attractions.length) stops.push({ slot: "🏛️ Attraction Stop", type: "attraction", item: attractions[d % attractions.length] });
+      if (spots.length) stops.push({ slot: "🍛 Lunch + Prayer Break", type: "food", item: spots[(d + 1) % spots.length] });
+      if (spots.length) stops.push({ slot: "🍲 Dinner", type: "food", item: spots[(d + 2) % spots.length] });
+      days.push({ dayNumber: d + 1, stops });
+    }
+    activeTrip = {
+      country, city, hubId: hub.id, hubName: hub.name, hubNote: hub.note || "",
+      hubLat: Number(hub.lat), hubLng: Number(hub.lng), numDays, transport, days
+    };
+    activeDayIdx = 0;
+  }
+
+  saveTripState();
+  renderItineraryUI();
+}
+function metaCenter(country) {
+  const m = countryMeta(country);
+  return m ? { lat: m.lat, lng: m.lng } : { lat: 13.7563, lng: 100.5018 };
+}
+
+function saveTripState() {
+  if (!activeTrip) return;
+  updatePlannerBadge();
+  try { localStorage.setItem("lamanniaga_saved_trip", JSON.stringify(activeTrip)); } catch (e) {}
+  if (currentView === "planner") {
+    try { history.replaceState(null, "", "#trip=" + encodeTrip()); } catch (e) {}
+  }
+  const badge = document.getElementById("saveStatusBadge");
+  if (badge) badge.textContent = "✓ Auto-Saved";
+}
+
+function updatePlannerBadge() {
+  let n = 0;
+  if (activeTrip && Array.isArray(activeTrip.days)) activeTrip.days.forEach(d => { n += (d.stops || []).length; });
+  const el = document.getElementById("plannerBadge");
+  if (el) el.textContent = String(n);
+}
+
+function restoreSavedTripOrHash() {
+  let restoredFromHash = false;
+  try {
+    const hash = location.hash || "";
+    if (hash.indexOf("#trip=") === 0) {
+      const parsed = JSON.parse(decodeURIComponent(escape(atob(hash.slice(6)))));
+      if (parsed && Array.isArray(parsed.days) && parsed.days.length) { activeTrip = parsed; restoredFromHash = true; }
+    }
+    if (!activeTrip) {
+      const saved = localStorage.getItem("lamanniaga_saved_trip");
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.days) && parsed.days.length) activeTrip = parsed;
+      }
+    }
+  } catch (e) { activeTrip = null; }
+  if (activeTrip) {
+    activeDayIdx = 0;
+    syncPlannerSelectors();
+    updatePlannerBadge();
+  }
+  return restoredFromHash;
+}
+
+function syncPlannerSelectors() {
+  if (!activeTrip) return;
+  const countrySel = document.getElementById("planCountry");
+  if (!countrySel) return;
+  if (!Array.from(countrySel.options).some(o => o.value === activeTrip.country)) {
+    const o = document.createElement("option"); o.value = activeTrip.country; o.textContent = activeTrip.country; countrySel.appendChild(o);
+  }
+  countrySel.value = activeTrip.country;
+  onPlanCountryChange(false);
+  document.getElementById("planCity").value = activeTrip.city || "";
+  populateHotelHubsForCity(activeTrip.country, activeTrip.city || "");
+  const hubSel = document.getElementById("planHotelHub");
+  if (!Array.from(hubSel.options).some(o => o.value === activeTrip.hubId)) {
+    const o = document.createElement("option"); o.value = activeTrip.hubId; o.textContent = activeTrip.hubName || activeTrip.hubId; hubSel.appendChild(o);
+  }
+  hubSel.value = activeTrip.hubId;
+  const daysSel = document.getElementById("planDays");
+  const numDays = Math.max(1, Math.min(7, Number(activeTrip.numDays) || 3));
+  if (!Array.from(daysSel.options).some(o => o.value === String(numDays))) {
+    const o = document.createElement("option"); o.value = String(numDays); o.textContent = `${numDays} Days`; daysSel.appendChild(o);
+  }
+  daysSel.value = String(numDays);
+  const transportSel = document.getElementById("planTransport");
+  transportSel.value = activeTrip.transport || "transit";
+  if (transportSel.value !== (activeTrip.transport || "transit")) transportSel.value = "transit";
+}
+
+function copyFamilyShareLink() {
+  if (!activeTrip) { showToast("Build an itinerary first."); return; }
+  const url = tripShareUrl();
+  localStorage.setItem("lamanniaga_saved_trip", JSON.stringify(activeTrip));
+  if (currentView === "planner") { try { history.replaceState(null, "", "#trip=" + encodeTrip()); } catch (e) {} }
+  const fallback = () => { try { window.prompt("Copy this Family Share & Edit Link:", url); } catch (e) {} };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => showToast("✅ Family Share & Edit Link copied. Anyone who opens it can view and edit this trip.")).catch(fallback);
+  } else fallback();
+}
+
+function shareItineraryWhatsApp() {
+  if (!activeTrip) { showToast("Build an itinerary first."); return; }
+  saveTripState();
+  const shareUrl = tripShareUrl();
+  const lines = [
+    `✈️ *HALAL FOOD & TRIP ITINERARY (${activeTrip.numDays} DAYS)*`,
+    `📍 *${activeTrip.city}, ${activeTrip.country}* • Base: *${activeTrip.hubName}*`,
+    `🔗 *View & Edit Live Plan:* ${shareUrl}`,
+    `━━━━━━━━━━━━━━━━━━`
+  ];
+  activeTrip.days.forEach(d => {
+    lines.push(`\n📅 *DAY ${d.dayNumber}*`);
+    let pLat = activeTrip.hubLat, pLng = activeTrip.hubLng;
+    (d.stops || []).forEach((st, i) => {
+      const it = st.item;
+      const leg = formatLegInfo(haversineKm(pLat, pLng, Number(it.lat), Number(it.lng)), activeTrip.transport);
+      pLat = it.lat; pLng = it.lng;
+      lines.push(`   ↳ _${leg} to Stop ${i + 1}_`);
+      lines.push(`${st.slot}: *${it.name}*`);
+      lines.push(`📍 https://www.google.com/maps?q=${it.lat},${it.lng}`);
+    });
+  });
+  lines.push(`\n✨ _Planned FREE on LamanNiaga.io_`);
+  window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener");
+}
+
+function ensureTripForRestaurant(r) {
+  if (activeTrip) return;
+  const country = r.country || "Malaysia";
+  const city = r.city || ((COUNTRY_CITIES[country] || [])[0]) || "Kuala Lumpur & Selangor";
+  let hub = HOTEL_HUBS.find(h => h.country === country && String(h.city || "").toLowerCase() === String(city).toLowerCase()) || HOTEL_HUBS.find(h => h.country === country);
+  if (!hub) {
+    hub = { id: "CUSTOM_CITY", country, city, name: `${city} Central Hub`, note: `${city}, ${country}`, lat: Number(r.lat), lng: Number(r.lng), attractions: [] };
+  }
+  activeTrip = {
+    country, city, hubId: hub.id, hubName: hub.name, hubNote: hub.note || "",
+    hubLat: Number(hub.lat), hubLng: Number(hub.lng), numDays: 3, transport: "transit",
+    days: [1, 2, 3].map(n => ({ dayNumber: n, stops: [] }))
+  };
+  activeDayIdx = 0;
+  syncPlannerSelectors();
+}
+
+function addToItinerary(id) {
+  const r = ALL_RESTAURANTS.find(x => x.id === id || x.slug === id || x.name === id);
+  if (!r) { showToast("This spot is not in the directory yet."); return; }
+  ensureTripForRestaurant(r);
+  if (!activeTrip || !Array.isArray(activeTrip.days) || !activeTrip.days.length) return;
+  if (activeDayIdx >= activeTrip.days.length) activeDayIdx = 0;
+  const day = activeTrip.days[activeDayIdx] || activeTrip.days[0];
+  if (!Array.isArray(day.stops)) day.stops = [];
+  day.stops.push({ slot: "🍽️ Added Stop", type: "food", item: r });
+  saveTripState();
+  if (currentView === "planner") renderItineraryUI();
+  let total = 0; activeTrip.days.forEach(d => { total += (d.stops || []).length; });
+  showToast(`Added ${r.name} to Day ${day.dayNumber} • Trip now has ${total} ${total === 1 ? "stop" : "stops"}`);
+}
+
+function setActiveDay(idx) {
+  if (!activeTrip || !activeTrip.days[idx]) return;
+  activeDayIdx = idx;
+  renderItineraryUI();
+}
+
+function moveStop(dayIdx, stopIdx, dir) {
+  if (!activeTrip || !activeTrip.days[dayIdx]) return;
+  const stops = activeTrip.days[dayIdx].stops;
+  const j = stopIdx + dir;
+  if (!stops || stopIdx < 0 || j < 0 || j >= stops.length) return;
+  const tmp = stops[stopIdx]; stops[stopIdx] = stops[j]; stops[j] = tmp;
+  saveTripState();
+  renderItineraryUI();
+}
+
+function removeStop(dayIdx, stopIdx) {
+  if (!activeTrip || !activeTrip.days[dayIdx]) return;
+  const stops = activeTrip.days[dayIdx].stops;
+  if (!stops || !stops[stopIdx]) return;
+  const removed = stops.splice(stopIdx, 1)[0];
+  saveTripState();
+  renderItineraryUI();
+  showToast(`Removed ${removed && removed.item ? removed.item.name : "stop"} from Day ${activeTrip.days[dayIdx].dayNumber}`);
+}
+
+function swapMealSpot(dayIdx, stopIdx) {
+  if (!activeTrip || !activeTrip.days[dayIdx]) return;
+  let spots = ALL_RESTAURANTS.filter(r => r.country === activeTrip.country && String(r.city || "").toLowerCase() === String(activeTrip.city || "").toLowerCase());
+  if (spots.length < 2) spots = ALL_RESTAURANTS.filter(r => r.country === activeTrip.country);
+  if (spots.length < 2) { showToast("No other Halal spot is available to swap in this city yet."); return; }
+  const stop = activeTrip.days[dayIdx].stops[stopIdx];
+  if (!stop) return;
+  const curId = stop.item.id;
+  const pos = spots.findIndex(s => s.id === curId);
+  stop.item = spots[(pos + 1) % spots.length];
+  saveTripState();
+  renderItineraryUI();
+}
+
+function renderItineraryUI() {
+  if (!activeTrip) return;
+  const flag = (countryMeta(activeTrip.country) || { flag: "📍" }).flag;
+  const destPill = document.getElementById("plannerDestPill");
+  if (destPill) destPill.textContent = `${flag} ${activeTrip.city}, ${activeTrip.country}`;
+  const sub = document.getElementById("plannerSubtitle");
+  if (sub) sub.textContent = `${activeTrip.city}, ${activeTrip.country} • Auto-saves in your browser • Share a live link so family can view and edit together.`;
+
+  const dayTabs = document.getElementById("dayTabs");
+  if (dayTabs) {
+    dayTabs.innerHTML = activeTrip.days.map((d, idx) => `<button class="day-tab ${idx === activeDayIdx ? "active" : ""}" type="button" onclick="setActiveDay(${idx})">Day ${d.dayNumber}</button>`).join("");
+  }
+  if (activeDayIdx >= activeTrip.days.length) activeDayIdx = 0;
+  const day = activeTrip.days[activeDayIdx] || activeTrip.days[0];
+  if (!day) return;
+  if (!Array.isArray(day.stops)) day.stops = [];
+
+  let prevLat = activeTrip.hubLat, prevLng = activeTrip.hubLng, totalKm = 0;
+  const routeCoords = [[prevLat, prevLng]], waypointCoords = [];
+  let html = `
+    <div class="base-card">
+      <div><b>🏨 Base: ${esc(activeTrip.hubName)}</b><div style="font-size:10.5px;color:var(--muted);">${esc(activeTrip.city)}, ${esc(activeTrip.country)}</div></div>
+      <span style="font-size:10px;color:var(--muted);font-weight:600;">Start &amp; return each day</span>
+    </div>`;
+
+  day.stops.forEach((st, idx) => {
+    const it = st.item;
+    const legKm = haversineKm(prevLat, prevLng, Number(it.lat), Number(it.lng));
+    totalKm += legKm;
+    const legLabel = formatLegInfo(legKm, activeTrip.transport);
+    prevLat = Number(it.lat); prevLng = Number(it.lng);
+    routeCoords.push([prevLat, prevLng]);
+    waypointCoords.push(`${prevLat},${prevLng}`);
+    const mapUrl = it.google_maps_url || `https://www.google.com/maps?q=${it.lat},${it.lng}`;
+    const meta = st.type === "food"
+      ? `✅ ${esc(it.halal_status || "Halal")}${it.nearby_prayer ? " • 🕌 " + esc(it.nearby_prayer) : ""}${it.nearest_station ? " • 🚉 " + esc(it.nearest_station) : ""}${it.rating ? " • ⭐ " + esc(it.rating) : ""}`
+      : `🕌 ${esc(it.prayer || "Nearby Prayer Room")}`;
+    html += `
+      <div class="leg-connector">↳ ${esc(legLabel)} to Stop ${idx + 1}</div>
+      <div class="stop-card">
+        <div class="stop-num">${idx + 1}</div>
+        <div class="stop-main">
+          <div class="stop-slot">${esc(st.slot || "Stop")}</div>
+          <div class="stop-title">${esc(it.name)}</div>
+          <div class="stop-meta">${meta}</div>
+          <div class="stop-actions">
+            ${idx > 0 ? `<button class="btn icon-btn" type="button" onclick="moveStop(${activeDayIdx}, ${idx}, -1)" title="Move stop up">↑</button>` : ""}
+            ${idx < day.stops.length - 1 ? `<button class="btn icon-btn" type="button" onclick="moveStop(${activeDayIdx}, ${idx}, 1)" title="Move stop down">↓</button>` : ""}
+            ${st.type === "food" ? `<button class="btn" type="button" onclick="swapMealSpot(${activeDayIdx}, ${idx})">🔄 Swap Spot</button>` : ""}
+            <button class="btn icon-btn" type="button" onclick="removeStop(${activeDayIdx}, ${idx})" title="Remove stop">✕</button>
+            <a href="${escAttr(mapUrl)}" target="_blank" rel="noopener" class="btn btn-emerald">📍 Map</a>
+          </div>
+        </div>
+      </div>`;
+  });
+  if (!day.stops.length) {
+    html += `<div style="text-align:center;padding:22px 12px;color:var(--muted);font-size:12px;background:#fff;border:1px dashed var(--line);border-radius:12px;">No stops yet for Day ${day.dayNumber}. Add spots from the Discover screen with <b>＋ Add to Itinerary</b>.</div>`;
+  }
+  const tl = document.getElementById("timelineList");
+  if (tl) tl.innerHTML = html;
+
+  const routeKm = (totalKm * 1.3).toFixed(1);
+  const stats = document.getElementById("daySummaryStats");
+  if (stats) stats.textContent = `Day ${day.dayNumber} Total: ${day.stops.length} ${day.stops.length === 1 ? "Stop" : "Stops"} • ~${routeKm} km route`;
+  const overlay = document.getElementById("routeSummaryOverlay");
+  if (overlay) overlay.innerHTML = `<b>Day ${day.dayNumber} Route Summary</b>• ${day.stops.length} ${day.stops.length === 1 ? "Stop" : "Stops"}<br>• ~${routeKm} km route<br>• 100% Halal Verified`;
+
+  const dest = waypointCoords.length ? waypointCoords[waypointCoords.length - 1] : `${activeTrip.hubLat},${activeTrip.hubLng}`;
+  const wps = waypointCoords.slice(0, -1).join("|");
+  const mode = ["walking", "driving", "transit"].indexOf(activeTrip.transport) !== -1 ? activeTrip.transport : "transit";
+  const gbtn = document.getElementById("openGmapsRouteBtn");
+  if (gbtn) gbtn.href = `https://www.google.com/maps/dir/?api=1&origin=${activeTrip.hubLat},${activeTrip.hubLng}&destination=${dest}&waypoints=${encodeURIComponent(wps)}&travelmode=${mode}`;
+
+  if (!routeMap || !routeMarkers || !routeLines) return;
+  routeMarkers.clearLayers();
+  routeLines.clearLayers();
+  const displayPts = spreadPoints(routeCoords.map(c => ({ lat: c[0], lng: c[1] })));
+  routeCoords.forEach((pt, i) => {
+    const isBase = i === 0;
+    const name = isBase ? activeTrip.hubName : day.stops[i - 1].item.name;
+    const icon = L.divIcon({
+      className: "route-pin-wrap", iconSize: [0, 0], iconAnchor: [0, 0],
+      html: `<div class="route-pin-inner"><div class="route-pin ${isBase ? "base" : ""}">${isBase ? "🏨 Base" : i}</div><div class="route-pin-name">${esc(name)}</div></div>`
+    });
+    L.marker(displayPts[i], { icon }).bindPopup(`<b>${esc(name)}</b>`).addTo(routeMarkers);
+  });
+  L.polyline(displayPts, { color: "#B48A3E", weight: 4, dashArray: "8 8", lineCap: "round" }).addTo(routeLines);
+  if (displayPts.length === 1) routeMap.setView(displayPts[0], 14);
+  else routeMap.fitBounds(displayPts, { padding: [55, 55], maxZoom: 14 });
+}
+
+/* ===================== Start ===================== */
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+</script>
+</body>
+</html>
