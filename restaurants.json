@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T23:18:29Z",
+  "updated_at": "2026-12-27T02:00:00Z",
   "total": 51,
   "countries": {
     "Thailand": [
@@ -271,7 +271,7 @@
       "reviews_count": 120,
       "avg_price_rm": 14.0,
       "avg_savings_rm": 4.5,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -305,7 +305,7 @@
       "reviews_count": 120,
       "avg_price_rm": 14.0,
       "avg_savings_rm": 4.5,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -339,7 +339,7 @@
       "reviews_count": 120,
       "avg_price_rm": 14.0,
       "avg_savings_rm": 4.5,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -373,7 +373,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -407,7 +407,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -441,7 +441,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -475,7 +475,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -509,7 +509,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -543,7 +543,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1569562211093-4ed0d0758f12?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -577,14 +577,14 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@superkualalumpur/video/7684127121396075796",
           "creator": "@superkualalumpur",
           "dish_name": "Why is Bacha Coffee so expensive?",
           "dish_price": "RM35+",
-          "thumbnail_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70"
+          "thumbnail_url": "assets/reels/7684127121396075796.jpg"
         }
       ]
     },
@@ -619,7 +619,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -653,7 +653,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -687,7 +687,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -721,14 +721,14 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@makantrip/video/7625970480972909844",
           "creator": "@makantrip",
           "dish_name": "Exploring Grumpy Bagel: A Halal Eatery in KL",
           "dish_price": "~RM12",
-          "thumbnail_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70"
+          "thumbnail_url": "assets/reels/7625970480972909844.jpg"
         }
       ]
     },
@@ -763,7 +763,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -797,7 +797,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -831,7 +831,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -865,7 +865,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -899,7 +899,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -933,7 +933,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -967,7 +967,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1001,7 +1001,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1035,7 +1035,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1069,7 +1069,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1103,7 +1103,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1137,7 +1137,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1171,7 +1171,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1205,7 +1205,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1239,7 +1239,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1273,7 +1273,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1307,7 +1307,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1341,7 +1341,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1375,7 +1375,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1409,7 +1409,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1443,7 +1443,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1477,7 +1477,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1511,7 +1511,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1545,7 +1545,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1579,7 +1579,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1607532941433-304659e8198a?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1613,7 +1613,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1647,7 +1647,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1681,7 +1681,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1715,14 +1715,14 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@sherontan1994/video/7480885413205380372",
           "creator": "@sherontan1994",
           "dish_name": "MIXUE Malaysia ice cream craze",
           "dish_price": "RM3+",
-          "thumbnail_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70"
+          "thumbnail_url": "assets/reels/7480885413205380372.jpg"
         }
       ]
     },
@@ -1756,14 +1756,14 @@
       "reviews_count": 420,
       "avg_price_rm": 25.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@ceddyornot/video/7531016811286940948",
           "creator": "@ceddyornot",
           "dish_name": "Halal Thai food at Yana, MBK Center",
           "dish_price": "~RM25",
-          "thumbnail_url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=70"
+          "thumbnail_url": "assets/reels/7531016811286940948.jpg"
         }
       ]
     },
@@ -1798,7 +1798,7 @@
       "reviews_count": 350,
       "avg_price_rm": 16.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1831,14 +1831,14 @@
       "reviews_count": 510,
       "avg_price_rm": 48.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@halal.wagyu.ramen/video/7652274274484456725",
           "creator": "@halal.wagyu.ramen",
           "dish_name": "Halal Wagyu Ramen Shinjuku-Tei: A5 Wagyu & Prayer Room",
           "dish_price": "~RM48",
-          "thumbnail_url": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70"
+          "thumbnail_url": "assets/reels/7652274274484456725.jpg"
         }
       ]
     },
@@ -1872,14 +1872,14 @@
       "reviews_count": 460,
       "avg_price_rm": 36.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@navito_halal/video/7507610926930038034",
           "creator": "@navito_halal",
           "dish_name": "Halal ramen at Honolu Grande Shinsaibashi, Osaka",
           "dish_price": "~RM36",
-          "thumbnail_url": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70"
+          "thumbnail_url": "assets/reels/7507610926930038034.jpg"
         }
       ]
     },
@@ -1913,14 +1913,14 @@
       "reviews_count": 490,
       "avg_price_rm": 42.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@nabilanadzari/video/7293037340585430274",
           "creator": "@nabilanadzari",
           "dish_name": "Kampungku: Korean & Malaysian halal food in Myeongdong",
           "dish_price": "~RM42",
-          "thumbnail_url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70"
+          "thumbnail_url": "assets/reels/7293037340585430274.jpg"
         }
       ]
     },
@@ -1955,14 +1955,14 @@
       "reviews_count": 820,
       "avg_price_rm": 26.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@skuyy.living13/video/7547198255034125624",
           "creator": "@skuyy.living13",
           "dish_name": "Sate Khas Senayan: worth the price?",
           "dish_price": "~RM25",
-          "thumbnail_url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70"
+          "thumbnail_url": "assets/reels/7547198255034125624.jpg"
         }
       ]
     },
@@ -1997,7 +1997,7 @@
       "reviews_count": 390,
       "avg_price_rm": 18.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1613514785940-daed07799d9b?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     }
   ]
