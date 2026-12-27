@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 84" role="img" aria-label="LamanNiaga.io">
+  <g transform="translate(4 6) scale(1.125)">
+    <rect x="4.5" y="4.5" width="55" height="55" rx="12" fill="none" stroke="#10B981" stroke-width="4.5"/>
+    <path d="M15 13 H20.67 L17 23.5 A3.75 3.75 0 0 1 9.5 23.5 Z" fill="#10B981"/>
+    <path d="M20.67 13 H26.33 L24.5 23.5 A3.75 3.75 0 0 1 17 23.5 Z" fill="#F59E0B"/>
+    <path d="M26.33 13 H32 L32 23.5 A3.75 3.75 0 0 1 24.5 23.5 Z" fill="#10B981"/>
+    <path d="M32 13 H37.67 L39.5 23.5 A3.75 3.75 0 0 1 32 23.5 Z" fill="#F59E0B"/>
+    <path d="M37.67 13 H43.33 L47 23.5 A3.75 3.75 0 0 1 39.5 23.5 Z" fill="#10B981"/>
+    <path d="M43.33 13 H49 L54.5 23.5 A3.75 3.75 0 0 1 47 23.5 Z" fill="#F59E0B"/>
+    <g fill="#10B981">
+      <rect x="13" y="35" width="10" height="10" rx="1.4" fill="none" stroke="#10B981" stroke-width="2.2"/>
+      <rect x="16.3" y="38.3" width="3.4" height="3.4" rx=".5"/>
+      <rect x="25.2" y="35" width="3" height="3" rx=".5"/>
+      <rect x="25.2" y="39.8" width="3" height="3" rx=".5"/>
+      <rect x="13" y="46.8" width="3" height="3" rx=".5"/>
+      <rect x="18.2" y="46.8" width="3" height="3" rx=".5"/>
+      <rect x="25.2" y="46.2" width="2.4" height="2.4" rx=".5"/>
+      <rect x="21.2" y="39.8" width="2.4" height="2.4" rx=".5"/>
+    </g>
+    <path d="M30.5 43.5 H33.4 L35.8 49.6 L38.7 36.8 L41.7 47.2 L44.1 42.4 L46.2 43.5 H50.2" fill="none" stroke="#F59E0B" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="51.4" cy="43.5" r="1.7" fill="#F59E0B"/>
+  </g>
+  <text x="90" y="58" font-family="'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,Arial,sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2"><tspan fill="#0B2B22">LamanNiaga</tspan><tspan fill="#10B981">.io</tspan></text>
+</svg>
