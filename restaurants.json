@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T08:57:16Z",
+  "updated_at": "2026-12-26T23:18:29Z",
   "total": 51,
   "countries": {
     "Thailand": [
@@ -578,7 +578,15 @@
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
       "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
+      "featured_reels": [
+        {
+          "tiktok_url": "https://www.tiktok.com/@superkualalumpur/video/7684127121396075796",
+          "creator": "@superkualalumpur",
+          "dish_name": "Why is Bacha Coffee so expensive?",
+          "dish_price": "RM35+",
+          "thumbnail_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70"
+        }
+      ]
     },
     {
       "id": "wa-90-burger-station",
@@ -714,7 +722,15 @@
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
       "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
+      "featured_reels": [
+        {
+          "tiktok_url": "https://www.tiktok.com/@makantrip/video/7625970480972909844",
+          "creator": "@makantrip",
+          "dish_name": "Exploring Grumpy Bagel: A Halal Eatery in KL",
+          "dish_price": "~RM12",
+          "thumbnail_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70"
+        }
+      ]
     },
     {
       "id": "wa-ln-fortunate-coffee",
@@ -1700,7 +1716,15 @@
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
       "cover_image": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
+      "featured_reels": [
+        {
+          "tiktok_url": "https://www.tiktok.com/@sherontan1994/video/7480885413205380372",
+          "creator": "@sherontan1994",
+          "dish_name": "MIXUE Malaysia ice cream craze",
+          "dish_price": "RM3+",
+          "thumbnail_url": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=70"
+        }
+      ]
     },
     {
       "id": "intl-thailand-bangkok-yana-restaurant-mbk-center-0",
@@ -1733,7 +1757,15 @@
       "avg_price_rm": 25.0,
       "avg_savings_rm": 0.0,
       "cover_image": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
+      "featured_reels": [
+        {
+          "tiktok_url": "https://www.tiktok.com/@ceddyornot/video/7531016811286940948",
+          "creator": "@ceddyornot",
+          "dish_name": "Halal Thai food at Yana, MBK Center",
+          "dish_price": "~RM25",
+          "thumbnail_url": "https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=800&q=70"
+        }
+      ]
     },
     {
       "id": "intl-thailand-hat-yai-salma-halal-restaurant-hat-yai-1",
@@ -1800,7 +1832,15 @@
       "avg_price_rm": 48.0,
       "avg_savings_rm": 0.0,
       "cover_image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
+      "featured_reels": [
+        {
+          "tiktok_url": "https://www.tiktok.com/@halal.wagyu.ramen/video/7652274274484456725",
+          "creator": "@halal.wagyu.ramen",
+          "dish_name": "Halal Wagyu Ramen Shinjuku-Tei: A5 Wagyu & Prayer Room",
+          "dish_price": "~RM48",
+          "thumbnail_url": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70"
+        }
+      ]
     },
     {
       "id": "intl-japan-osaka-honolu-halal-ramen-namba-osaka-3",
@@ -1833,7 +1873,15 @@
       "avg_price_rm": 36.0,
       "avg_savings_rm": 0.0,
       "cover_image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
+      "featured_reels": [
+        {
+          "tiktok_url": "https://www.tiktok.com/@navito_halal/video/7507610926930038034",
+          "creator": "@navito_halal",
+          "dish_name": "Halal ramen at Honolu Grande Shinsaibashi, Osaka",
+          "dish_price": "~RM36",
+          "thumbnail_url": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70"
+        }
+      ]
     },
     {
       "id": "intl-south-korea-seoul-kampungku-restaurant-myeongdong-4",
@@ -1866,7 +1914,15 @@
       "avg_price_rm": 42.0,
       "avg_savings_rm": 0.0,
       "cover_image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
+      "featured_reels": [
+        {
+          "tiktok_url": "https://www.tiktok.com/@nabilanadzari/video/7293037340585430274",
+          "creator": "@nabilanadzari",
+          "dish_name": "Kampungku: Korean & Malaysian halal food in Myeongdong",
+          "dish_price": "~RM42",
+          "thumbnail_url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70"
+        }
+      ]
     },
     {
       "id": "intl-indonesia-jakarta-sate-khas-senayan-thamrin-5",
@@ -1900,7 +1956,15 @@
       "avg_price_rm": 26.0,
       "avg_savings_rm": 0.0,
       "cover_image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
+      "featured_reels": [
+        {
+          "tiktok_url": "https://www.tiktok.com/@skuyy.living13/video/7547198255034125624",
+          "creator": "@skuyy.living13",
+          "dish_name": "Sate Khas Senayan: worth the price?",
+          "dish_price": "~RM25",
+          "thumbnail_url": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=70"
+        }
+      ]
     },
     {
       "id": "intl-vietnam-ho-chi-minh-city-the-daun-halal-vietnamese-restauran-6",
