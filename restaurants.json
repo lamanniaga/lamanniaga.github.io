@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T02:00:00Z",
-  "total": 51,
+  "updated_at": "2026-12-31T04:14:15Z",
+  "total": 52,
   "countries": {
     "Thailand": [
       "Bangkok",
@@ -340,6 +340,40 @@
       "avg_price_rm": 14.0,
       "avg_savings_rm": 4.5,
       "cover_image": "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=70",
+      "featured_reels": []
+    },
+    {
+      "id": "restoran-shazz",
+      "slug": "restoran-shazz",
+      "name": "Restoran Shazz",
+      "region": "Malaysia",
+      "country": "Malaysia",
+      "city": "Kuala Lumpur & Selangor",
+      "village": "KL & Selangor",
+      "is_active_client": false,
+      "package": "Package B",
+      "storefront_url": "restoran-shazz.html?src=directory&mode=takeaway",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Restoran%20Shazz%2053-1%20Jalan%20Nelayan%20A19/A",
+      "whatsapp": "60126756058",
+      "address": "53-1 Jalan Nelayan A19/A",
+      "lat": 3.139,
+      "lng": 101.6869,
+      "cuisine": "Malaysian F&B",
+      "halal_status": "Halal",
+      "halal_body": "JAKIM / Muslim-Owned",
+      "nearest_station": "",
+      "nearby_prayer": "",
+      "meal_types": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "hours": "10:00-22:00",
+      "rating": 4.9,
+      "reviews_count": 120,
+      "avg_price_rm": 14.0,
+      "avg_savings_rm": 4.5,
+      "cover_image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1002,40 +1036,6 @@
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
       "cover_image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
-    },
-    {
-      "id": "wa-restoran-shazz",
-      "slug": "restoran-shazz",
-      "name": "Restoran Shazz",
-      "region": "Malaysia",
-      "country": "Malaysia",
-      "city": "Kuala Lumpur & Selangor",
-      "village": "KL & Selangor",
-      "is_active_client": false,
-      "package": "UNCLAIMED",
-      "storefront_url": "",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Restoran%20Shazz%2053-1%20Jalan%20Nelayan%20A19/A%2C%2040300",
-      "whatsapp": "60126756058",
-      "address": "53-1 Jalan Nelayan A19/A, 40300",
-      "lat": 3.1412,
-      "lng": 101.6865,
-      "cuisine": "Restaurant",
-      "halal_status": "Muslim-Owned",
-      "halal_body": "Local Eatery",
-      "nearest_station": "",
-      "nearby_prayer": "",
-      "meal_types": [
-        "Breakfast",
-        "Lunch",
-        "Dinner"
-      ],
-      "hours": "11:00-22:00",
-      "rating": 4.7,
-      "reviews_count": 65,
-      "avg_price_rm": 12.0,
-      "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1727,6 +1727,40 @@
       ]
     },
     {
+      "id": "wa-b5-cuisine-cafe",
+      "slug": "b5-cuisine-cafe",
+      "name": "B5 Cuisine Cafe",
+      "region": "Malaysia",
+      "country": "Malaysia",
+      "city": "Kuala Lumpur & Selangor",
+      "village": "KL & Selangor",
+      "is_active_client": false,
+      "package": "UNCLAIMED",
+      "storefront_url": "",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=B5%20Cuisine%20Cafe%20Selangor%20/%20Kuala%20Lumpur",
+      "whatsapp": "60177583827",
+      "address": "Selangor / Kuala Lumpur",
+      "lat": 3.1412,
+      "lng": 101.6865,
+      "cuisine": "Cafe",
+      "halal_status": "Muslim-Owned",
+      "halal_body": "Local Eatery",
+      "nearest_station": "",
+      "nearby_prayer": "",
+      "meal_types": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "hours": "11:00-22:00",
+      "rating": 4.7,
+      "reviews_count": 65,
+      "avg_price_rm": 12.0,
+      "avg_savings_rm": 3.8,
+      "cover_image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=70",
+      "featured_reels": []
+    },
+    {
       "id": "intl-thailand-bangkok-yana-restaurant-mbk-center-0",
       "slug": "thailand-bangkok-yana-restaurant-mbk-center",
       "name": "Yana Restaurant (MBK Center)",
@@ -1872,7 +1906,7 @@
       "reviews_count": 460,
       "avg_price_rm": 36.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@navito_halal/video/7507610926930038034",
