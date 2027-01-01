@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-01T00:42:48Z",
-  "total": 53,
+  "updated_at": "2027-01-01T00:46:29Z",
+  "total": 55,
   "countries": {
     "Thailand": [
       "Bangkok",
@@ -408,6 +408,74 @@
       "avg_price_rm": 14.0,
       "avg_savings_rm": 4.5,
       "cover_image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=70",
+      "featured_reels": []
+    },
+    {
+      "id": "rasa-nostra-coffee",
+      "slug": "rasa-nostra-coffee",
+      "name": "Rasa Nostra Coffee",
+      "region": "Malaysia",
+      "country": "Malaysia",
+      "city": "Kuala Lumpur & Selangor",
+      "village": "KL & Selangor",
+      "is_active_client": false,
+      "package": "Package B",
+      "storefront_url": "rasa-nostra-coffee.html?src=directory&mode=takeaway",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Rasa%20Nostra%20Coffee%2041%20Jalan%20BP%207/12%2C%20Puchong",
+      "whatsapp": "60129669842",
+      "address": "41 Jalan BP 7/12, Puchong",
+      "lat": 3.139,
+      "lng": 101.6869,
+      "cuisine": "Malaysian F&B",
+      "halal_status": "Halal",
+      "halal_body": "JAKIM / Muslim-Owned",
+      "nearest_station": "",
+      "nearby_prayer": "",
+      "meal_types": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "hours": "10:00-22:00",
+      "rating": 4.9,
+      "reviews_count": 120,
+      "avg_price_rm": 14.0,
+      "avg_savings_rm": 4.5,
+      "cover_image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=70",
+      "featured_reels": []
+    },
+    {
+      "id": "belakang-bus-cafe",
+      "slug": "belakang-bus-cafe",
+      "name": "Belakang Bus Cafe",
+      "region": "Malaysia",
+      "country": "Malaysia",
+      "city": "Kuala Lumpur & Selangor",
+      "village": "KL & Selangor",
+      "is_active_client": false,
+      "package": "Package B",
+      "storefront_url": "belakang-bus-cafe.html?src=directory&mode=takeaway",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Belakang%20Bus%20Cafe%20Selangor%20/%20Kuala%20Lumpur",
+      "whatsapp": "60126008589",
+      "address": "Selangor / Kuala Lumpur",
+      "lat": 3.139,
+      "lng": 101.6869,
+      "cuisine": "Malaysian F&B",
+      "halal_status": "Halal",
+      "halal_body": "JAKIM / Muslim-Owned",
+      "nearest_station": "",
+      "nearby_prayer": "",
+      "meal_types": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "hours": "10:00-22:00",
+      "rating": 4.9,
+      "reviews_count": 120,
+      "avg_price_rm": 14.0,
+      "avg_savings_rm": 4.5,
+      "cover_image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1133,40 +1201,6 @@
       "featured_reels": []
     },
     {
-      "id": "wa-boston-chicken-burger",
-      "slug": "boston-chicken-burger",
-      "name": "Boston Chicken & Burger",
-      "region": "Malaysia",
-      "country": "Malaysia",
-      "city": "Kuala Lumpur & Selangor",
-      "village": "KL & Selangor",
-      "is_active_client": false,
-      "package": "UNCLAIMED",
-      "storefront_url": "",
-      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Boston%20Chicken%20%26%20Burger%20B3%20Lorong%20Selangor%2C%20Kuala%20Lumpur%2C%2053100",
-      "whatsapp": "60198138474",
-      "address": "B3 Lorong Selangor, Kuala Lumpur, 53100",
-      "lat": 3.1412,
-      "lng": 101.6865,
-      "cuisine": "Fast food",
-      "halal_status": "Muslim-Owned",
-      "halal_body": "Local Eatery",
-      "nearest_station": "",
-      "nearby_prayer": "",
-      "meal_types": [
-        "Breakfast",
-        "Lunch",
-        "Dinner"
-      ],
-      "hours": "11:00-22:00",
-      "rating": 4.7,
-      "reviews_count": 65,
-      "avg_price_rm": 12.0,
-      "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=70",
-      "featured_reels": []
-    },
-    {
       "id": "wa-wallace",
       "slug": "wallace",
       "name": "WALLACE",
@@ -1503,7 +1537,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1537,7 +1571,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1605,7 +1639,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1639,7 +1673,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1707,7 +1741,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1741,7 +1775,7 @@
       "reviews_count": 65,
       "avg_price_rm": 12.0,
       "avg_savings_rm": 3.8,
-      "cover_image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=70",
       "featured_reels": []
     },
     {
@@ -1779,6 +1813,40 @@
       "featured_reels": []
     },
     {
+      "id": "wa-lou-sifu",
+      "slug": "lou-sifu",
+      "name": "Lou Sifu",
+      "region": "Malaysia",
+      "country": "Malaysia",
+      "city": "Kuala Lumpur & Selangor",
+      "village": "KL & Selangor",
+      "is_active_client": false,
+      "package": "UNCLAIMED",
+      "storefront_url": "",
+      "google_maps_url": "https://www.google.com/maps/search/?api=1&query=Lou%20Sifu%20Selangor%20/%20Kuala%20Lumpur",
+      "whatsapp": "60166307337",
+      "address": "Selangor / Kuala Lumpur",
+      "lat": 3.1412,
+      "lng": 101.6865,
+      "cuisine": "Restaurant",
+      "halal_status": "Muslim-Owned",
+      "halal_body": "Local Eatery",
+      "nearest_station": "",
+      "nearby_prayer": "",
+      "meal_types": [
+        "Breakfast",
+        "Lunch",
+        "Dinner"
+      ],
+      "hours": "11:00-22:00",
+      "rating": 4.7,
+      "reviews_count": 65,
+      "avg_price_rm": 12.0,
+      "avg_savings_rm": 3.8,
+      "cover_image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=70",
+      "featured_reels": []
+    },
+    {
       "id": "intl-thailand-bangkok-yana-restaurant-mbk-center-0",
       "slug": "thailand-bangkok-yana-restaurant-mbk-center",
       "name": "Yana Restaurant (MBK Center)",
@@ -1808,7 +1876,7 @@
       "reviews_count": 420,
       "avg_price_rm": 25.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1553163147-622ab57be1c7?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@ceddyornot/video/7531016811286940948",
@@ -1924,7 +1992,7 @@
       "reviews_count": 460,
       "avg_price_rm": 36.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1559314809-0d155014e29e?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@navito_halal/video/7507610926930038034",
@@ -1965,7 +2033,7 @@
       "reviews_count": 490,
       "avg_price_rm": 42.0,
       "avg_savings_rm": 0.0,
-      "cover_image": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&q=70",
+      "cover_image": "https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=800&q=70",
       "featured_reels": [
         {
           "tiktok_url": "https://www.tiktok.com/@nabilanadzari/video/7293037340585430274",
